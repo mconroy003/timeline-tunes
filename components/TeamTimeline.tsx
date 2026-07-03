@@ -10,6 +10,7 @@ type Props = {
   team: TeamRow;
   selectable?: boolean;
   onSelectSlot?: (slotIndex: number) => void;
+  onEditPress?: () => void;
 };
 
 function Slot({ index, selectable, onPress }: { index: number; selectable: boolean; onPress?: (i: number) => void }) {
@@ -21,16 +22,25 @@ function Slot({ index, selectable, onPress }: { index: number; selectable: boole
   );
 }
 
-export function TeamTimeline({ team, selectable = false, onSelectSlot }: Props) {
+export function TeamTimeline({ team, selectable = false, onSelectSlot, onEditPress }: Props) {
   const entries = mergedTimeline(team);
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <ThemedText type="smallBold">{team.name}</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
-          {team.timeline.length} cards · {team.tokens} tokens
-        </ThemedText>
+        <View style={styles.headerRight}>
+          <ThemedText type="small" themeColor="textSecondary">
+            {team.timeline.length} cards · {team.tokens} tokens
+          </ThemedText>
+          {onEditPress ? (
+            <Pressable onPress={onEditPress}>
+              <ThemedText type="small" themeColor="textSecondary">
+                ✎ Edit
+              </ThemedText>
+            </Pressable>
+          ) : null}
+        </View>
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
         <Slot index={0} selectable={selectable} onPress={onSelectSlot} />
@@ -65,6 +75,11 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+  },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
   },
   row: {
     alignItems: 'center',

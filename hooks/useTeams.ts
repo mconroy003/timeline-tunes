@@ -29,8 +29,11 @@ export function useTeams(sessionId: string | null) {
   useEffect(() => {
     if (!sessionId) return;
 
+    // See useSession.ts's comment on the same pattern — the random suffix
+    // avoids a topic collision when two components both watch this session's
+    // teams at once (e.g. game.tsx and edit-team.tsx).
     const channel = supabase
-      .channel(`teams:${sessionId}`)
+      .channel(`teams:${sessionId}:${Math.random().toString(36).slice(2)}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'teams', filter: `session_id=eq.${sessionId}` },

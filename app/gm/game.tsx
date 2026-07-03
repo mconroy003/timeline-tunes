@@ -1,4 +1,4 @@
-import { Redirect, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -204,6 +204,7 @@ export default function GmGameScreen() {
               team={team}
               selectable={phase === 'awaiting_placement' && team.id === session.current_team_id}
               onSelectSlot={handleSelectSlot}
+              onEditPress={() => router.push({ pathname: '/gm/edit-team', params: { sessionId: session.id, teamId: team.id } })}
             />
           ))}
         </ScrollView>

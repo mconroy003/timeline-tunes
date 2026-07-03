@@ -30,8 +30,13 @@ export function useSession(sessionId: string | null) {
   useEffect(() => {
     if (!sessionId) return;
 
+    // Topic includes a random suffix — reusing a bare `sessions:${sessionId}`
+    // topic breaks when two components (e.g. game.tsx and edit-team.tsx)
+    // both call this hook for the same session and are briefly mounted
+    // together, since the Supabase client treats identical topics as the
+    // same channel and throws on a second `subscribe()`.
     const channel = supabase
-      .channel(`sessions:${sessionId}`)
+      .channel(`sessions:${sessionId}:${Math.random().toString(36).slice(2)}`)
       .on(
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'sessions', filter: `id=eq.${sessionId}` },

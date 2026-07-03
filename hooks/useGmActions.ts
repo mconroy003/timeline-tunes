@@ -4,7 +4,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 import { drawSong, recordSongPlay, shuffle } from '@/lib/song-drawing';
 import { correctSlotIndex, insertAtSlot, mergedTimeline, realInsertIndex } from '@/lib/timeline';
-import type { CurrentRound, Song, TeamRow } from '@/lib/types';
+import type { CurrentRound, Song, TeamRow, TimelineEntry } from '@/lib/types';
 
 function generateRoomCode(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -193,5 +193,48 @@ export function useGmActions() {
     []
   );
 
-  return { createSession, playSong, readyForGuess, placeCard, judgeTokenGuess, continueToNextTeam, tradeSong };
+  // Manual board correction (§5's Edit Mode) — removes a card outright.
+  const deleteCard = useCallback(async (params: { sessionId: string; team: TeamRow; index: number }) => {
+    const { sessionId, team, index } = params;
+    const removed = team.timeline[index];
+    const newTimeline = team.timeline.filter((_, i) => i !== index);
+    await supabase.from('teams').update({ timeline: newTimeline }).eq('id', team.id);
+    await supabase
+      .from('round_history')
+      .insert({ session_id: sessionId, team_id: team.id, event_type: 'edit', song_id: removed.id });
+  }, []);
+
+  // Corrects a card's release date and re-sorts it into its new chronological
+  // spot, since the rest of the app assumes `timeline` stays sorted.
+  const correctCardDate = useCallback(
+    async (params: { sessionId: string; team: TeamRow; index: number; newReleaseDate: string }) => {
+      const { sessionId, team, index, newReleaseDate } = params;
+      const entry = team.timeline[index];
+      const updatedEntry: TimelineEntry = { ...entry, releaseDate: newReleaseDate };
+      const withoutEntry = team.timeline.filter((_, i) => i !== index);
+      const insertIndex = correctSlotIndex(withoutEntry, newReleaseDate);
+      const newTimeline = insertAtSlot(withoutEntry, insertIndex, updatedEntry);
+      await supabase.from('teams').update({ timeline: newTimeline }).eq('id', team.id);
+      await supabase.from('round_history').insert({
+        session_id: sessionId,
+        team_id: team.id,
+        event_type: 'edit',
+        song_id: entry.id,
+        release_date_override: newReleaseDate,
+      });
+    },
+    []
+  );
+
+  return {
+    createSession,
+    playSong,
+    readyForGuess,
+    placeCard,
+    judgeTokenGuess,
+    continueToNextTeam,
+    tradeSong,
+    deleteCard,
+    correctCardDate,
+  };
 }
