@@ -80,9 +80,16 @@ export default function GmGameScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [previewUrl]);
 
+  useEffect(() => {
+    if (session?.status === 'ended') {
+      router.replace({ pathname: '/gm/who-won', params: { sessionId: session.id } });
+    }
+  }, [session?.status, session?.id]);
+
   if (!sessionId) return <Redirect href="/gm/setup" />;
   if (sessionLoading || teamsLoading) return null;
   if (!session) return <Redirect href="/gm/setup" />;
+  if (session.status === 'ended') return null;
 
   const currentTeam = teams.find((team) => team.id === session.current_team_id);
   const phase = session.current_round?.phase ?? null;
@@ -133,6 +140,10 @@ export default function GmGameScreen() {
 
   const handleNextTeam = () => runAction(async () => {
     if (!session.current_team_id) return;
+    if (currentTeam && currentTeam.timeline.length >= session.target_score) {
+      await actions.endGame({ sessionId: session.id, winnerTeamId: currentTeam.id });
+      return;
+    }
     await actions.continueToNextTeam({ sessionId: session.id, teams, currentTeamId: session.current_team_id });
     setLastPlacementCorrect(null);
     setLastTokenGuessCorrect(null);

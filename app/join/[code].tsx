@@ -1,4 +1,4 @@
-import { Link, useLocalSearchParams } from 'expo-router';
+import { Link, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -39,7 +39,14 @@ export default function JoinScreen() {
   const { session, loading: sessionLoading } = useSession(sessionId);
   const { teams, loading: teamsLoading } = useTeams(sessionId);
 
+  useEffect(() => {
+    if (session?.status === 'ended') {
+      router.replace({ pathname: '/join/who-won', params: { sessionId: session.id } });
+    }
+  }, [session?.status, session?.id]);
+
   if (!lookupDone || sessionLoading) return null;
+  if (session?.status === 'ended') return null;
 
   if (!sessionId || !session) {
     return (

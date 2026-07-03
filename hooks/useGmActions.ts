@@ -180,8 +180,6 @@ export function useGmActions() {
     []
   );
 
-  // Target-score / Who Won detection is deliberately not implemented yet —
-  // that's build step 10. This just rotates turns indefinitely.
   const continueToNextTeam = useCallback(
     async (params: { sessionId: string; teams: TeamRow[]; currentTeamId: string }) => {
       const { sessionId, teams, currentTeamId } = params;
@@ -192,6 +190,32 @@ export function useGmActions() {
     },
     []
   );
+
+  // §5's "check target_score" step — called instead of continueToNextTeam
+  // once a team's timeline has reached the target. Every subscribed device
+  // reacts to the status flip and swaps to the Who Won screen.
+  const endGame = useCallback(async (params: { sessionId: string; winnerTeamId: string }) => {
+    const { sessionId, winnerTeamId } = params;
+    await supabase
+      .from('sessions')
+      .update({ status: 'ended', winner_team_id: winnerTeamId, current_round: null })
+      .eq('id', sessionId);
+  }, []);
+
+  // Resets team state but keeps `session_id` — round_history from the prior
+  // game stays tied to this id, so the within-game draw exclusion (§6)
+  // automatically keeps every previously-played song out of the rematch too.
+  const rematch = useCallback(async (params: { sessionId: string; teams: TeamRow[] }) => {
+    const { sessionId, teams } = params;
+    await Promise.all(
+      teams.map((team) => supabase.from('teams').update({ timeline: [], tokens: 0 }).eq('id', team.id))
+    );
+    const sorted = [...teams].sort((a, b) => a.turn_order - b.turn_order);
+    await supabase
+      .from('sessions')
+      .update({ status: 'lobby', current_team_id: sorted[0].id, winner_team_id: null, current_round: null })
+      .eq('id', sessionId);
+  }, []);
 
   // Manual board correction (§5's Edit Mode) — removes a card outright.
   const deleteCard = useCallback(async (params: { sessionId: string; team: TeamRow; index: number }) => {
@@ -236,5 +260,7 @@ export function useGmActions() {
     tradeSong,
     deleteCard,
     correctCardDate,
+    endGame,
+    rematch,
   };
 }
