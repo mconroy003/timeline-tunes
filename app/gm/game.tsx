@@ -112,6 +112,11 @@ export default function GmGameScreen() {
     setLastTokenGuessCorrect(correct);
   });
 
+  const handleTradeSong = () => runAction(async () => {
+    if (!currentTeam || !resolvedSong) return;
+    await actions.tradeSong({ sessionId: session.id, team: currentTeam, discardedSongId: resolvedSong.id });
+  });
+
   const handleNextTeam = () => runAction(async () => {
     if (!session.current_team_id) return;
     await actions.continueToNextTeam({ sessionId: session.id, teams, currentTeamId: session.current_team_id });
@@ -154,6 +159,15 @@ export default function GmGameScreen() {
                 🎵 {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
               </ThemedText>
               <ThemedText type="smallBold">Tap the correct slot in {currentTeam.name}&apos;s timeline below</ThemedText>
+              <Pressable
+                style={[styles.tradeButton, currentTeam.tokens < 3 && styles.tradeButtonDisabled]}
+                onPress={handleTradeSong}
+                disabled={pending || currentTeam.tokens < 3}
+              >
+                <ThemedText type="smallBold" themeColor="background">
+                  🔁 Trade Song (3 tokens)
+                </ThemedText>
+              </Pressable>
             </>
           ) : null}
 
@@ -222,6 +236,16 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.four,
     backgroundColor: '#3c87f7',
+  },
+  tradeButton: {
+    alignSelf: 'flex-start',
+    borderRadius: Spacing.two,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.four,
+    backgroundColor: '#8e5cd9',
+  },
+  tradeButtonDisabled: {
+    opacity: 0.4,
   },
   placementBanner: {
     alignItems: 'center',

@@ -105,6 +105,31 @@ export function useGmActions() {
     await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
   }, []);
 
+  // Spends 3 tokens to discard the current song and draw a fresh one for the
+  // same team, restarting the round from `playing_audio` (§5's Trading rule).
+  const tradeSong = useCallback(
+    async (params: { sessionId: string; team: TeamRow; discardedSongId: string }): Promise<Song> => {
+      const { sessionId, team, discardedSongId } = params;
+      if (!gmUserId) throw new Error('Not signed in yet — try again in a moment.');
+      if (team.tokens < 3) throw new Error('Not enough tokens to trade.');
+
+      const song = await drawSong(sessionId, gmUserId);
+      if (!song) throw new Error('No songs left to draw from the library for this room.');
+
+      await supabase.from('teams').update({ tokens: team.tokens - 3 }).eq('id', team.id);
+      await supabase
+        .from('round_history')
+        .insert({ session_id: sessionId, team_id: team.id, event_type: 'trade', song_id: discardedSongId });
+
+      await recordSongPlay(gmUserId, song.id);
+      const currentRound: CurrentRound = { song_id: song.id, preview_url: song.previewUrl, phase: 'playing_audio' };
+      await supabase.from('sessions').update({ current_round: currentRound }).eq('id', sessionId);
+
+      return song;
+    },
+    [gmUserId]
+  );
+
   // Placement is auto-judged against the real release date — no GM
   // judgment call here, just the tap. Returns whether it was correct so the
   // caller can show that result immediately (GM-only, not persisted).
@@ -168,5 +193,5 @@ export function useGmActions() {
     []
   );
 
-  return { createSession, playSong, readyForGuess, placeCard, judgeTokenGuess, continueToNextTeam };
+  return { createSession, playSong, readyForGuess, placeCard, judgeTokenGuess, continueToNextTeam, tradeSong };
 }
