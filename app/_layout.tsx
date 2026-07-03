@@ -1,15 +1,15 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { useColorScheme } from 'react-native';
 
-import { GameStateProvider } from '@/lib/game-state';
+import { AuthProvider } from '@/lib/auth';
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <GameStateProvider>
+      <AuthProvider>
         <Stack screenOptions={{ headerShown: false }} />
-      </GameStateProvider>
+      </AuthProvider>
     </ThemeProvider>
   );
 }

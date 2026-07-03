@@ -1,5 +1,5 @@
-export type RoundPhase = 'idle' | 'playing_audio' | 'awaiting_placement' | 'awaiting_token_guess' | 'resolved';
-
+// Song identity fields (title/artist/releaseDate) are never fetched by
+// player devices — RLS restricts `song_library` SELECT to GMs only (§4).
 export type Song = {
   id: string;
   title: string;
@@ -9,25 +9,29 @@ export type Song = {
 
 export type TimelineEntry = Song;
 
-export type Team = {
+export type SessionStatus = 'lobby' | 'playing' | 'ended';
+
+// Mirrors the `sessions` table (§4). `current_round` is left untyped here —
+// its `{ song_id, preview_url, phase }` shape (and the identity-hiding that
+// requires) gets wired up properly in build step 6.
+export type SessionRow = {
   id: string;
-  name: string;
-  // Revealed at setup, anchors the timeline so the first real placement has
-  // something to compare against — never counts toward `timeline.length`,
-  // which is still the score (mirrors PLAN.md §4's array_length rule).
-  seedCard: Song;
-  timeline: TimelineEntry[];
-  tokens: number;
+  code: string;
+  gm_user_id: string;
+  status: SessionStatus;
+  target_score: number;
+  current_team_id: string | null;
+  winner_team_id: string | null;
+  current_round: unknown | null;
+  created_at: string;
 };
 
-export type GameState = {
-  roomCode: string;
-  targetScore: number;
-  currentTeamId: string;
-  phase: RoundPhase;
-  // Set once a song is drawn (playing_audio onward), cleared back to null at idle.
-  currentSong: Song | null;
-  lastPlacementCorrect: boolean | null;
-  lastTokenGuessCorrect: boolean | null;
-  teams: Team[];
+// Mirrors the `teams` table (§4).
+export type TeamRow = {
+  id: string;
+  session_id: string;
+  name: string;
+  timeline: TimelineEntry[];
+  tokens: number;
+  turn_order: number;
 };

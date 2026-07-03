@@ -3,9 +3,9 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
-import type { Team } from '@/lib/types';
+import type { TeamRow } from '@/lib/types';
 
-export function TurnIndicator({ teams, currentTeamId }: { teams: Team[]; currentTeamId: string }) {
+export function TurnIndicator({ teams, currentTeamId }: { teams: TeamRow[]; currentTeamId: string | null }) {
   return (
     <View style={styles.row}>
       {teams.map((team) => {

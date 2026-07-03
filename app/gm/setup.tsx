@@ -6,12 +6,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Colors, Spacing } from '@/constants/theme';
-import { useGameState } from '@/lib/game-state';
+import { useGmActions } from '@/hooks/useGmActions';
+import { useAuth } from '@/lib/auth';
 
 export default function GmSetupScreen() {
-  const { actions } = useGameState();
+  const { loading: authLoading, session: authSession } = useAuth();
+  const { createSession } = useGmActions();
   const [teamNames, setTeamNames] = useState(['Team 1', 'Team 2']);
   const [targetScore, setTargetScore] = useState('10');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const updateTeamName = (index: number, name: string) => {
     setTeamNames((prev) => prev.map((existing, i) => (i === index ? name : existing)));
@@ -21,11 +25,18 @@ export default function GmSetupScreen() {
 
   const removeTeam = (index: number) => setTeamNames((prev) => prev.filter((_, i) => i !== index));
 
-  const startGame = () => {
+  const startGame = async () => {
     const validNames = teamNames.map((name) => name.trim()).filter(Boolean);
-    if (validNames.length < 2) return;
-    actions.startGame(validNames, Number(targetScore) || 10);
-    router.replace('/gm/game');
+    if (validNames.length < 2 || submitting || authLoading || !authSession) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      const { sessionId } = await createSession(validNames, Number(targetScore) || 10);
+      router.replace({ pathname: '/gm/game', params: { sessionId } });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not create the room — try again.');
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -67,9 +78,15 @@ export default function GmSetupScreen() {
           />
         </View>
 
-        <Pressable style={styles.startButton} onPress={startGame}>
+        {error ? (
+          <ThemedText type="small" themeColor="text" style={styles.error}>
+            {error}
+          </ThemedText>
+        ) : null}
+
+        <Pressable style={styles.startButton} onPress={startGame} disabled={submitting || authLoading}>
           <ThemedText type="smallBold" themeColor="background">
-            Start Game
+            {submitting ? 'Creating room…' : authLoading ? 'Setting up your device…' : 'Start Game'}
           </ThemedText>
         </Pressable>
       </SafeAreaView>
@@ -119,5 +136,8 @@ const styles = StyleSheet.create({
     borderRadius: Spacing.two,
     paddingVertical: Spacing.three,
     backgroundColor: '#3c87f7',
+  },
+  error: {
+    color: '#c0392b',
   },
 });

@@ -3,11 +3,10 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
-import { mergedTimeline } from '@/lib/timeline';
-import type { Team } from '@/lib/types';
+import type { TeamRow } from '@/lib/types';
 
 type Props = {
-  team: Team;
+  team: TeamRow;
   selectable?: boolean;
   onSelectSlot?: (slotIndex: number) => void;
 };
@@ -22,8 +21,6 @@ function Slot({ index, selectable, onPress }: { index: number; selectable: boole
 }
 
 export function TeamTimeline({ team, selectable = false, onSelectSlot }: Props) {
-  const entries = mergedTimeline(team);
-
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -34,14 +31,9 @@ export function TeamTimeline({ team, selectable = false, onSelectSlot }: Props) 
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
         <Slot index={0} selectable={selectable} onPress={onSelectSlot} />
-        {entries.map((entry, i) => (
+        {team.timeline.map((entry, i) => (
           <View key={entry.id} style={styles.cardGroup}>
-            <ThemedView type={entry.isSeed ? 'backgroundSelected' : 'backgroundElement'} style={styles.card}>
-              {entry.isSeed ? (
-                <ThemedText type="code" themeColor="textSecondary">
-                  START
-                </ThemedText>
-              ) : null}
+            <ThemedView type="backgroundElement" style={styles.card}>
               <ThemedText type="small" numberOfLines={2}>
                 {entry.title}
               </ThemedText>
@@ -53,6 +45,11 @@ export function TeamTimeline({ team, selectable = false, onSelectSlot }: Props) 
             <Slot index={i + 1} selectable={selectable} onPress={onSelectSlot} />
           </View>
         ))}
+        {team.timeline.length === 0 ? (
+          <ThemedText type="small" themeColor="textSecondary" style={styles.emptyHint}>
+            No cards yet
+          </ThemedText>
+        ) : null}
       </ScrollView>
     </View>
   );
@@ -93,5 +90,8 @@ const styles = StyleSheet.create({
   },
   slotSpacer: {
     width: Spacing.two,
+  },
+  emptyHint: {
+    marginLeft: Spacing.two,
   },
 });

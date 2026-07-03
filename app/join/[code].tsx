@@ -1,4 +1,5 @@
-import { Redirect } from 'expo-router';
+import { Link, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -8,30 +9,66 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { TurnIndicator } from '@/components/TurnIndicator';
 import { Spacing } from '@/constants/theme';
-import { useGameState } from '@/lib/game-state';
+import { fetchSessionByCode, useSession } from '@/hooks/useSession';
+import { useTeams } from '@/hooks/useTeams';
 
-// Reads from the same in-memory GameStateProvider as the GM screen — there's
-// no real per-code session lookup until Supabase is wired up (§9 step 4).
-// Song identity (title/artist/date) is deliberately never read here, only
-// `state.phase` — mirrors the DB-level hiding the real backend will enforce.
+// The code -> session id lookup is a one-shot fetch (a wrong or missing code
+// gets a "not found" screen, not the board). Once resolved, useSession/
+// useTeams take over with live Realtime subscriptions (§9 step 5) — a write
+// on the GM device now shows up here without reloading.
+// Song identity is never fetched here at all — only §4's public fields.
 export default function JoinScreen() {
-  const { state } = useGameState();
+  const { code } = useLocalSearchParams<{ code: string }>();
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [lookupDone, setLookupDone] = useState(false);
 
-  if (!state.roomCode) return <Redirect href="/" />;
+  useEffect(() => {
+    let cancelled = false;
+    setLookupDone(false);
+    fetchSessionByCode(code ?? '').then((result) => {
+      if (!cancelled) {
+        setSessionId(result?.id ?? null);
+        setLookupDone(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [code]);
 
-  const isPlaying = state.phase !== 'idle';
+  const { session, loading: sessionLoading } = useSession(sessionId);
+  const { teams, loading: teamsLoading } = useTeams(sessionId);
+
+  if (!lookupDone || sessionLoading) return null;
+
+  if (!sessionId || !session) {
+    return (
+      <ThemedView style={styles.container}>
+        <SafeAreaView style={styles.notFoundSafeArea}>
+          <ThemedText type="title">Room not found</ThemedText>
+          <ThemedText type="small" themeColor="textSecondary">
+            No active game with code &quot;{code}&quot;. Double-check the code with your GM.
+          </ThemedText>
+          <Link href="/">
+            <ThemedText type="linkPrimary">Back to Home</ThemedText>
+          </Link>
+        </SafeAreaView>
+      </ThemedView>
+    );
+  }
+
+  if (teamsLoading) return null;
 
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
-          <RoomCodeBanner code={state.roomCode} />
-          <TurnIndicator teams={state.teams} currentTeamId={state.currentTeamId} />
-          {isPlaying ? <ThemedText type="smallBold">🎵 Playing…</ThemedText> : null}
+          <RoomCodeBanner code={session.code} />
+          <TurnIndicator teams={teams} currentTeamId={session.current_team_id} />
         </View>
 
         <ScrollView style={styles.boards} contentContainerStyle={styles.boardsContent}>
-          {state.teams.map((team) => (
+          {teams.map((team) => (
             <TeamTimeline key={team.id} team={team} />
           ))}
         </ScrollView>
@@ -49,6 +86,13 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
     paddingHorizontal: Spacing.three,
     paddingTop: Spacing.three,
+  },
+  notFoundSafeArea: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.four,
   },
   header: {
     gap: Spacing.two,

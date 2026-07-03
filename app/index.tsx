@@ -1,15 +1,20 @@
-import { Link } from 'expo-router';
-import { Pressable, StyleSheet } from 'react-native';
+import { Link, router } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, StyleSheet, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
-import { useGameState } from '@/lib/game-state';
+import { Colors, Spacing } from '@/constants/theme';
 
 export default function HomeScreen() {
-  const { state } = useGameState();
-  const hasActiveRoom = state.roomCode !== '';
+  const [codeInput, setCodeInput] = useState('');
+
+  const joinRoom = () => {
+    const code = codeInput.trim().toUpperCase();
+    if (!code) return;
+    router.push(`/join/${code}`);
+  };
 
   return (
     <ThemedView style={styles.container}>
@@ -24,13 +29,23 @@ export default function HomeScreen() {
           </Pressable>
         </Link>
 
-        <Link href={hasActiveRoom ? `/join/${state.roomCode}` : '/'} asChild>
-          <Pressable style={styles.buttonSecondary} disabled={!hasActiveRoom}>
-            <ThemedText type="smallBold" themeColor={hasActiveRoom ? 'text' : 'textSecondary'}>
-              {hasActiveRoom ? `Join Room (${state.roomCode})` : 'No active room yet'}
+        <ThemedView type="backgroundElement" style={styles.joinSection}>
+          <ThemedText type="small" themeColor="textSecondary">
+            Have a room code?
+          </ThemedText>
+          <TextInput
+            value={codeInput}
+            onChangeText={setCodeInput}
+            placeholder="Enter room code"
+            autoCapitalize="characters"
+            style={styles.input}
+          />
+          <Pressable style={styles.buttonSecondary} onPress={joinRoom} disabled={!codeInput.trim()}>
+            <ThemedText type="smallBold" themeColor={codeInput.trim() ? 'text' : 'textSecondary'}>
+              Join Room
             </ThemedText>
           </Pressable>
-        </Link>
+        </ThemedView>
       </SafeAreaView>
     </ThemedView>
   );
@@ -57,10 +72,24 @@ const styles = StyleSheet.create({
   },
   buttonSecondary: {
     width: '100%',
-    maxWidth: 320,
     alignItems: 'center',
     borderRadius: Spacing.two,
     paddingVertical: Spacing.three,
     borderWidth: 1,
+  },
+  joinSection: {
+    width: '100%',
+    maxWidth: 320,
+    borderRadius: Spacing.two,
+    padding: Spacing.three,
+    gap: Spacing.two,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: Colors.light.backgroundSelected,
+    borderRadius: Spacing.two,
+    paddingHorizontal: Spacing.two,
+    paddingVertical: Spacing.two,
+    letterSpacing: 2,
   },
 });
