@@ -10,6 +10,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { TurnIndicator } from '@/components/TurnIndicator';
 import { Spacing } from '@/constants/theme';
+import { useAudioPreview } from '@/hooks/useAudioPreview';
 import { useGmActions } from '@/hooks/useGmActions';
 import { useSession } from '@/hooks/useSession';
 import { useTeams } from '@/hooks/useTeams';
@@ -65,6 +66,19 @@ export default function GmGameScreen() {
       cancelled = true;
     };
   }, [songId]);
+
+  // preview_url is public per §4 (only title/artist/date are GM-only), so
+  // this doesn't need to wait on the resolvedSong fetch above.
+  const isPlayingPhase = session?.current_round?.phase === 'playing_audio';
+  const previewUrl = isPlayingPhase ? session?.current_round?.preview_url ?? null : null;
+  const audio = useAudioPreview(previewUrl);
+  useEffect(() => {
+    // Best-effort — web browsers can block autoplay this far from the
+    // originating click (it fires after a Realtime round-trip), so the
+    // manual Play/Replay button below is the reliable path, not this.
+    if (previewUrl) audio.play();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [previewUrl]);
 
   if (!sessionId) return <Redirect href="/gm/setup" />;
   if (sessionLoading || teamsLoading) return null;
@@ -149,6 +163,18 @@ export default function GmGameScreen() {
               <ThemedText type="smallBold">
                 {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
               </ThemedText>
+              <View style={styles.audioRow}>
+                <Pressable style={styles.audioButton} onPress={() => (audio.isPlaying ? audio.pause() : audio.play())}>
+                  <ThemedText type="smallBold" themeColor="background">
+                    {audio.isPlaying ? '⏸ Pause' : '▶ Play'}
+                  </ThemedText>
+                </Pressable>
+                <Pressable style={styles.audioButton} onPress={() => audio.play()}>
+                  <ThemedText type="smallBold" themeColor="background">
+                    🔁 Replay
+                  </ThemedText>
+                </Pressable>
+              </View>
               <PrimaryButton label="Ready for Guess" onPress={handleReadyForGuess} disabled={pending} />
             </>
           ) : null}
@@ -232,6 +258,17 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   primaryButton: {
+    alignSelf: 'flex-start',
+    borderRadius: Spacing.two,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.four,
+    backgroundColor: '#3c87f7',
+  },
+  audioRow: {
+    flexDirection: 'row',
+    gap: Spacing.two,
+  },
+  audioButton: {
     alignSelf: 'flex-start',
     borderRadius: Spacing.two,
     paddingVertical: Spacing.two,
