@@ -131,6 +131,8 @@ No play-history columns live here anymore — that tracking is per-GM now, not g
 
 Unique constraint on `(gm_user_id, song_id)` — one row per song per GM, upserted every time that GM draws that song. This is what makes the exclusion personal: your play history and Will's (if he ever hosts) never interfere with each other.
 
+**Growth is self-bounded, not a cleanup concern:** because draws upsert rather than insert, this table can never exceed `(number of GMs) × (song_library size)` — it doesn't grow with how many games get played, only with how many *distinct* songs a GM has ever drawn. No periodic cleanup is needed here. (The tables that *do* grow unboundedly with usage — `sessions`, `teams`, `round_history` — are addressed in the `round_history` section below; cleanup for those is deliberately deferred, see that note.)
+
 **⚠️ One thing worth flagging:** this only works as "tied to the person" for as long as `gm_user_id` stays stable across app sessions. With Supabase Anonymous Auth, that identity is a token stored on the device — it survives normal app use (closing/reopening the app) but *not* a fresh install, a cleared app data, or a different device. For personal use where you're reliably the one hosting from the same phone, this is a non-issue. If you ever want it to survive a reinstall or work across your devices, the fix is a trivial one-time "enter a GM name" step that gets used as a stable key instead of relying purely on the anon auth token — worth keeping in mind, not worth building for MVP.
 
 ### `round_history` (per-game event log — powers undo, manual correction, *and* the Who Won recap)
@@ -150,6 +152,8 @@ Every meaningful action during a game appends a row here: a placement result, a 
 1. **Undo/audit** — same as before, a record of what happened and why.
 2. **Who Won recap** — at game end, one query grouped by `team_id, event_type` gives you correct placements, tokens earned, and trades used per team, with zero extra bookkeeping during play.
 3. **No long-term storage concern** — this is scoped to a single `session_id` and only needs to live for that game night; nothing here needs to persist beyond it (you could periodically clean up old sessions' rows later, but that's a non-issue on Supabase's free tier at this scale).
+
+**Unlike `gm_song_plays`, this one (plus `sessions` and `teams`) genuinely does grow without bound** — a new row per event, per session, forever, with no automatic deletion. Deliberately deferred rather than solved: at personal-use scale (a session's worth of events is maybe 20–30 small rows) this is nowhere near Supabase's free-tier 500MB cap even after hundreds of game nights, so it's not worth building cleanup for until it's an actual problem. If it ever is, the fix is a periodic purge of `sessions` (and their `teams`/`round_history` rows) past `status = 'ended'` and older than some cutoff — not `gm_song_plays`, which never needs it.
 
 ### Row Level Security (the important part)
 

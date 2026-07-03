@@ -1,0 +1,47 @@
+import { useEffect } from 'react';
+import { Platform } from 'react-native';
+import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+
+// expo-audio's web player calls the underlying <audio>.play() without
+// awaiting or catching its promise, so a play() immediately followed by a
+// pause()/teardown (exactly what our best-effort autoplay attempt racing a
+// phase change can do) surfaces as an unhandled rejection — a well-known,
+// harmless browser quirk (https://goo.gl/LdLk22), not a real error. Filtering
+// only this specific message keeps genuine errors visible.
+function suppressBenignPlaybackAbortRejection() {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return () => {};
+  const handler = (event: PromiseRejectionEvent) => {
+    if (typeof event.reason?.message === 'string' && event.reason.message.includes('interrupted by a call to pause')) {
+      event.preventDefault();
+    }
+  };
+  window.addEventListener('unhandledrejection', handler);
+  return () => window.removeEventListener('unhandledrejection', handler);
+}
+
+// `useAudioPlayer` recreates the underlying player whenever `source` changes,
+// so passing the round's preview_url straight through gives us "load the new
+// song" for free — no manual load/unload bookkeeping needed here.
+export function useAudioPreview(previewUrl: string | null) {
+  useEffect(() => suppressBenignPlaybackAbortRejection(), []);
+
+  const player = useAudioPlayer(previewUrl ?? null);
+  const status = useAudioPlayerStatus(player);
+
+  const play = () => {
+    player.seekTo(0);
+    player.play();
+  };
+
+  const pause = () => {
+    player.pause();
+  };
+
+  return {
+    play,
+    pause,
+    isPlaying: status.playing,
+    isLoaded: status.isLoaded,
+    didJustFinish: status.didJustFinish,
+  };
+}
