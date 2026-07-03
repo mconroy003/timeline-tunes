@@ -59,12 +59,29 @@ export default function JoinScreen() {
 
   if (teamsLoading) return null;
 
+  const phase = session.current_round?.phase ?? null;
+  const statusLabel =
+    phase === 'playing_audio'
+      ? '🎵 Song playing…'
+      : phase === 'awaiting_placement'
+        ? '🤔 Placing the card…'
+        : phase === 'awaiting_token_guess'
+          ? '🎤 Naming the song…'
+          : phase === 'resolved'
+            ? '✓ Round resolved'
+            : null;
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
           <RoomCodeBanner code={session.code} />
           <TurnIndicator teams={teams} currentTeamId={session.current_team_id} />
+          {statusLabel ? (
+            <ThemedText type="smallBold" themeColor="textSecondary">
+              {statusLabel}
+            </ThemedText>
+          ) : null}
         </View>
 
         <ScrollView style={styles.boards} contentContainerStyle={styles.boardsContent}>

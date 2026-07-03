@@ -2,6 +2,9 @@ import { useCallback } from 'react';
 
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
+import { drawSong, recordSongPlay, shuffle } from '@/lib/song-drawing';
+import { correctSlotIndex, insertAtSlot, mergedTimeline, realInsertIndex } from '@/lib/timeline';
+import type { CurrentRound, Song, TeamRow } from '@/lib/types';
 
 function generateRoomCode(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -10,15 +13,13 @@ function generateRoomCode(): string {
 
 const UNIQUE_VIOLATION = '23505';
 
-// GM-only write operations (§7). Room creation is the only one wired up so
-// far — the round-loop actions (placeCard, judgeTokenGuess, advanceTurn)
-// land in step 6 once song drawing from the real library is in place.
+// GM-only write operations (§7).
 export function useGmActions() {
   const { session: authSession } = useAuth();
+  const gmUserId = authSession?.user.id;
 
   const createSession = useCallback(
     async (teamNames: string[], targetScore: number): Promise<{ sessionId: string; code: string }> => {
-      const gmUserId = authSession?.user.id;
       if (!gmUserId) throw new Error('Not signed in yet — try again in a moment.');
 
       let sessionId: string | null = null;
@@ -39,11 +40,34 @@ export function useGmActions() {
       }
       if (!sessionId) throw new Error('Could not generate a unique room code — please try again.');
 
+      // Seed cards need real records now — this GM can read song_library
+      // since the session row above already makes them qualify (RLS §4).
+      const { data: library, error: libraryError } = await supabase
+        .from('song_library')
+        .select('id, title, artist, release_date');
+      if (libraryError) throw libraryError;
+      if (!library || library.length < teamNames.length) {
+        throw new Error('Not enough songs in the library to seed every team.');
+      }
+      const seedSongs = shuffle(library).slice(0, teamNames.length);
+
       // order()'s column must be part of select() for a bulk insert's
       // RETURNING — PostgREST otherwise errors with "column does not exist".
       const { data: teamRows, error: teamsError } = await supabase
         .from('teams')
-        .insert(teamNames.map((name, index) => ({ session_id: sessionId, name, turn_order: index })))
+        .insert(
+          teamNames.map((name, index) => ({
+            session_id: sessionId,
+            name,
+            turn_order: index,
+            seed_card: {
+              id: seedSongs[index].id,
+              title: seedSongs[index].title,
+              artist: seedSongs[index].artist,
+              releaseDate: seedSongs[index].release_date,
+            },
+          }))
+        )
         .select('id, turn_order')
         .order('turn_order');
       if (teamsError) throw teamsError;
@@ -53,8 +77,96 @@ export function useGmActions() {
 
       return { sessionId, code };
     },
-    [authSession]
+    [gmUserId]
   );
 
-  return { createSession };
+  // Draws a song, logs the play against this GM's history, and publishes
+  // only the opaque {song_id, preview_url, phase} to the shared session row
+  // — title/artist/date never leave this device (§4).
+  const playSong = useCallback(
+    async (sessionId: string): Promise<Song> => {
+      if (!gmUserId) throw new Error('Not signed in yet — try again in a moment.');
+
+      const song = await drawSong(sessionId, gmUserId);
+      if (!song) throw new Error('No songs left to draw from the library for this room.');
+
+      await recordSongPlay(gmUserId, song.id);
+
+      const currentRound: CurrentRound = { song_id: song.id, preview_url: song.previewUrl, phase: 'playing_audio' };
+      await supabase.from('sessions').update({ current_round: currentRound, status: 'playing' }).eq('id', sessionId);
+
+      return song;
+    },
+    [gmUserId]
+  );
+
+  const readyForGuess = useCallback(async (sessionId: string, currentRound: CurrentRound) => {
+    const next: CurrentRound = { ...currentRound, phase: 'awaiting_placement' };
+    await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
+  }, []);
+
+  // Placement is auto-judged against the real release date — no GM
+  // judgment call here, just the tap. Returns whether it was correct so the
+  // caller can show that result immediately (GM-only, not persisted).
+  const placeCard = useCallback(
+    async (params: {
+      sessionId: string;
+      team: TeamRow;
+      song: Song;
+      slotIndex: number;
+      currentRound: CurrentRound;
+    }): Promise<boolean> => {
+      const { sessionId, team, song, slotIndex, currentRound } = params;
+      const merged = mergedTimeline(team);
+      const correct = correctSlotIndex(merged, song.releaseDate) === slotIndex;
+
+      if (correct) {
+        const newTimeline = insertAtSlot(team.timeline, realInsertIndex(merged, slotIndex), song);
+        await supabase.from('teams').update({ timeline: newTimeline }).eq('id', team.id);
+      }
+
+      await supabase
+        .from('round_history')
+        .insert({ session_id: sessionId, team_id: team.id, event_type: 'placement', song_id: song.id, correct });
+
+      const next: CurrentRound = { ...currentRound, phase: 'awaiting_token_guess' };
+      await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
+
+      return correct;
+    },
+    []
+  );
+
+  const judgeTokenGuess = useCallback(
+    async (params: { sessionId: string; team: TeamRow; song: Song; correct: boolean; currentRound: CurrentRound }) => {
+      const { sessionId, team, song, correct, currentRound } = params;
+
+      if (correct) {
+        await supabase.from('teams').update({ tokens: team.tokens + 1 }).eq('id', team.id);
+      }
+
+      await supabase
+        .from('round_history')
+        .insert({ session_id: sessionId, team_id: team.id, event_type: 'token_guess', song_id: song.id, correct });
+
+      const next: CurrentRound = { ...currentRound, phase: 'resolved' };
+      await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
+    },
+    []
+  );
+
+  // Target-score / Who Won detection is deliberately not implemented yet —
+  // that's build step 10. This just rotates turns indefinitely.
+  const continueToNextTeam = useCallback(
+    async (params: { sessionId: string; teams: TeamRow[]; currentTeamId: string }) => {
+      const { sessionId, teams, currentTeamId } = params;
+      const sorted = [...teams].sort((a, b) => a.turn_order - b.turn_order);
+      const currentIndex = sorted.findIndex((team) => team.id === currentTeamId);
+      const nextTeam = sorted[(currentIndex + 1) % sorted.length];
+      await supabase.from('sessions').update({ current_team_id: nextTeam.id, current_round: null }).eq('id', sessionId);
+    },
+    []
+  );
+
+  return { createSession, playSong, readyForGuess, placeCard, judgeTokenGuess, continueToNextTeam };
 }

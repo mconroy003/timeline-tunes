@@ -1,4 +1,4 @@
-import type { TimelineEntry } from '@/lib/types';
+import type { TeamRow, TimelineEntry } from '@/lib/types';
 
 // Full insertion: the correct slot is wherever `releaseDate` falls among the
 // already-sorted sequence, not just before/after a single reference card.
@@ -12,4 +12,23 @@ export function insertAtSlot<T>(sequence: T[], slot: number, entry: T): T[] {
   const next = [...sequence];
   next.splice(slot, 0, entry);
   return next;
+}
+
+export type DisplayEntry = TimelineEntry & { isSeed: boolean };
+
+// The seed card anchors the timeline for display and for judging placement,
+// but it's never part of the scored `timeline` array. This merges it into
+// the already-sorted scored timeline at its correct chronological spot.
+export function mergedTimeline(team: TeamRow): DisplayEntry[] {
+  const scored: DisplayEntry[] = team.timeline.map((entry) => ({ ...entry, isSeed: false }));
+  if (!team.seed_card) return scored;
+  const seedSlot = correctSlotIndex(team.timeline, team.seed_card.releaseDate);
+  return insertAtSlot(scored, seedSlot, { ...team.seed_card, isSeed: true });
+}
+
+// A slot index is chosen against the merged (seed + scored) sequence shown
+// on screen — this maps it back to the insertion index within the real,
+// scored `timeline` so the seed card is never actually stored there.
+export function realInsertIndex(merged: DisplayEntry[], mergedSlot: number): number {
+  return merged.slice(0, mergedSlot).filter((entry) => !entry.isSeed).length;
 }
