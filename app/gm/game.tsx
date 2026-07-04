@@ -4,8 +4,9 @@ import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AudioPlayerBar } from '@/components/AudioPlayerBar';
-import { JudgeControls } from '@/components/JudgeControls';
+import { JudgeSheet } from '@/components/JudgeSheet';
 import { PlacementResultBanner } from '@/components/PlacementResultBanner';
+import { PrimaryButton } from '@/components/PrimaryButton';
 import { RoomCodeBanner } from '@/components/RoomCodeBanner';
 import { TeamTimeline } from '@/components/TeamTimeline';
 import { ThemedText } from '@/components/themed-text';
@@ -18,35 +19,6 @@ import { useSession } from '@/hooks/useSession';
 import { useTeams } from '@/hooks/useTeams';
 import { fetchSongById } from '@/lib/song-drawing';
 import type { Song } from '@/lib/types';
-
-// `disabled` alone gives no visual feedback that a tap registered, which is
-// exactly what invites a user to keep tapping through a slow network
-// round-trip (drawing a song touches song_library + round_history +
-// gm_song_plays). `loading` swaps in a spinner so a single tap visibly
-// "took" while it's in flight.
-function PrimaryButton({
-  label,
-  onPress,
-  disabled,
-  loading,
-}: {
-  label: string;
-  onPress: () => void;
-  disabled?: boolean;
-  loading?: boolean;
-}) {
-  return (
-    <Pressable style={[styles.primaryButton, loading && styles.primaryButtonLoading]} onPress={onPress} disabled={disabled}>
-      {loading ? (
-        <ActivityIndicator color="#ffffff" size="small" />
-      ) : (
-        <ThemedText type="smallBold" themeColor="background">
-          {label}
-        </ThemedText>
-      )}
-    </Pressable>
-  );
-}
 
 export default function GmGameScreen() {
   const { sessionId } = useLocalSearchParams<{ sessionId: string }>();
@@ -89,7 +61,7 @@ export default function GmGameScreen() {
     // Best-effort — web browsers can block autoplay this far from the
     // originating click (it fires after a Realtime round-trip), so the
     // manual Play/Replay button below is the reliable path, not this.
-    if (previewUrl) audio.play();
+    if (previewUrl) audio.restart();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [previewUrl]);
 
@@ -224,100 +196,70 @@ export default function GmGameScreen() {
           <TurnIndicator teams={teams} currentTeamId={session.current_team_id} />
         </View>
 
+        {/* Capped height + its own internal scroll — without this, a long
+            action (e.g. Trade Song disabled state + explanatory text) could
+            grow tall enough to push the boards ScrollView below it down to
+            almost nothing. The busiest phase (bonus judging) moved out to
+            JudgeSheet entirely rather than trying to fit it in here. */}
         <ThemedView type="backgroundElement" style={styles.controlPanel}>
-          {actionError ? (
-            <ThemedText type="small" style={styles.error}>
-              {actionError}
-            </ThemedText>
-          ) : null}
+          <ScrollView contentContainerStyle={styles.controlPanelContent}>
+            {actionError ? (
+              <ThemedText type="small" style={styles.error}>
+                {actionError}
+              </ThemedText>
+            ) : null}
 
-          {!phase ? <PrimaryButton label="▶ Play Song" onPress={handlePlaySong} disabled={pending} loading={pending} /> : null}
+            {!phase ? <PrimaryButton label="▶ Play Song" onPress={handlePlaySong} disabled={pending} loading={pending} /> : null}
 
-          {phase === 'playing_audio' ? (
-            <>
-              {showSongIdentity && resolvedSong ? (
-                <ThemedText type="smallBold">
-                  {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
-                </ThemedText>
-              ) : (
-                <ThemedText type="small" themeColor="textSecondary">
-                  🎵 Hidden — it&apos;s your team&apos;s turn
-                </ThemedText>
-              )}
-              <PrimaryButton label="Ready for Guess" onPress={handleReadyForGuess} disabled={pending} loading={pending} />
-            </>
-          ) : null}
-
-          {phase === 'awaiting_placement' && currentTeam ? (
-            <>
-              {showSongIdentity && resolvedSong ? (
-                <ThemedText type="small" themeColor="textSecondary">
-                  🎵 {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
-                </ThemedText>
-              ) : null}
-              <ThemedText type="smallBold">Tap the correct slot in {currentTeam.name}&apos;s timeline below</ThemedText>
-              <Pressable
-                style={[styles.tradeButton, currentTeam.tokens < 3 && styles.tradeButtonDisabled]}
-                onPress={handleTradeSong}
-                disabled={pending || currentTeam.tokens < 3}
-              >
-                {pending ? (
-                  <ActivityIndicator color="#ffffff" size="small" />
+            {phase === 'playing_audio' ? (
+              <>
+                {showSongIdentity && resolvedSong ? (
+                  <ThemedText type="smallBold">
+                    {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
+                  </ThemedText>
                 ) : (
-                  <ThemedText type="smallBold" themeColor="background">
-                    🔁 Trade Song (3 tokens)
+                  <ThemedText type="small" themeColor="textSecondary">
+                    🎵 Hidden — it&apos;s your team&apos;s turn
                   </ThemedText>
                 )}
-              </Pressable>
-            </>
-          ) : null}
+                <PrimaryButton label="Ready for Guess" onPress={handleReadyForGuess} disabled={pending} loading={pending} />
+              </>
+            ) : null}
 
-          {/* Only gated behind a Reveal tap for the GM's own team — see
-              isGmTeamTurn above. Every other team's identity shows as soon
-              as this phase starts, in the block below. */}
-          {phase === 'awaiting_token_guess' && currentTeam && isGmTeamTurn && !revealed ? (
-            <>
-              <PlacementResultBanner correct={lastPlacementCorrect ?? false} />
-              <View style={styles.divider} />
-              <ThemedText type="smallBold">
-                Have {currentTeam.name} say the song title + artist out loud, then reveal to judge.
-              </ThemedText>
-              <PrimaryButton label="🔒 Reveal Answer" onPress={() => setRevealed(true)} disabled={pending} />
-            </>
-          ) : null}
-
-          {phase === 'awaiting_token_guess' && currentTeam && (!isGmTeamTurn || revealed) ? (
-            <>
-              <PlacementResultBanner correct={lastPlacementCorrect ?? false} />
-              <View style={styles.divider} />
-              {resolvedSong ? (
-                <ThemedView type="backgroundSelected" style={styles.identityReveal}>
-                  <ThemedText type="subtitle">{resolvedSong.title}</ThemedText>
-                  <ThemedText type="smallBold" themeColor="textSecondary">
-                    {resolvedSong.artist} · {resolvedSong.releaseDate.slice(0, 4)}
+            {phase === 'awaiting_placement' && currentTeam ? (
+              <>
+                {showSongIdentity && resolvedSong ? (
+                  <ThemedText type="small" themeColor="textSecondary">
+                    🎵 {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
                   </ThemedText>
-                </ThemedView>
-              ) : null}
-              <ThemedText type="small" themeColor="textSecondary">
-                🎤 SEPARATE BONUS — not the placement above
-              </ThemedText>
-              <JudgeControls
-                label={`Did ${currentTeam.name} name the song title + artist out loud correctly?`}
-                onCorrect={() => handleJudgeTokenGuess(true)}
-                onIncorrect={() => handleJudgeTokenGuess(false)}
-              />
-            </>
-          ) : null}
+                ) : null}
+                <ThemedText type="smallBold">Tap the correct slot in {currentTeam.name}&apos;s timeline below</ThemedText>
+                <Pressable
+                  style={[styles.tradeButton, currentTeam.tokens < 3 && styles.tradeButtonDisabled]}
+                  onPress={handleTradeSong}
+                  disabled={pending || currentTeam.tokens < 3}
+                >
+                  {pending ? (
+                    <ActivityIndicator color="#ffffff" size="small" />
+                  ) : (
+                    <ThemedText type="smallBold" themeColor="background">
+                      🔁 Trade Song (3 tokens)
+                    </ThemedText>
+                  )}
+                </Pressable>
+              </>
+            ) : null}
 
-          {phase === 'resolved' ? (
-            <>
-              <PlacementResultBanner correct={lastPlacementCorrect ?? false} />
-              <ThemedText type="small" themeColor="textSecondary">
-                🎤 Bonus (song + artist naming): {lastTokenGuessCorrect ? '✓ Correct — +1 token' : '✕ Incorrect'}
-              </ThemedText>
-              <PrimaryButton label="Next Team" onPress={handleNextTeam} disabled={pending} loading={pending} />
-            </>
-          ) : null}
+            {phase === 'resolved' ? (
+              <>
+                <PlacementResultBanner correct={lastPlacementCorrect ?? false} />
+                <ThemedText type="small" themeColor="textSecondary">
+                  🎤 Bonus (song + artist naming): {lastTokenGuessCorrect ? '✓ Correct — +1 token' : '✕ Incorrect'}
+                </ThemedText>
+                <PrimaryButton label="Next Team" onPress={handleNextTeam} disabled={pending} loading={pending} />
+              </>
+            ) : null}
+          </ScrollView>
         </ThemedView>
 
         <ScrollView style={styles.boards} contentContainerStyle={styles.boardsContent}>
@@ -341,11 +283,22 @@ export default function GmGameScreen() {
           <AudioPlayerBar
             label="🎵 Now playing"
             isPlaying={audio.isPlaying}
-            onTogglePlay={() => (audio.isPlaying ? audio.pause() : audio.play())}
-            onReplay={() => audio.play()}
+            onTogglePlay={() => (audio.isPlaying ? audio.pause() : audio.resume())}
+            onReplay={() => audio.restart()}
           />
         ) : null}
       </SafeAreaView>
+
+      <JudgeSheet
+        visible={phase === 'awaiting_token_guess' && !!currentTeam}
+        teamName={currentTeam?.name ?? ''}
+        placementCorrect={lastPlacementCorrect ?? false}
+        revealed={!isGmTeamTurn || revealed}
+        resolvedSong={resolvedSong}
+        onReveal={() => setRevealed(true)}
+        onJudge={handleJudgeTokenGuess}
+        disabled={pending}
+      />
     </ThemedView>
   );
 }
@@ -367,28 +320,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
   },
+  // Capped rather than left to grow with content — a tall action here used
+  // to be able to push the boards down to almost nothing. `boards` below
+  // gets a matching `minHeight` so between the two, the boards always keep
+  // a usable amount of room no matter which phase is showing.
   controlPanel: {
     borderRadius: Spacing.three,
+    maxHeight: 220,
+  },
+  controlPanelContent: {
     padding: Spacing.three,
     gap: Spacing.two,
-  },
-  primaryButton: {
-    alignSelf: 'flex-start',
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.four,
-    minWidth: 44,
-    alignItems: 'center',
-    backgroundColor: '#3c87f7',
-  },
-  primaryButtonLoading: {
-    opacity: 0.8,
-  },
-  identityReveal: {
-    borderRadius: Spacing.two,
-    padding: Spacing.three,
-    gap: Spacing.half,
-    alignItems: 'center',
   },
   tradeButton: {
     alignSelf: 'flex-start',
@@ -400,15 +342,12 @@ const styles = StyleSheet.create({
   tradeButtonDisabled: {
     opacity: 0.4,
   },
-  divider: {
-    height: 1,
-    backgroundColor: 'rgba(128,128,128,0.3)',
-  },
   error: {
     color: '#c0392b',
   },
   boards: {
     flex: 1,
+    minHeight: 180,
   },
   boardsContent: {
     gap: Spacing.four,
