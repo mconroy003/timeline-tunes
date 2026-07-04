@@ -1,6 +1,6 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { JudgeControls } from '@/components/JudgeControls';
@@ -17,12 +17,31 @@ import { useTeams } from '@/hooks/useTeams';
 import { fetchSongById } from '@/lib/song-drawing';
 import type { Song } from '@/lib/types';
 
-function PrimaryButton({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) {
+// `disabled` alone gives no visual feedback that a tap registered, which is
+// exactly what invites a user to keep tapping through a slow network
+// round-trip (drawing a song touches song_library + round_history +
+// gm_song_plays). `loading` swaps in a spinner so a single tap visibly
+// "took" while it's in flight.
+function PrimaryButton({
+  label,
+  onPress,
+  disabled,
+  loading,
+}: {
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+  loading?: boolean;
+}) {
   return (
-    <Pressable style={styles.primaryButton} onPress={onPress} disabled={disabled}>
-      <ThemedText type="smallBold" themeColor="background">
-        {label}
-      </ThemedText>
+    <Pressable style={[styles.primaryButton, loading && styles.primaryButtonLoading]} onPress={onPress} disabled={disabled}>
+      {loading ? (
+        <ActivityIndicator color="#ffffff" size="small" />
+      ) : (
+        <ThemedText type="smallBold" themeColor="background">
+          {label}
+        </ThemedText>
+      )}
     </Pressable>
   );
 }
@@ -168,10 +187,44 @@ export default function GmGameScreen() {
     await actions.continueToNextTeam({ sessionId: session.id, teams, currentTeamId: session.current_team_id });
   });
 
+  // Manual early stop — e.g. everyone's ready to quit before anyone hits
+  // target_score, or (in practice) a leftover test session that never
+  // reached a real end state. Whoever's ahead becomes the "winner" so the
+  // Who Won recap still has something sensible to show.
+  const confirmEndGameEarly = () => {
+    const message = 'This ends the game now for everyone. Whoever is currently ahead will be shown as the winner.';
+    const doEndGame = () =>
+      runAction(async () => {
+        const leader = [...teams].sort((a, b) => b.timeline.length - a.timeline.length || a.turn_order - b.turn_order)[0];
+        await actions.endGame({ sessionId: session.id, winnerTeamId: leader.id });
+      });
+
+    // RN's Alert.alert() is a documented no-op on web (react-native-web has
+    // no dialog UI backing it), so this app also targets web (per
+    // app.json), fall back to window.confirm there instead of silently
+    // doing nothing when tapped.
+    if (Platform.OS === 'web') {
+      if (window.confirm(`End Game Early?\n\n${message}`)) doEndGame();
+      return;
+    }
+
+    Alert.alert('End Game Early?', message, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Yes, End Game', style: 'destructive', onPress: doEndGame },
+    ]);
+  };
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
+          <View style={styles.topRow}>
+            <Pressable onPress={confirmEndGameEarly} disabled={pending} hitSlop={8}>
+              <ThemedText type="small" themeColor="textSecondary">
+                End Game
+              </ThemedText>
+            </Pressable>
+          </View>
           <RoomCodeBanner code={session.code} />
           <TurnIndicator teams={teams} currentTeamId={session.current_team_id} />
         </View>
@@ -183,7 +236,7 @@ export default function GmGameScreen() {
             </ThemedText>
           ) : null}
 
-          {!phase ? <PrimaryButton label="▶ Play Song" onPress={handlePlaySong} disabled={pending} /> : null}
+          {!phase ? <PrimaryButton label="▶ Play Song" onPress={handlePlaySong} disabled={pending} loading={pending} /> : null}
 
           {phase === 'playing_audio' && resolvedSong ? (
             <>
@@ -213,7 +266,7 @@ export default function GmGameScreen() {
                   </ThemedText>
                 </Pressable>
               </View>
-              <PrimaryButton label="Ready for Guess" onPress={handleReadyForGuess} disabled={pending} />
+              <PrimaryButton label="Ready for Guess" onPress={handleReadyForGuess} disabled={pending} loading={pending} />
             </>
           ) : null}
 
@@ -230,9 +283,13 @@ export default function GmGameScreen() {
                 onPress={handleTradeSong}
                 disabled={pending || currentTeam.tokens < 3}
               >
-                <ThemedText type="smallBold" themeColor="background">
-                  🔁 Trade Song (3 tokens)
-                </ThemedText>
+                {pending ? (
+                  <ActivityIndicator color="#ffffff" size="small" />
+                ) : (
+                  <ThemedText type="smallBold" themeColor="background">
+                    🔁 Trade Song (3 tokens)
+                  </ThemedText>
+                )}
               </Pressable>
             </>
           ) : null}
@@ -274,7 +331,7 @@ export default function GmGameScreen() {
               <ThemedText type="small" themeColor="textSecondary">
                 🎤 Bonus (song + artist naming): {lastTokenGuessCorrect ? '✓ Correct — +1 token' : '✕ Incorrect'}
               </ThemedText>
-              <PrimaryButton label="Next Team" onPress={handleNextTeam} disabled={pending} />
+              <PrimaryButton label="Next Team" onPress={handleNextTeam} disabled={pending} loading={pending} />
             </>
           ) : null}
         </ThemedView>
@@ -308,6 +365,10 @@ const styles = StyleSheet.create({
   header: {
     gap: Spacing.two,
   },
+  topRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+  },
   controlPanel: {
     borderRadius: Spacing.three,
     padding: Spacing.three,
@@ -318,7 +379,12 @@ const styles = StyleSheet.create({
     borderRadius: Spacing.two,
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.four,
+    minWidth: 44,
+    alignItems: 'center',
     backgroundColor: '#3c87f7',
+  },
+  primaryButtonLoading: {
+    opacity: 0.8,
   },
   audioRow: {
     flexDirection: 'row',

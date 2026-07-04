@@ -25,8 +25,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (cancelled) return;
 
       if (existing.session) {
-        setState({ session: existing.session, loading: false });
-        return;
+        // getSession() only reads the locally cached token — it doesn't
+        // confirm the underlying user still exists server-side. If it was
+        // removed (e.g. a database reset), every write silently fails with
+        // a foreign-key violation on gm_user_id, so verify against the
+        // server before trusting the cached session.
+        const { error: verifyError } = await supabase.auth.getUser();
+        if (cancelled) return;
+        if (!verifyError) {
+          setState({ session: existing.session, loading: false });
+          return;
+        }
+        await supabase.auth.signOut();
+        if (cancelled) return;
       }
 
       const { data, error } = await supabase.auth.signInAnonymously();
