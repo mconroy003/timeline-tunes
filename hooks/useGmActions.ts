@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 import { drawSong, recordSongPlay, shuffle } from '@/lib/song-drawing';
-import { correctSlotIndex, insertAtSlot, mergedTimeline, realInsertIndex } from '@/lib/timeline';
+import { correctSlotIndex, insertAtSlot, mergedTimeline, nextTeamInOrder, realInsertIndex } from '@/lib/timeline';
 import type { CurrentRound, Song, TeamRow, TimelineEntry } from '@/lib/types';
 
 function generateRoomCode(): string {
@@ -159,7 +159,10 @@ export function useGmActions() {
         .from('round_history')
         .insert({ session_id: sessionId, team_id: team.id, event_type: 'placement', song_id: song.id, correct });
 
-      const next: CurrentRound = { ...currentRound, phase: 'awaiting_token_guess' };
+      // `placement_correct` is a plain boolean, not song identity, so it's
+      // safe to broadcast — it's what lets player devices show a result
+      // banner even though they never see the song itself (§4).
+      const next: CurrentRound = { ...currentRound, phase: 'awaiting_token_guess', placement_correct: correct };
       await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
 
       return correct;
@@ -179,7 +182,7 @@ export function useGmActions() {
         .from('round_history')
         .insert({ session_id: sessionId, team_id: team.id, event_type: 'token_guess', song_id: song.id, correct });
 
-      const next: CurrentRound = { ...currentRound, phase: 'resolved' };
+      const next: CurrentRound = { ...currentRound, phase: 'resolved', token_guess_correct: correct };
       await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
     },
     []
@@ -188,9 +191,8 @@ export function useGmActions() {
   const continueToNextTeam = useCallback(
     async (params: { sessionId: string; teams: TeamRow[]; currentTeamId: string }) => {
       const { sessionId, teams, currentTeamId } = params;
-      const sorted = [...teams].sort((a, b) => a.turn_order - b.turn_order);
-      const currentIndex = sorted.findIndex((team) => team.id === currentTeamId);
-      const nextTeam = sorted[(currentIndex + 1) % sorted.length];
+      const nextTeam = nextTeamInOrder(teams, currentTeamId);
+      if (!nextTeam) return;
       await supabase.from('sessions').update({ current_team_id: nextTeam.id, current_round: null }).eq('id', sessionId);
     },
     []

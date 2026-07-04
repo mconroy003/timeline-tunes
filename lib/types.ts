@@ -17,11 +17,16 @@ export type RoundPhase = 'playing_audio' | 'awaiting_placement' | 'awaiting_toke
 
 // Deliberately only `song_id` + `preview_url` — never title/artist/date.
 // This row is broadcast to every device via Realtime, so identity hiding is
-// enforced by what we choose to put here, not by RLS (§4).
+// enforced by what we choose to put here, not by RLS (§4). The two
+// `*_correct` booleans are safe to include, though: they carry no song
+// identity, just a yes/no outcome, and are what lets player devices show a
+// result banner for a round they can't otherwise see the details of.
 export type CurrentRound = {
   song_id: string;
   preview_url: string;
   phase: RoundPhase;
+  placement_correct?: boolean;
+  token_guess_correct?: boolean;
 };
 
 // Mirrors the `sessions` table (§4).

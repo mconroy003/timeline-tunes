@@ -1,0 +1,5811 @@
+{
+  "generatedAt": "2026-07-04T05:14:45.354Z",
+  "totalSongs": 978,
+  "checked": 978,
+  "corrections": [
+    {
+      "title": "Help Me, Rhonda",
+      "artist": "The Beach Boys",
+      "storedReleaseDate": "1965-04-05",
+      "musicBrainzFirstReleaseDate": "1967",
+      "yearMismatch": true
+    },
+    {
+      "title": "King of the Road",
+      "artist": "Roger Miller",
+      "storedReleaseDate": "1965-01-01",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": true
+    },
+    {
+      "title": "The Birds and the Bees",
+      "artist": "Jewel Akens",
+      "storedReleaseDate": "2001-10-23",
+      "musicBrainzFirstReleaseDate": "1964",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hold Me, Thrill Me, Kiss Me",
+      "artist": "Mel Carter",
+      "storedReleaseDate": "1996-01-01",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": true
+    },
+    {
+      "title": "Shotgun",
+      "artist": "Junior Walker & The All Stars",
+      "storedReleaseDate": "1965-02-13",
+      "musicBrainzFirstReleaseDate": "2020-11-02",
+      "yearMismatch": true
+    },
+    {
+      "title": "This Diamond Ring",
+      "artist": "Gary Lewis & The Playboys",
+      "storedReleaseDate": "1965-03-01",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": true
+    },
+    {
+      "title": "The In Crowd",
+      "artist": "Ramsey Lewis Trio",
+      "storedReleaseDate": "2004-01-01",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": true
+    },
+    {
+      "title": "Mrs. Brown, You've Got a Lovely Daughter",
+      "artist": "Herman's Hermits",
+      "storedReleaseDate": "1968-09-15",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": true
+    },
+    {
+      "title": "Bridge Over Troubled Water",
+      "artist": "Simon & Garfunkel",
+      "storedReleaseDate": "1970-01-20",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": true
+    },
+    {
+      "title": "American Woman",
+      "artist": "The Guess Who",
+      "storedReleaseDate": "1970-01-01",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": true
+    },
+    {
+      "title": "Raindrops Keep Fallin' On My Head",
+      "artist": "B.J. Thomas",
+      "storedReleaseDate": "1970-01-01",
+      "musicBrainzFirstReleaseDate": "1969",
+      "yearMismatch": true
+    },
+    {
+      "title": "Ain't No Mountain High Enough",
+      "artist": "Diana Ross",
+      "storedReleaseDate": "1970-06-19",
+      "musicBrainzFirstReleaseDate": "1971-03-29",
+      "yearMismatch": true
+    },
+    {
+      "title": "Get Ready",
+      "artist": "Rare Earth",
+      "storedReleaseDate": "1969-01-01",
+      "musicBrainzFirstReleaseDate": "1968",
+      "yearMismatch": true
+    },
+    {
+      "title": "Let It Be",
+      "artist": "The Beatles",
+      "storedReleaseDate": "1970-03-06",
+      "musicBrainzFirstReleaseDate": "1972-05-29",
+      "yearMismatch": true
+    },
+    {
+      "title": "Band of Gold",
+      "artist": "Freda Payne",
+      "storedReleaseDate": "2000-06-18",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hitchin' A Ride",
+      "artist": "Vanity Fare",
+      "storedReleaseDate": "1968-01-01",
+      "musicBrainzFirstReleaseDate": "1969",
+      "yearMismatch": true
+    },
+    {
+      "title": "Love Will Keep Us Together",
+      "artist": "Captain & Tennille",
+      "storedReleaseDate": "1975-01-01",
+      "musicBrainzFirstReleaseDate": "1976",
+      "yearMismatch": true
+    },
+    {
+      "title": "Rhinestone Cowboy",
+      "artist": "Glen Campbell",
+      "storedReleaseDate": "1975-01-01",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": true
+    },
+    {
+      "title": "Kung Fu Fighting",
+      "artist": "Carl Douglas",
+      "storedReleaseDate": "1974-01-01",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": true
+    },
+    {
+      "title": "Poison",
+      "artist": "Bell Biv DeVoe",
+      "storedReleaseDate": "1990-02-24",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": true
+    },
+    {
+      "title": "I Wanna Know",
+      "artist": "Joe",
+      "storedReleaseDate": "1999-07-16",
+      "musicBrainzFirstReleaseDate": "1998-01-01",
+      "yearMismatch": true
+    },
+    {
+      "title": "Since U Been Gone",
+      "artist": "Kelly Clarkson",
+      "storedReleaseDate": "2004-11-16",
+      "musicBrainzFirstReleaseDate": "2003",
+      "yearMismatch": true
+    },
+    {
+      "title": "Behind These Hazel Eyes",
+      "artist": "Kelly Clarkson",
+      "storedReleaseDate": "2004-11-30",
+      "musicBrainzFirstReleaseDate": "2003",
+      "yearMismatch": true
+    },
+    {
+      "title": "Mr. Brightside",
+      "artist": "The Killers",
+      "storedReleaseDate": "2003-09-23",
+      "musicBrainzFirstReleaseDate": "2001",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hey, Soul Sister (Country Mix)",
+      "artist": "Train",
+      "storedReleaseDate": "2009-10-27",
+      "musicBrainzFirstReleaseDate": "2010-06-29",
+      "yearMismatch": true
+    },
+    {
+      "title": "Nothin' On You (feat. Bruno Mars)",
+      "artist": "B.o.B",
+      "storedReleaseDate": "2009-12-15",
+      "musicBrainzFirstReleaseDate": "2024",
+      "yearMismatch": true
+    },
+    {
+      "title": "He'll Have To Go",
+      "artist": "Jim Reeves",
+      "storedReleaseDate": "2014-02-10",
+      "musicBrainzFirstReleaseDate": "1964",
+      "yearMismatch": true
+    },
+    {
+      "title": "Cathy's Clown",
+      "artist": "The Everly Brothers",
+      "storedReleaseDate": "1960-01-01",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": true
+    },
+    {
+      "title": "Running Bear",
+      "artist": "Johnny Preston",
+      "storedReleaseDate": "1960-12-03",
+      "musicBrainzFirstReleaseDate": "1959",
+      "yearMismatch": true
+    },
+    {
+      "title": "Teen Angel (Rerecorded)",
+      "artist": "Mark Dinning",
+      "storedReleaseDate": "1981-01-01",
+      "musicBrainzFirstReleaseDate": "2010-01-29",
+      "yearMismatch": true
+    },
+    {
+      "title": "I'm Sorry",
+      "artist": "Brenda Lee",
+      "storedReleaseDate": "1960-05-16",
+      "musicBrainzFirstReleaseDate": "1966",
+      "yearMismatch": true
+    },
+    {
+      "title": "It's Now or Never",
+      "artist": "Elvis Presley",
+      "storedReleaseDate": "1960-07-05",
+      "musicBrainzFirstReleaseDate": "1978",
+      "yearMismatch": true
+    },
+    {
+      "title": "Stuck On You",
+      "artist": "Elvis Presley",
+      "storedReleaseDate": "1960-03-23",
+      "musicBrainzFirstReleaseDate": "1976",
+      "yearMismatch": true
+    },
+    {
+      "title": "The Twist",
+      "artist": "Chubby Checker",
+      "storedReleaseDate": "1960-06-01",
+      "musicBrainzFirstReleaseDate": "1976",
+      "yearMismatch": true
+    },
+    {
+      "title": "Everybody's Somebody's Fool",
+      "artist": "Connie Francis",
+      "storedReleaseDate": "1963-10-01",
+      "musicBrainzFirstReleaseDate": "1960",
+      "yearMismatch": true
+    },
+    {
+      "title": "Wild One",
+      "artist": "Bobby Rydell",
+      "storedReleaseDate": "1960-01-01",
+      "musicBrainzFirstReleaseDate": "1981",
+      "yearMismatch": true
+    },
+    {
+      "title": "Greenfields",
+      "artist": "The Brothers Four",
+      "storedReleaseDate": "1920-01-01",
+      "musicBrainzFirstReleaseDate": "1960",
+      "yearMismatch": true
+    },
+    {
+      "title": "El Paso",
+      "artist": "Marty Robbins",
+      "storedReleaseDate": "1957-01-01",
+      "musicBrainzFirstReleaseDate": "1959",
+      "yearMismatch": true
+    },
+    {
+      "title": "My Heart Has a Mind of Its Own",
+      "artist": "Connie Francis",
+      "storedReleaseDate": "1963-10-01",
+      "musicBrainzFirstReleaseDate": "1960-08",
+      "yearMismatch": true
+    },
+    {
+      "title": "Sweet Nothin's",
+      "artist": "Brenda Lee",
+      "storedReleaseDate": "1960-08-01",
+      "musicBrainzFirstReleaseDate": "1966",
+      "yearMismatch": true
+    },
+    {
+      "title": "Itsy Bitsy Teenie Weenie Yellow Polka Dot Bikini",
+      "artist": "Brian Hyland",
+      "storedReleaseDate": "1959-06-01",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": true
+    },
+    {
+      "title": "Only the Lonely (Know the Way I Feel)",
+      "artist": "Roy Orbison",
+      "storedReleaseDate": "1960-01-01",
+      "musicBrainzFirstReleaseDate": "1962-08-01",
+      "yearMismatch": true
+    },
+    {
+      "title": "Where or When",
+      "artist": "Dion",
+      "storedReleaseDate": "2003-06-24",
+      "musicBrainzFirstReleaseDate": "1959",
+      "yearMismatch": true
+    },
+    {
+      "title": "Puppy Love",
+      "artist": "Paul Anka",
+      "storedReleaseDate": "1959-01-02",
+      "musicBrainzFirstReleaseDate": "1960",
+      "yearMismatch": true
+    },
+    {
+      "title": "Why",
+      "artist": "Frankie Avalon",
+      "storedReleaseDate": "1960-05-01",
+      "musicBrainzFirstReleaseDate": "1964",
+      "yearMismatch": true
+    },
+    {
+      "title": "Walk, Don't Run",
+      "artist": "The Ventures",
+      "storedReleaseDate": "1960-01-01",
+      "musicBrainzFirstReleaseDate": "1976",
+      "yearMismatch": true
+    },
+    {
+      "title": "Save the Last Dance for Me",
+      "artist": "The Drifters",
+      "storedReleaseDate": "1960-08-01",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": true
+    },
+    {
+      "title": "Chain Gang",
+      "artist": "Sam Cooke",
+      "storedReleaseDate": "1960-07-26",
+      "musicBrainzFirstReleaseDate": "1961",
+      "yearMismatch": true
+    },
+    {
+      "title": "Let It Be Me",
+      "artist": "The Everly Brothers",
+      "storedReleaseDate": "1959-01-01",
+      "musicBrainzFirstReleaseDate": "1983",
+      "yearMismatch": true
+    },
+    {
+      "title": "Good Timin'",
+      "artist": "Jimmy Jones",
+      "storedReleaseDate": "1960-01-01",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": true
+    },
+    {
+      "title": "Beyond the Sea",
+      "artist": "Bobby Darin",
+      "storedReleaseDate": "1959-03-01",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": true
+    },
+    {
+      "title": "Night",
+      "artist": "Jackie Wilson",
+      "storedReleaseDate": "2002-02-12",
+      "musicBrainzFirstReleaseDate": "1960",
+      "yearMismatch": true
+    },
+    {
+      "title": "Burning Bridges",
+      "artist": "Jack Scott",
+      "storedReleaseDate": "1990-10-08",
+      "musicBrainzFirstReleaseDate": "1960",
+      "yearMismatch": true
+    },
+    {
+      "title": "The Big Hurt",
+      "artist": "Miss Toni Fisher",
+      "storedReleaseDate": "2023-09-29",
+      "musicBrainzFirstReleaseDate": "1959-09",
+      "yearMismatch": true
+    },
+    {
+      "title": "Lonely Blue Boy",
+      "artist": "Conway Twitty",
+      "storedReleaseDate": "1960-01-01",
+      "musicBrainzFirstReleaseDate": "1959",
+      "yearMismatch": true
+    },
+    {
+      "title": "Pretty Blue Eyes",
+      "artist": "Steve Lawrence",
+      "storedReleaseDate": "2004-06-08",
+      "musicBrainzFirstReleaseDate": "1959-10",
+      "yearMismatch": true
+    },
+    {
+      "title": "Surfin' U.S.A.",
+      "artist": "The Beach Boys",
+      "storedReleaseDate": "1963-03-04",
+      "musicBrainzFirstReleaseDate": "1973-11-19",
+      "yearMismatch": true
+    },
+    {
+      "title": "Blue Velvet",
+      "artist": "Bobby Vinton",
+      "storedReleaseDate": "1987-01-01",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": true
+    },
+    {
+      "title": "Fingertips (Pt. 2)",
+      "artist": "Stevie Wonder",
+      "storedReleaseDate": "1963-05-21",
+      "musicBrainzFirstReleaseDate": "2016",
+      "yearMismatch": true
+    },
+    {
+      "title": "My Boyfriend's Back (Single Version)",
+      "artist": "The Angels",
+      "storedReleaseDate": "1963-07-01",
+      "musicBrainzFirstReleaseDate": "1996",
+      "yearMismatch": true
+    },
+    {
+      "title": "Sukiyaki",
+      "artist": "Kyu Sakamoto",
+      "storedReleaseDate": "2000-08-08",
+      "musicBrainzFirstReleaseDate": "2005",
+      "yearMismatch": true
+    },
+    {
+      "title": "Wipe Out",
+      "artist": "The Surfaris",
+      "storedReleaseDate": "2003-01-01",
+      "musicBrainzFirstReleaseDate": "1976",
+      "yearMismatch": true
+    },
+    {
+      "title": "Walk Like a Man",
+      "artist": "The Four Seasons",
+      "storedReleaseDate": "1963-01-01",
+      "musicBrainzFirstReleaseDate": "1975",
+      "yearMismatch": true
+    },
+    {
+      "title": "Mockingbird",
+      "artist": "Inez and Charlie Foxx",
+      "storedReleaseDate": "2011-01-01",
+      "musicBrainzFirstReleaseDate": "1966",
+      "yearMismatch": true
+    },
+    {
+      "title": "I Will Follow Him",
+      "artist": "Peggy March",
+      "storedReleaseDate": "1900-01-01",
+      "musicBrainzFirstReleaseDate": "1963",
+      "yearMismatch": true
+    },
+    {
+      "title": "Pipeline",
+      "artist": "The Chantays",
+      "storedReleaseDate": "1963-01-01",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": true
+    },
+    {
+      "title": "It's My Party",
+      "artist": "Lesley Gore",
+      "storedReleaseDate": "1963-04-05",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": true
+    },
+    {
+      "title": "Blame It on the Bossa Nova",
+      "artist": "Eydie Gorme",
+      "storedReleaseDate": "1963-01-04",
+      "musicBrainzFirstReleaseDate": "1962",
+      "yearMismatch": true
+    },
+    {
+      "title": "You Can't Sit Down",
+      "artist": "The Dovells",
+      "storedReleaseDate": "2020-05-28",
+      "musicBrainzFirstReleaseDate": "1963-03",
+      "yearMismatch": true
+    },
+    {
+      "title": "The End of the World",
+      "artist": "Skeeter Davis",
+      "storedReleaseDate": "1962-10-01",
+      "musicBrainzFirstReleaseDate": "1975",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hey Paula",
+      "artist": "Paul & Paula",
+      "storedReleaseDate": "2022-09-30",
+      "musicBrainzFirstReleaseDate": "1962",
+      "yearMismatch": true
+    },
+    {
+      "title": "Denise",
+      "artist": "Randy & The Rainbows",
+      "storedReleaseDate": "2010-01-01",
+      "musicBrainzFirstReleaseDate": "1963-03",
+      "yearMismatch": true
+    },
+    {
+      "title": "Walk Right In",
+      "artist": "The Rooftop Singers",
+      "storedReleaseDate": "1992-01-01",
+      "musicBrainzFirstReleaseDate": "1972",
+      "yearMismatch": true
+    },
+    {
+      "title": "Ruby Baby",
+      "artist": "Dion",
+      "storedReleaseDate": "1963-01-01",
+      "musicBrainzFirstReleaseDate": "1962-12-28",
+      "yearMismatch": true
+    },
+    {
+      "title": "Our Day Will Come",
+      "artist": "Ruby & The Romantics",
+      "storedReleaseDate": "1963-01-01",
+      "musicBrainzFirstReleaseDate": "1962-12",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hello Stranger",
+      "artist": "Barbara Lewis",
+      "storedReleaseDate": "2008-08-06",
+      "musicBrainzFirstReleaseDate": "1986",
+      "yearMismatch": true
+    },
+    {
+      "title": "The Monkey Time",
+      "artist": "Major Lance",
+      "storedReleaseDate": "1963-06-07",
+      "musicBrainzFirstReleaseDate": "1964",
+      "yearMismatch": true
+    },
+    {
+      "title": "Candy Girl",
+      "artist": "The Four Seasons",
+      "storedReleaseDate": "1963-01-01",
+      "musicBrainzFirstReleaseDate": "1964-10-01",
+      "yearMismatch": true
+    },
+    {
+      "title": "Mr. Tambourine Man",
+      "artist": "The Byrds",
+      "storedReleaseDate": "1965-06-21",
+      "musicBrainzFirstReleaseDate": "1975",
+      "yearMismatch": true
+    },
+    {
+      "title": "Cast Your Fate to the Wind",
+      "artist": "Sounds Orchestral",
+      "storedReleaseDate": "1965-06-05",
+      "musicBrainzFirstReleaseDate": "1964",
+      "yearMismatch": true
+    },
+    {
+      "title": "Yes, I'm Ready",
+      "artist": "Barbara Mason",
+      "storedReleaseDate": "1968-01-01",
+      "musicBrainzFirstReleaseDate": "1965-10",
+      "yearMismatch": true
+    },
+    {
+      "title": "Ticket to Ride",
+      "artist": "The Beatles",
+      "storedReleaseDate": "1965-04-09",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": true
+    },
+    {
+      "title": "The Name Game",
+      "artist": "Shirley Ellis",
+      "storedReleaseDate": "1965-01-01",
+      "musicBrainzFirstReleaseDate": "1964-11",
+      "yearMismatch": true
+    },
+    {
+      "title": "I Know A Place",
+      "artist": "Petula Clark",
+      "storedReleaseDate": "2004-01-01",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": true
+    },
+    {
+      "title": "Back In My Arms Again",
+      "artist": "The Supremes",
+      "storedReleaseDate": "2003-01-01",
+      "musicBrainzFirstReleaseDate": "1965-04-15",
+      "yearMismatch": true
+    },
+    {
+      "title": "Jolly Green Giant",
+      "artist": "The Kingsmen",
+      "storedReleaseDate": "2006-01-31",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hey Jude",
+      "artist": "The Beatles",
+      "storedReleaseDate": "1968-08-26",
+      "musicBrainzFirstReleaseDate": "1978",
+      "yearMismatch": true
+    },
+    {
+      "title": "Love Is Blue",
+      "artist": "Paul Mauriat",
+      "storedReleaseDate": "1987-01-01",
+      "musicBrainzFirstReleaseDate": "1967",
+      "yearMismatch": true
+    },
+    {
+      "title": "(Sittin' On) The Dock of the Bay",
+      "artist": "Otis Redding",
+      "storedReleaseDate": "1968-01-08",
+      "musicBrainzFirstReleaseDate": "1964",
+      "yearMismatch": true
+    },
+    {
+      "title": "People Got to Be Free",
+      "artist": "The Rascals",
+      "storedReleaseDate": "1968-07-01",
+      "musicBrainzFirstReleaseDate": "1986",
+      "yearMismatch": true
+    },
+    {
+      "title": "Little Green Apples",
+      "artist": "O.C. Smith",
+      "storedReleaseDate": "1976-01-01",
+      "musicBrainzFirstReleaseDate": "1968",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hello, I Love You",
+      "artist": "The Doors",
+      "storedReleaseDate": "1968-07-03",
+      "musicBrainzFirstReleaseDate": "1970-11",
+      "yearMismatch": true
+    },
+    {
+      "title": "I Wish It Would Rain",
+      "artist": "The Temptations",
+      "storedReleaseDate": "1967-12-21",
+      "musicBrainzFirstReleaseDate": "1968-04-29",
+      "yearMismatch": true
+    },
+    {
+      "title": "La-La Means I Love You",
+      "artist": "The Delfonics",
+      "storedReleaseDate": "1968-01-26",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": true
+    },
+    {
+      "title": "Turn Around Look at Me",
+      "artist": "The Vogues",
+      "storedReleaseDate": "1966-01-01",
+      "musicBrainzFirstReleaseDate": "1968-08",
+      "yearMismatch": true
+    },
+    {
+      "title": "Judy in Disguise (with Glasses)",
+      "artist": "John Fred & His Playboy Band",
+      "storedReleaseDate": "1965-02-10",
+      "musicBrainzFirstReleaseDate": "1986",
+      "yearMismatch": true
+    },
+    {
+      "title": "Spooky",
+      "artist": "Classics IV",
+      "storedReleaseDate": "1975-01-01",
+      "musicBrainzFirstReleaseDate": "1968",
+      "yearMismatch": true
+    },
+    {
+      "title": "Born to Be Wild",
+      "artist": "Steppenwolf",
+      "storedReleaseDate": "1968-01-29",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": true
+    },
+    {
+      "title": "Simon Says",
+      "artist": "1910 Fruitgum Company",
+      "storedReleaseDate": "1968-04-01",
+      "musicBrainzFirstReleaseDate": "1967",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hold Me Tight",
+      "artist": "Johnny Nash",
+      "storedReleaseDate": "1968-07-05",
+      "musicBrainzFirstReleaseDate": "1967",
+      "yearMismatch": true
+    },
+    {
+      "title": "Yummy, Yummy, Yummy",
+      "artist": "Ohio Express",
+      "storedReleaseDate": "2001-03-04",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": true
+    },
+    {
+      "title": "Love Is All Around",
+      "artist": "The Troggs",
+      "storedReleaseDate": "1967-01-01",
+      "musicBrainzFirstReleaseDate": "1981",
+      "yearMismatch": true
+    },
+    {
+      "title": "Ball of Confusion (That's What the World Is Today)",
+      "artist": "The Temptations",
+      "storedReleaseDate": "2019-08-16",
+      "musicBrainzFirstReleaseDate": "1970-05-07",
+      "yearMismatch": true
+    },
+    {
+      "title": "I Want You Back",
+      "artist": "Jackson 5",
+      "storedReleaseDate": "1969-10-07",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": true
+    },
+    {
+      "title": "Julie, Do Ya Love Me",
+      "artist": "Bobby Sherman",
+      "storedReleaseDate": "1969-01-01",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": true
+    },
+    {
+      "title": "Green-Eyed Lady",
+      "artist": "Sugarloaf",
+      "storedReleaseDate": "1976-04-21",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": true
+    },
+    {
+      "title": "Patches",
+      "artist": "Clarence Carter",
+      "storedReleaseDate": "1970-07-01",
+      "musicBrainzFirstReleaseDate": "1992-09-25",
+      "yearMismatch": true
+    },
+    {
+      "title": "Rainy Night In Georgia",
+      "artist": "Brook Benton",
+      "storedReleaseDate": "1970-01-01",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": true
+    },
+    {
+      "title": "Something's Burning",
+      "artist": "Kenny Rogers & The First Edition",
+      "storedReleaseDate": "2003-01-01",
+      "musicBrainzFirstReleaseDate": "1970-01-31",
+      "yearMismatch": true
+    },
+    {
+      "title": "Give Me Just a Little More Time",
+      "artist": "Chairmen of the Board",
+      "storedReleaseDate": "1970-01-01",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": true
+    },
+    {
+      "title": "The Long and Winding Road",
+      "artist": "The Beatles",
+      "storedReleaseDate": "1970-05-08",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": true
+    },
+    {
+      "title": "Bad, Bad Leroy Brown",
+      "artist": "Jim Croce",
+      "storedReleaseDate": "1973-04-01",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": true
+    },
+    {
+      "title": "Let's Get It On",
+      "artist": "Marvin Gaye",
+      "storedReleaseDate": "1973-06-15",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": true
+    },
+    {
+      "title": "Crocodile Rock",
+      "artist": "Elton John",
+      "storedReleaseDate": "1972-10-27",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": true
+    },
+    {
+      "title": "Touch Me In the Morning",
+      "artist": "Diana Ross",
+      "storedReleaseDate": "1972-01-01",
+      "musicBrainzFirstReleaseDate": "1973-06-22",
+      "yearMismatch": true
+    },
+    {
+      "title": "The Night the Lights Went Out In Georgia",
+      "artist": "Vicki Lawrence",
+      "storedReleaseDate": "1973-01-01",
+      "musicBrainzFirstReleaseDate": "1972",
+      "yearMismatch": true
+    },
+    {
+      "title": "Me and Mrs. Jones (Single Version)",
+      "artist": "Billy Paul",
+      "storedReleaseDate": "1972-10-25",
+      "musicBrainzFirstReleaseDate": "2012",
+      "yearMismatch": true
+    },
+    {
+      "title": "Drift Away",
+      "artist": "Dobie Gray",
+      "storedReleaseDate": "1973-01-01",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": true
+    },
+    {
+      "title": "Little Willy",
+      "artist": "Sweet",
+      "storedReleaseDate": "2008-08-01",
+      "musicBrainzFirstReleaseDate": "1983",
+      "yearMismatch": true
+    },
+    {
+      "title": "That Lady, Pts. 1 & 2",
+      "artist": "The Isley Brothers",
+      "storedReleaseDate": "1973-07-14",
+      "musicBrainzFirstReleaseDate": "2016-05-20",
+      "yearMismatch": true
+    },
+    {
+      "title": "Pillow Talk",
+      "artist": "Sylvia",
+      "storedReleaseDate": "1996-08-20",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": true
+    },
+    {
+      "title": "We're an American Band",
+      "artist": "Grand Funk Railroad",
+      "storedReleaseDate": "1973-07-01",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": true
+    },
+    {
+      "title": "Right Place Wrong Time",
+      "artist": "Dr. John",
+      "storedReleaseDate": "1973-02-25",
+      "musicBrainzFirstReleaseDate": "1996",
+      "yearMismatch": true
+    },
+    {
+      "title": "Wildflower",
+      "artist": "Skylark",
+      "storedReleaseDate": "1996-01-01",
+      "musicBrainzFirstReleaseDate": "1972",
+      "yearMismatch": true
+    },
+    {
+      "title": "Superstition",
+      "artist": "Stevie Wonder",
+      "storedReleaseDate": "1972-10-24",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": true
+    },
+    {
+      "title": "The Morning After",
+      "artist": "Maureen McGovern",
+      "storedReleaseDate": "1972-12-01",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": true
+    },
+    {
+      "title": "Rocky Mountain High",
+      "artist": "John Denver",
+      "storedReleaseDate": "1972-09-15",
+      "musicBrainzFirstReleaseDate": "1975-02-18",
+      "yearMismatch": true
+    },
+    {
+      "title": "Shambala",
+      "artist": "Three Dog Night",
+      "storedReleaseDate": "1993-12-07",
+      "musicBrainzFirstReleaseDate": "1973-05-11",
+      "yearMismatch": true
+    },
+    {
+      "title": "Say, Has Anybody Seen My Sweet Gypsy Rose",
+      "artist": "Dawn",
+      "storedReleaseDate": "1970-01-01",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": true
+    },
+    {
+      "title": "Danny's Song",
+      "artist": "Anne Murray",
+      "storedReleaseDate": "1994-01-01",
+      "musicBrainzFirstReleaseDate": "1972",
+      "yearMismatch": true
+    },
+    {
+      "title": "Dancing In the Moonlight",
+      "artist": "King Harvest",
+      "storedReleaseDate": "1973-01-01",
+      "musicBrainzFirstReleaseDate": "1972",
+      "yearMismatch": true
+    },
+    {
+      "title": "Monster Mash",
+      "artist": "Bobby \"Boris\" Pickett",
+      "storedReleaseDate": "1962-10-09",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": true
+    },
+    {
+      "title": "Natural High",
+      "artist": "Bloodstone",
+      "storedReleaseDate": "1972-09-15",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": true
+    },
+    {
+      "title": "My Eyes Adored You",
+      "artist": "Frankie Valli",
+      "storedReleaseDate": "1974-11-01",
+      "musicBrainzFirstReleaseDate": "1975",
+      "yearMismatch": true
+    },
+    {
+      "title": "Some Kind of Wonderful",
+      "artist": "Grand Funk Railroad",
+      "storedReleaseDate": "1991-02-26",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": true
+    },
+    {
+      "title": "Fame",
+      "artist": "David Bowie",
+      "storedReleaseDate": "1975-03-07",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": true
+    },
+    {
+      "title": "Laughter In the Rain",
+      "artist": "Neil Sedaka",
+      "storedReleaseDate": "2012-01-01",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": true
+    },
+    {
+      "title": "The Ballroom Blitz",
+      "artist": "Sweet",
+      "storedReleaseDate": "1974-11-04",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": true
+    },
+    {
+      "title": "Love Won't Let Me Wait",
+      "artist": "Major Harris",
+      "storedReleaseDate": "1960-01-01",
+      "musicBrainzFirstReleaseDate": "1976",
+      "yearMismatch": true
+    },
+    {
+      "title": "Wasted Days and Wasted Nights",
+      "artist": "Freddy Fender",
+      "storedReleaseDate": "1975-01-01",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": true
+    },
+    {
+      "title": "Angie Baby",
+      "artist": "Helen Reddy",
+      "storedReleaseDate": "1975-01-01",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": true
+    },
+    {
+      "title": "Please Mr. Postman",
+      "artist": "Carpenters",
+      "storedReleaseDate": "1975-06-06",
+      "musicBrainzFirstReleaseDate": "1974-11-08",
+      "yearMismatch": true
+    },
+    {
+      "title": "Sister Golden Hair",
+      "artist": "America",
+      "storedReleaseDate": "1975-03-19",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": true
+    },
+    {
+      "title": "Have You Never Been Mellow",
+      "artist": "Olivia Newton-John",
+      "storedReleaseDate": "1975-01-21",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": true
+    },
+    {
+      "title": "Stayin' Alive",
+      "artist": "Bee Gees",
+      "storedReleaseDate": "1983-01-01",
+      "musicBrainzFirstReleaseDate": "1977-11-07",
+      "yearMismatch": true
+    },
+    {
+      "title": "Kiss You All Over",
+      "artist": "Exile",
+      "storedReleaseDate": "1978-01-01",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": true
+    },
+    {
+      "title": "Boogie Oogie Oogie",
+      "artist": "A Taste of Honey",
+      "storedReleaseDate": "1978-01-01",
+      "musicBrainzFirstReleaseDate": "1979",
+      "yearMismatch": true
+    },
+    {
+      "title": "Lay Down Sally",
+      "artist": "Eric Clapton",
+      "storedReleaseDate": "1977-11-25",
+      "musicBrainzFirstReleaseDate": "1983",
+      "yearMismatch": true
+    },
+    {
+      "title": "Miss You",
+      "artist": "The Rolling Stones",
+      "storedReleaseDate": "1978-05-10",
+      "musicBrainzFirstReleaseDate": "1991-04-02",
+      "yearMismatch": true
+    },
+    {
+      "title": "Love Is Like Oxygen",
+      "artist": "Sweet",
+      "storedReleaseDate": "1992-01-01",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": true
+    },
+    {
+      "title": "We Are the Champions",
+      "artist": "Queen",
+      "storedReleaseDate": "1977-10-07",
+      "musicBrainzFirstReleaseDate": "1985-04-25",
+      "yearMismatch": true
+    },
+    {
+      "title": "Two Out of Three Ain't Bad",
+      "artist": "Meat Loaf",
+      "storedReleaseDate": "1977-07-31",
+      "musicBrainzFirstReleaseDate": "1978",
+      "yearMismatch": true
+    },
+    {
+      "title": "Jack and Jill",
+      "artist": "Raydio",
+      "storedReleaseDate": "1978-02-01",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": true
+    },
+    {
+      "title": "The Closer I Get to You",
+      "artist": "Roberta Flack & Donny Hathaway",
+      "storedReleaseDate": "1977-12-13",
+      "musicBrainzFirstReleaseDate": "1981",
+      "yearMismatch": true
+    },
+    {
+      "title": "Dust In the Wind",
+      "artist": "Kansas",
+      "storedReleaseDate": "1977-10-11",
+      "musicBrainzFirstReleaseDate": "1978",
+      "yearMismatch": true
+    },
+    {
+      "title": "Crazy Little Thing Called Love",
+      "artist": "Queen",
+      "storedReleaseDate": "1979-01-01",
+      "musicBrainzFirstReleaseDate": "1985-07",
+      "yearMismatch": true
+    },
+    {
+      "title": "Cars",
+      "artist": "Gary Numan",
+      "storedReleaseDate": "1979-08-01",
+      "musicBrainzFirstReleaseDate": "1983-10",
+      "yearMismatch": true
+    },
+    {
+      "title": "Working My Way Back to You",
+      "artist": "The Spinners",
+      "storedReleaseDate": "1979-12-01",
+      "musicBrainzFirstReleaseDate": "1991",
+      "yearMismatch": true
+    },
+    {
+      "title": "Upside Down",
+      "artist": "Diana Ross",
+      "storedReleaseDate": "1980-05-22",
+      "musicBrainzFirstReleaseDate": "1983",
+      "yearMismatch": true
+    },
+    {
+      "title": "Shining Star",
+      "artist": "The Manhattans",
+      "storedReleaseDate": "2017-09-01",
+      "musicBrainzFirstReleaseDate": "1980",
+      "yearMismatch": true
+    },
+    {
+      "title": "Still",
+      "artist": "The Commodores",
+      "storedReleaseDate": "1977-03-01",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": true
+    },
+    {
+      "title": "Sexy Eyes",
+      "artist": "Dr. Hook",
+      "storedReleaseDate": "1980-01-01",
+      "musicBrainzFirstReleaseDate": "1979",
+      "yearMismatch": true
+    },
+    {
+      "title": "Cupid/I've Loved You for a Long Time",
+      "artist": "The Spinners",
+      "storedReleaseDate": "1980-01-01",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": true
+    },
+    {
+      "title": "Sailing",
+      "artist": "Christopher Cross",
+      "storedReleaseDate": "2008-09-26",
+      "musicBrainzFirstReleaseDate": "1979-12-20",
+      "yearMismatch": true
+    },
+    {
+      "title": "Ladies' Night",
+      "artist": "Kool & The Gang",
+      "storedReleaseDate": "1979-09-06",
+      "musicBrainzFirstReleaseDate": "1981",
+      "yearMismatch": true
+    },
+    {
+      "title": "Flashdance...What a Feeling",
+      "artist": "Irene Cara",
+      "storedReleaseDate": "1983-03-01",
+      "musicBrainzFirstReleaseDate": "1998-08-26",
+      "yearMismatch": true
+    },
+    {
+      "title": "Down Under",
+      "artist": "Men At Work",
+      "storedReleaseDate": "1981-11-09",
+      "musicBrainzFirstReleaseDate": "1980",
+      "yearMismatch": true
+    },
+    {
+      "title": "Maneater",
+      "artist": "Daryl Hall & John Oates",
+      "storedReleaseDate": "1982-10-04",
+      "musicBrainzFirstReleaseDate": "1986",
+      "yearMismatch": true
+    },
+    {
+      "title": "Baby, Come To Me",
+      "artist": "Patti Austin",
+      "storedReleaseDate": "2024-02-05",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": true
+    },
+    {
+      "title": "Sweet Dreams (Are Made of This)",
+      "artist": "Eurythmics",
+      "storedReleaseDate": "1983-01-04",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": true
+    },
+    {
+      "title": "Come On Eileen",
+      "artist": "Dexys Midnight Runners",
+      "storedReleaseDate": "1982-07-22",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": true
+    },
+    {
+      "title": "Let's Dance",
+      "artist": "David Bowie",
+      "storedReleaseDate": "1983-04-14",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": true
+    },
+    {
+      "title": "Jeopardy",
+      "artist": "Greg Kihn Band",
+      "storedReleaseDate": "1983-01-01",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": true
+    },
+    {
+      "title": "Africa",
+      "artist": "Toto",
+      "storedReleaseDate": "1982-04-08",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": true
+    },
+    {
+      "title": "Little Red Corvette",
+      "artist": "Prince",
+      "storedReleaseDate": "1982-10-27",
+      "musicBrainzFirstReleaseDate": "1994",
+      "yearMismatch": true
+    },
+    {
+      "title": "Back On the Chain Gang",
+      "artist": "Pretenders",
+      "storedReleaseDate": "1984-01-21",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": true
+    },
+    {
+      "title": "Mr. Roboto",
+      "artist": "Styx",
+      "storedReleaseDate": "1995-08-22",
+      "musicBrainzFirstReleaseDate": "1983",
+      "yearMismatch": true
+    },
+    {
+      "title": "Der Kommissar",
+      "artist": "After the Fire",
+      "storedReleaseDate": "2006-07-18",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": true
+    },
+    {
+      "title": "(Keep Feeling) Fascination",
+      "artist": "The Human League",
+      "storedReleaseDate": "1983-11-28",
+      "musicBrainzFirstReleaseDate": "1981",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hey Mickey",
+      "artist": "Toni Basil",
+      "storedReleaseDate": "1982-01-03",
+      "musicBrainzFirstReleaseDate": "2003",
+      "yearMismatch": true
+    },
+    {
+      "title": "One On One",
+      "artist": "Daryl Hall & John Oates",
+      "storedReleaseDate": "1983-01-29",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": true
+    },
+    {
+      "title": "I Want to Know What Love Is",
+      "artist": "Foreigner",
+      "storedReleaseDate": "1984-11-13",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": true
+    },
+    {
+      "title": "Everybody Wants to Rule the World",
+      "artist": "Tears for Fears",
+      "storedReleaseDate": "1985-02-25",
+      "musicBrainzFirstReleaseDate": "1986-11-17",
+      "yearMismatch": true
+    },
+    {
+      "title": "Take On Me",
+      "artist": "a-ha",
+      "storedReleaseDate": "1985-06-01",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": true
+    },
+    {
+      "title": "Can't Fight This Feeling",
+      "artist": "REO Speedwagon",
+      "storedReleaseDate": "1984-11-05",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": true
+    },
+    {
+      "title": "Cherish",
+      "artist": "Kool & The Gang",
+      "storedReleaseDate": "1994-01-01",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": true
+    },
+    {
+      "title": "Original Miami Vice Theme",
+      "artist": "Jan Hammer",
+      "storedReleaseDate": "2002-04-23",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": true
+    },
+    {
+      "title": "Lovergirl",
+      "artist": "Teena Marie",
+      "storedReleaseDate": "1997-02-11",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": true
+    },
+    {
+      "title": "You Belong to the City",
+      "artist": "Glenn Frey",
+      "storedReleaseDate": "2000-09-19",
+      "musicBrainzFirstReleaseDate": "1985-10",
+      "yearMismatch": true
+    },
+    {
+      "title": "One More Night (12\" Mix)",
+      "artist": "Phil Collins",
+      "storedReleaseDate": "1987-01-01",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": true
+    },
+    {
+      "title": "Neutron Dance",
+      "artist": "The Pointer Sisters",
+      "storedReleaseDate": "1984-07-31",
+      "musicBrainzFirstReleaseDate": "1983-11-01",
+      "yearMismatch": true
+    },
+    {
+      "title": "Nightshift",
+      "artist": "The Commodores",
+      "storedReleaseDate": "1985-01-01",
+      "musicBrainzFirstReleaseDate": "1997",
+      "yearMismatch": true
+    },
+    {
+      "title": "Need You Tonight",
+      "artist": "INXS",
+      "storedReleaseDate": "1987-09-23",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": true
+    },
+    {
+      "title": "Never Gonna Give You Up",
+      "artist": "Rick Astley",
+      "storedReleaseDate": "1987-07-27",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": true
+    },
+    {
+      "title": "Sweet Child O' Mine",
+      "artist": "Guns N' Roses",
+      "storedReleaseDate": "1987-07-21",
+      "musicBrainzFirstReleaseDate": "1988-05-11",
+      "yearMismatch": true
+    },
+    {
+      "title": "Heaven is a Place on Earth",
+      "artist": "Belinda Carlisle",
+      "storedReleaseDate": "1987-01-01",
+      "musicBrainzFirstReleaseDate": "1988-04",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hands to Heaven",
+      "artist": "Breathe",
+      "storedReleaseDate": "1988-01-01",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": true
+    },
+    {
+      "title": "Anything for You",
+      "artist": "Gloria Estefan",
+      "storedReleaseDate": "1987-01-01",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": true
+    },
+    {
+      "title": "Is This Love (87 Evolutions Version)",
+      "artist": "Whitesnake",
+      "storedReleaseDate": "1987-03-23",
+      "musicBrainzFirstReleaseDate": "2017-10-27",
+      "yearMismatch": true
+    },
+    {
+      "title": "Pour Some Sugar On Me",
+      "artist": "Def Leppard",
+      "storedReleaseDate": "1987-08-03",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": true
+    },
+    {
+      "title": "I'll Always Love You",
+      "artist": "Taylor Dayne",
+      "storedReleaseDate": "1988-01-19",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": true
+    },
+    {
+      "title": "Man In the Mirror",
+      "artist": "Michael Jackson",
+      "storedReleaseDate": "2011-11-17",
+      "musicBrainzFirstReleaseDate": "1987-08-25",
+      "yearMismatch": true
+    },
+    {
+      "title": "Shake Your Love",
+      "artist": "Debbie Gibson",
+      "storedReleaseDate": "1997-08-18",
+      "musicBrainzFirstReleaseDate": "1987-08-18",
+      "yearMismatch": true
+    },
+    {
+      "title": "Simply Irresistible",
+      "artist": "Robert Palmer",
+      "storedReleaseDate": "1988-06-22",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": true
+    },
+    {
+      "title": "Shattered Dreams",
+      "artist": "Johnny Hates Jazz",
+      "storedReleaseDate": "1988-03-24",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": true
+    },
+    {
+      "title": "A Groovy Kind of Love",
+      "artist": "Phil Collins",
+      "storedReleaseDate": "1988-01-01",
+      "musicBrainzFirstReleaseDate": "1990-11-02",
+      "yearMismatch": true
+    },
+    {
+      "title": "Foolish Beat",
+      "artist": "Debbie Gibson",
+      "storedReleaseDate": "1997-08-18",
+      "musicBrainzFirstReleaseDate": "1987-08-18",
+      "yearMismatch": true
+    },
+    {
+      "title": "Make Me Lose Control",
+      "artist": "Eric Carmen",
+      "storedReleaseDate": "1977-01-01",
+      "musicBrainzFirstReleaseDate": "1988-03-02",
+      "yearMismatch": true
+    },
+    {
+      "title": "It Must Have Been Love",
+      "artist": "Roxette",
+      "storedReleaseDate": "1987-11-23",
+      "musicBrainzFirstReleaseDate": "1988-03-21",
+      "yearMismatch": true
+    },
+    {
+      "title": "Cradle Of Love",
+      "artist": "Billy Idol",
+      "storedReleaseDate": "2011-01-01",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": true
+    },
+    {
+      "title": "Do Me!",
+      "artist": "Bell Biv DeVoe",
+      "storedReleaseDate": "1990-03-20",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": true
+    },
+    {
+      "title": "Can't Help Falling In Love (With You)",
+      "artist": "UB40",
+      "storedReleaseDate": "2007-05-14",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": true
+    },
+    {
+      "title": "Freak Me",
+      "artist": "Silk",
+      "storedReleaseDate": "1992-11-17",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": true
+    },
+    {
+      "title": "In the Still of the Nite (I'll Remember)",
+      "artist": "Boyz II Men",
+      "storedReleaseDate": "1991-02-14",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": true
+    },
+    {
+      "title": "Lately (Studio Version)",
+      "artist": "Jodeci",
+      "storedReleaseDate": "1993-12-21",
+      "musicBrainzFirstReleaseDate": "2022-02-25",
+      "yearMismatch": true
+    },
+    {
+      "title": "Show Me Love",
+      "artist": "Robin S.",
+      "storedReleaseDate": "1990-10-13",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": true
+    },
+    {
+      "title": "Runaway Train",
+      "artist": "Soul Asylum",
+      "storedReleaseDate": "1992-10-06",
+      "musicBrainzFirstReleaseDate": "1991",
+      "yearMismatch": true
+    },
+    {
+      "title": "I'm Gonna Be (500 Miles)",
+      "artist": "The Proclaimers",
+      "storedReleaseDate": "1988-08-01",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": true
+    },
+    {
+      "title": "Mr Wendal",
+      "artist": "Arrested Development",
+      "storedReleaseDate": "1989-01-01",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": true
+    },
+    {
+      "title": "Slam (Edited)",
+      "artist": "Onyx",
+      "storedReleaseDate": "1993-01-01",
+      "musicBrainzFirstReleaseDate": "2016-03-11",
+      "yearMismatch": true
+    },
+    {
+      "title": "I'm Every Woman (Clivilles & Cole House Mix I Edit)",
+      "artist": "Whitney Houston",
+      "storedReleaseDate": "1993-01-02",
+      "musicBrainzFirstReleaseDate": "2017-11-17",
+      "yearMismatch": true
+    },
+    {
+      "title": "Gangsta's Paradise (feat. L.V.)",
+      "artist": "Coolio",
+      "storedReleaseDate": "1995-08-08",
+      "musicBrainzFirstReleaseDate": "2025-01-31",
+      "yearMismatch": true
+    },
+    {
+      "title": "Waterfalls",
+      "artist": "TLC",
+      "storedReleaseDate": "1994-11-15",
+      "musicBrainzFirstReleaseDate": "1995-07-24",
+      "yearMismatch": true
+    },
+    {
+      "title": "Another Night",
+      "artist": "Real McCoy",
+      "storedReleaseDate": "1993-07-01",
+      "musicBrainzFirstReleaseDate": "1994",
+      "yearMismatch": true
+    },
+    {
+      "title": "Freak Like Me",
+      "artist": "Adina Howard",
+      "storedReleaseDate": "1995-01-25",
+      "musicBrainzFirstReleaseDate": "1994-12",
+      "yearMismatch": true
+    },
+    {
+      "title": "Run-Around",
+      "artist": "Blues Traveler",
+      "storedReleaseDate": "1994-09-13",
+      "musicBrainzFirstReleaseDate": "1995",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hold My Hand",
+      "artist": "Hootie & The Blowfish",
+      "storedReleaseDate": "1994-07-05",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": true
+    },
+    {
+      "title": "Here Comes the Hotstepper",
+      "artist": "Ini Kamoze",
+      "storedReleaseDate": "1994-01-01",
+      "musicBrainzFirstReleaseDate": "1995",
+      "yearMismatch": true
+    },
+    {
+      "title": "Dynamite",
+      "artist": "Taio Cruz",
+      "storedReleaseDate": "2009-10-12",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": true
+    },
+    {
+      "title": "In My Head",
+      "artist": "Jason Derulo",
+      "storedReleaseDate": "2009-12-08",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": true
+    },
+    {
+      "title": "Whatcha Say",
+      "artist": "Jason Derulo",
+      "storedReleaseDate": "2009-05-05",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": true
+    },
+    {
+      "title": "Ho Hey",
+      "artist": "The Lumineers",
+      "storedReleaseDate": "2012-04-03",
+      "musicBrainzFirstReleaseDate": "2011",
+      "yearMismatch": true
+    },
+    {
+      "title": "Best Day of My Life",
+      "artist": "American Authors",
+      "storedReleaseDate": "2013-01-01",
+      "musicBrainzFirstReleaseDate": "2012-12-04",
+      "yearMismatch": true
+    },
+    {
+      "title": "Style",
+      "artist": "Taylor Swift",
+      "storedReleaseDate": "2014-10-27",
+      "musicBrainzFirstReleaseDate": "2013-04-13",
+      "yearMismatch": true
+    },
+    {
+      "title": "Hello",
+      "artist": "Adele",
+      "storedReleaseDate": "2015-10-23",
+      "musicBrainzFirstReleaseDate": "2005-11-22",
+      "yearMismatch": true
+    },
+    {
+      "title": "Don't",
+      "artist": "Bryson Tiller",
+      "storedReleaseDate": "2015-05-20",
+      "musicBrainzFirstReleaseDate": "2011-10-31",
+      "yearMismatch": true
+    },
+    {
+      "title": "NO",
+      "artist": "Meghan Trainor",
+      "storedReleaseDate": "2016-03-04",
+      "musicBrainzFirstReleaseDate": "2009-12-25",
+      "yearMismatch": true
+    },
+    {
+      "title": "Location",
+      "artist": "Khalid",
+      "storedReleaseDate": "2016-08-26",
+      "musicBrainzFirstReleaseDate": "2014",
+      "yearMismatch": true
+    },
+    {
+      "title": "Roses",
+      "artist": "SAINt JHN",
+      "storedReleaseDate": "2018-03-30",
+      "musicBrainzFirstReleaseDate": "2016-11-18",
+      "yearMismatch": true
+    },
+    {
+      "title": "You should be sad",
+      "artist": "Halsey",
+      "storedReleaseDate": "2019-11-08",
+      "musicBrainzFirstReleaseDate": "2020-01-10",
+      "yearMismatch": true
+    },
+    {
+      "title": "Even Though I'm Leaving",
+      "artist": "Luke Combs",
+      "storedReleaseDate": "2019-06-07",
+      "musicBrainzFirstReleaseDate": "2018-08-27",
+      "yearMismatch": true
+    },
+    {
+      "title": "Up",
+      "artist": "Cardi B",
+      "storedReleaseDate": "2021-02-05",
+      "musicBrainzFirstReleaseDate": "2016-03-07",
+      "yearMismatch": true
+    },
+    {
+      "title": "On Me",
+      "artist": "Lil Baby",
+      "storedReleaseDate": "2020-12-04",
+      "musicBrainzFirstReleaseDate": "2017-12-01",
+      "yearMismatch": true
+    },
+    {
+      "title": "The Good Ones",
+      "artist": "Gabby Barrett",
+      "storedReleaseDate": "2020-05-01",
+      "musicBrainzFirstReleaseDate": "2019-12-20",
+      "yearMismatch": true
+    },
+    {
+      "title": "We're Good",
+      "artist": "Dua Lipa",
+      "storedReleaseDate": "2021-02-11",
+      "musicBrainzFirstReleaseDate": "2020-11-27",
+      "yearMismatch": true
+    },
+    {
+      "title": "Say My Name",
+      "artist": "Destiny's Child",
+      "storedReleaseDate": "1999-07-14",
+      "musicBrainzFirstReleaseDate": "1998-01-01",
+      "yearMismatch": true
+    },
+    {
+      "title": "He Wasn't Man Enough",
+      "artist": "Toni Braxton",
+      "storedReleaseDate": "2000-02-29",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": true
+    },
+    {
+      "title": "Jumpin', Jumpin'",
+      "artist": "Destiny's Child",
+      "storedReleaseDate": "1999-07-14",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": true
+    },
+    {
+      "title": "Thong Song (Radio Edit)",
+      "artist": "Sisqó",
+      "storedReleaseDate": "2006-01-01",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": true
+    },
+    {
+      "title": "Kryptonite",
+      "artist": "3 Doors Down",
+      "storedReleaseDate": "1999-01-01",
+      "musicBrainzFirstReleaseDate": "1997",
+      "yearMismatch": true
+    },
+    {
+      "title": "Doesn't Really Matter",
+      "artist": "Janet Jackson",
+      "storedReleaseDate": "2001-04-24",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": true
+    },
+    {
+      "title": "Incomplete",
+      "artist": "Sisqó",
+      "storedReleaseDate": "1996-11-19",
+      "musicBrainzFirstReleaseDate": "1999-11-30",
+      "yearMismatch": true
+    },
+    {
+      "title": "Back Here",
+      "artist": "BBMAK",
+      "storedReleaseDate": "2000-01-01",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": true
+    },
+    {
+      "title": "It Feels so Good",
+      "artist": "Sonique",
+      "storedReleaseDate": "1998-11-09",
+      "musicBrainzFirstReleaseDate": "1999-01-18",
+      "yearMismatch": true
+    },
+    {
+      "title": "Absolutely (Story of a Girl)",
+      "artist": "Nine Days",
+      "storedReleaseDate": "2000-05-16",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": true
+    },
+    {
+      "title": "With Arms Wide Open",
+      "artist": "Creed",
+      "storedReleaseDate": "2000-04-24",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": true
+    },
+    {
+      "title": "Come on over Baby (All I Want Is You) [Radio Version]",
+      "artist": "Christina Aguilera",
+      "storedReleaseDate": "1999-08-24",
+      "musicBrainzFirstReleaseDate": "2024-05-24",
+      "yearMismatch": true
+    },
+    {
+      "title": "Let's Get Married",
+      "artist": "Jagged Edge",
+      "storedReleaseDate": "2000-01-18",
+      "musicBrainzFirstReleaseDate": "1999-11-01",
+      "yearMismatch": true
+    },
+    {
+      "title": "I Wanna Love You Forever",
+      "artist": "Jessica Simpson",
+      "storedReleaseDate": "1999-08-30",
+      "musicBrainzFirstReleaseDate": "1997",
+      "yearMismatch": true
+    },
+    {
+      "title": "Purest of Pain (A Puro Dolor) [Martinee's Radio] {Spanish}",
+      "artist": "Son By Four",
+      "storedReleaseDate": "2002-08-27",
+      "musicBrainzFirstReleaseDate": "2000-09",
+      "yearMismatch": true
+    },
+    {
+      "title": "I Wish",
+      "artist": "Carl Thomas",
+      "storedReleaseDate": "2000-02-15",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": true
+    },
+    {
+      "title": "U Know What's Up",
+      "artist": "Donell Jones",
+      "storedReleaseDate": "1999-10-12",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": true
+    },
+    {
+      "title": "Only God Knows Why",
+      "artist": "Kid Rock",
+      "storedReleaseDate": "2018-11-16",
+      "musicBrainzFirstReleaseDate": "1998-08-18",
+      "yearMismatch": true
+    },
+    {
+      "title": "Meet Virginia",
+      "artist": "Train",
+      "storedReleaseDate": "1998-02-24",
+      "musicBrainzFirstReleaseDate": "1996",
+      "yearMismatch": true
+    },
+    {
+      "title": "I'm Real (feat. Ja Rule)",
+      "artist": "Jennifer Lopez",
+      "storedReleaseDate": "2001-01-23",
+      "musicBrainzFirstReleaseDate": "2025-01-17",
+      "yearMismatch": true
+    },
+    {
+      "title": "Thank You",
+      "artist": "Dido",
+      "storedReleaseDate": "1999-06-01",
+      "musicBrainzFirstReleaseDate": "1998-04-14",
+      "yearMismatch": true
+    },
+    {
+      "title": "What Would You Do?",
+      "artist": "City High",
+      "storedReleaseDate": "1999-03-16",
+      "musicBrainzFirstReleaseDate": "2001",
+      "yearMismatch": true
+    },
+    {
+      "title": "He Loves U Not",
+      "artist": "Dream",
+      "storedReleaseDate": "2001-01-01",
+      "musicBrainzFirstReleaseDate": "2000-09-12",
+      "yearMismatch": true
+    },
+    {
+      "title": "I Can't Help Myself (Sugar Pie, Honey Bunch)",
+      "artist": "Four Tops",
+      "storedReleaseDate": "1965-04-23",
+      "musicBrainzFirstReleaseDate": "1967",
+      "yearMismatch": true
+    },
+    {
+      "title": "(I Can't Get No) Satisfaction (Mono)",
+      "artist": "The Rolling Stones",
+      "storedReleaseDate": "1966-03-28",
+      "musicBrainzFirstReleaseDate": "2022",
+      "yearMismatch": true
+    },
+    {
+      "title": "You Were On My Mind",
+      "artist": "We Five",
+      "storedReleaseDate": "1966-01-01",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": true
+    },
+    {
+      "title": "You've Lost That Lovin' Feelin' (Single Version)",
+      "artist": "The Righteous Brothers",
+      "storedReleaseDate": "2022-06-03",
+      "musicBrainzFirstReleaseDate": "1965-10-20",
+      "yearMismatch": true
+    },
+    {
+      "title": "Downtown",
+      "artist": "Petula Clark",
+      "storedReleaseDate": "1964-11-01",
+      "musicBrainzFirstReleaseDate": "1972",
+      "yearMismatch": true
+    },
+    {
+      "title": "Help!",
+      "artist": "The Beatles",
+      "storedReleaseDate": "1965-07-19",
+      "musicBrainzFirstReleaseDate": "1979-05",
+      "yearMismatch": true
+    },
+    {
+      "title": "Crying in the Chapel",
+      "artist": "Elvis Presley",
+      "storedReleaseDate": "1965-04-06",
+      "musicBrainzFirstReleaseDate": "1980",
+      "yearMismatch": true
+    },
+    {
+      "title": "My Girl",
+      "artist": "The Temptations",
+      "storedReleaseDate": "1964-12-21",
+      "musicBrainzFirstReleaseDate": "1967",
+      "yearMismatch": true
+    },
+    {
+      "title": "I Got You Babe",
+      "artist": "Sonny & Cher",
+      "storedReleaseDate": "1965-01-01",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": false
+    },
+    {
+      "title": "Stop! In the Name of Love",
+      "artist": "The Supremes",
+      "storedReleaseDate": "1965-07-23",
+      "musicBrainzFirstReleaseDate": "1965-11-01",
+      "yearMismatch": false
+    },
+    {
+      "title": "(They Long To Be) Close To You",
+      "artist": "Carpenters",
+      "storedReleaseDate": "1970-08-19",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": false
+    },
+    {
+      "title": "War",
+      "artist": "Edwin Starr",
+      "storedReleaseDate": "1970-01-01",
+      "musicBrainzFirstReleaseDate": "1970-06-09",
+      "yearMismatch": false
+    },
+    {
+      "title": "I'll Be There",
+      "artist": "Jackson 5",
+      "storedReleaseDate": "1970-08-28",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": false
+    },
+    {
+      "title": "Mama Told Me (Not to Come)",
+      "artist": "Three Dog Night",
+      "storedReleaseDate": "1970-03-31",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": false
+    },
+    {
+      "title": "Everything Is Beautiful",
+      "artist": "Ray Stevens",
+      "storedReleaseDate": "1970-03-01",
+      "musicBrainzFirstReleaseDate": "1970-05-01",
+      "yearMismatch": false
+    },
+    {
+      "title": "Make It With You",
+      "artist": "Bread",
+      "storedReleaseDate": "1970-04-01",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": false
+    },
+    {
+      "title": "Cracklin' Rosie",
+      "artist": "Neil Diamond",
+      "storedReleaseDate": "1970-07-30",
+      "musicBrainzFirstReleaseDate": "1970-09-04",
+      "yearMismatch": false
+    },
+    {
+      "title": "Spill the Wine",
+      "artist": "Eric Burdon & War",
+      "storedReleaseDate": "1970-04-15",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": false
+    },
+    {
+      "title": "O-o-h Child",
+      "artist": "The Five Stairsteps",
+      "storedReleaseDate": "1970-04-01",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": false
+    },
+    {
+      "title": "Philadelphia Freedom",
+      "artist": "Elton John",
+      "storedReleaseDate": "1975-02-01",
+      "musicBrainzFirstReleaseDate": "1975",
+      "yearMismatch": false
+    },
+    {
+      "title": "One of These Nights",
+      "artist": "Eagles",
+      "storedReleaseDate": "1975-05-19",
+      "musicBrainzFirstReleaseDate": "1975",
+      "yearMismatch": false
+    },
+    {
+      "title": "Lovin' You",
+      "artist": "Minnie Riperton",
+      "storedReleaseDate": "1974-08-09",
+      "musicBrainzFirstReleaseDate": "1974-06",
+      "yearMismatch": false
+    },
+    {
+      "title": "At Seventeen",
+      "artist": "Janis Ian",
+      "storedReleaseDate": "1975-03-01",
+      "musicBrainzFirstReleaseDate": "1975-03",
+      "yearMismatch": false
+    },
+    {
+      "title": "Babe",
+      "artist": "Styx",
+      "storedReleaseDate": "1979-10-19",
+      "musicBrainzFirstReleaseDate": "1979-09",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Feel for You",
+      "artist": "Chaka Khan",
+      "storedReleaseDate": "1984-08-01",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": false
+    },
+    {
+      "title": "Crazy for You",
+      "artist": "Madonna",
+      "storedReleaseDate": "1985-02-12",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": false
+    },
+    {
+      "title": "We Built This City",
+      "artist": "Starship",
+      "storedReleaseDate": "1985-08-01",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": false
+    },
+    {
+      "title": "Take a Bow",
+      "artist": "Madonna",
+      "storedReleaseDate": "1994-10-25",
+      "musicBrainzFirstReleaseDate": "1994",
+      "yearMismatch": false
+    },
+    {
+      "title": "This Is How We Do It",
+      "artist": "Montell Jordan",
+      "storedReleaseDate": "1995-02-06",
+      "musicBrainzFirstReleaseDate": "1995-09",
+      "yearMismatch": false
+    },
+    {
+      "title": "Breathe",
+      "artist": "Faith Hill",
+      "storedReleaseDate": "1999-10-04",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Knew I Loved You",
+      "artist": "Savage Garden",
+      "storedReleaseDate": "1999-09-28",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": false
+    },
+    {
+      "title": "Amazed",
+      "artist": "Lonestar",
+      "storedReleaseDate": "1999-05-17",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": false
+    },
+    {
+      "title": "Disco Inferno",
+      "artist": "50 Cent",
+      "storedReleaseDate": "2004-11-28",
+      "musicBrainzFirstReleaseDate": "2004",
+      "yearMismatch": false
+    },
+    {
+      "title": "Shake It Off",
+      "artist": "Mariah Carey",
+      "storedReleaseDate": "2005-04-12",
+      "musicBrainzFirstReleaseDate": "2005",
+      "yearMismatch": false
+    },
+    {
+      "title": "Pon de Replay",
+      "artist": "Rihanna",
+      "storedReleaseDate": "2005-05-24",
+      "musicBrainzFirstReleaseDate": "2005",
+      "yearMismatch": false
+    },
+    {
+      "title": "Need You Now",
+      "artist": "Lady A",
+      "storedReleaseDate": "2009-08-11",
+      "musicBrainzFirstReleaseDate": "2009",
+      "yearMismatch": false
+    },
+    {
+      "title": "Rude Boy",
+      "artist": "Rihanna",
+      "storedReleaseDate": "2009-11-20",
+      "musicBrainzFirstReleaseDate": "2009",
+      "yearMismatch": false
+    },
+    {
+      "title": "Cooler Than Me (Single Mix)",
+      "artist": "Mike Posner",
+      "storedReleaseDate": "2010-04-16",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": false
+    },
+    {
+      "title": "Imma Be",
+      "artist": "Black Eyed Peas",
+      "storedReleaseDate": "2009-06-03",
+      "musicBrainzFirstReleaseDate": "2009",
+      "yearMismatch": false
+    },
+    {
+      "title": "Thinking Out Loud",
+      "artist": "Ed Sheeran",
+      "storedReleaseDate": "2014-06-20",
+      "musicBrainzFirstReleaseDate": "2014",
+      "yearMismatch": false
+    },
+    {
+      "title": "Sugar",
+      "artist": "Maroon 5",
+      "storedReleaseDate": "2014-08-29",
+      "musicBrainzFirstReleaseDate": "2014-09-02",
+      "yearMismatch": false
+    },
+    {
+      "title": "Earned It",
+      "artist": "The Weeknd",
+      "storedReleaseDate": "2014-12-23",
+      "musicBrainzFirstReleaseDate": "2014",
+      "yearMismatch": false
+    },
+    {
+      "title": "What In the World's Come Over You",
+      "artist": "Jack Scott",
+      "storedReleaseDate": "1960-01-01",
+      "musicBrainzFirstReleaseDate": "1960",
+      "yearMismatch": false
+    },
+    {
+      "title": "Alley Oop",
+      "artist": "The Hollywood Argyles",
+      "storedReleaseDate": "1960-01-01",
+      "musicBrainzFirstReleaseDate": "1960",
+      "yearMismatch": false
+    },
+    {
+      "title": "Sink the Bismarck",
+      "artist": "Johnny Horton",
+      "storedReleaseDate": "1960-01-01",
+      "musicBrainzFirstReleaseDate": "1960-01-18",
+      "yearMismatch": false
+    },
+    {
+      "title": "Way Down Yonder in New Orleans",
+      "artist": "Freddy Cannon",
+      "storedReleaseDate": "1959-10-01",
+      "musicBrainzFirstReleaseDate": "1959",
+      "yearMismatch": false
+    },
+    {
+      "title": "So Much In Love",
+      "artist": "The Tymes",
+      "storedReleaseDate": "1963-01-01",
+      "musicBrainzFirstReleaseDate": "1963",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Love You Because",
+      "artist": "Al Martino",
+      "storedReleaseDate": "1963-07-07",
+      "musicBrainzFirstReleaseDate": "1963-04",
+      "yearMismatch": false
+    },
+    {
+      "title": "You're the Reason I'm Living",
+      "artist": "Bobby Darin",
+      "storedReleaseDate": "1963-01-01",
+      "musicBrainzFirstReleaseDate": "1963",
+      "yearMismatch": false
+    },
+    {
+      "title": "He's So Fine",
+      "artist": "The Chiffons",
+      "storedReleaseDate": "1963-01-01",
+      "musicBrainzFirstReleaseDate": "1963",
+      "yearMismatch": false
+    },
+    {
+      "title": "Can't Get Used to Losing You",
+      "artist": "Andy Williams",
+      "storedReleaseDate": "1963-02-11",
+      "musicBrainzFirstReleaseDate": "1963-04",
+      "yearMismatch": false
+    },
+    {
+      "title": "If You Wanna Be Happy",
+      "artist": "JIMMY SOUL",
+      "storedReleaseDate": "1963-12-31",
+      "musicBrainzFirstReleaseDate": "1963",
+      "yearMismatch": false
+    },
+    {
+      "title": "Easier Said Than Done",
+      "artist": "The Essex",
+      "storedReleaseDate": "1963-01-15",
+      "musicBrainzFirstReleaseDate": "1963",
+      "yearMismatch": false
+    },
+    {
+      "title": "Be My Baby",
+      "artist": "The Ronettes",
+      "storedReleaseDate": "1963-08-17",
+      "musicBrainzFirstReleaseDate": "1963",
+      "yearMismatch": false
+    },
+    {
+      "title": "South Street",
+      "artist": "The Orlons",
+      "storedReleaseDate": "1963-06-01",
+      "musicBrainzFirstReleaseDate": "1963-01",
+      "yearMismatch": false
+    },
+    {
+      "title": "Days of Wine and Roses",
+      "artist": "Henry Mancini",
+      "storedReleaseDate": "1963-01-01",
+      "musicBrainzFirstReleaseDate": "1963",
+      "yearMismatch": false
+    },
+    {
+      "title": "Unchained Melody",
+      "artist": "The Righteous Brothers",
+      "storedReleaseDate": "1965-06-01",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": false
+    },
+    {
+      "title": "Silhouettes",
+      "artist": "Herman's Hermits",
+      "storedReleaseDate": "1965-01-01",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": false
+    },
+    {
+      "title": "I'll Never Find Another You",
+      "artist": "The Seekers",
+      "storedReleaseDate": "1964-01-01",
+      "musicBrainzFirstReleaseDate": "1964",
+      "yearMismatch": false
+    },
+    {
+      "title": "What's New Pussycat?",
+      "artist": "Tom Jones",
+      "storedReleaseDate": "1965-06-05",
+      "musicBrainzFirstReleaseDate": "1965-09",
+      "yearMismatch": false
+    },
+    {
+      "title": "Eve of Destruction",
+      "artist": "Barry McGuire",
+      "storedReleaseDate": "1965-01-01",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": false
+    },
+    {
+      "title": "Hang On Sloopy",
+      "artist": "The McCoys",
+      "storedReleaseDate": "1965-01-01",
+      "musicBrainzFirstReleaseDate": "1965-08-19",
+      "yearMismatch": false
+    },
+    {
+      "title": "Red Roses For A Blue Lady",
+      "artist": "Bert Kaempfert",
+      "storedReleaseDate": "1964-01-01",
+      "musicBrainzFirstReleaseDate": "1964",
+      "yearMismatch": false
+    },
+    {
+      "title": "Papa's Got A Brand New Bag, Pt. 1",
+      "artist": "James Brown",
+      "storedReleaseDate": "1965-06-01",
+      "musicBrainzFirstReleaseDate": "1965-11",
+      "yearMismatch": false
+    },
+    {
+      "title": "Baby, I'm Yours",
+      "artist": "Barbara Lewis",
+      "storedReleaseDate": "1965-04-01",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": false
+    },
+    {
+      "title": "Hush, Hush, Sweet Charlotte",
+      "artist": "Patti Page",
+      "storedReleaseDate": "1965-01-01",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": false
+    },
+    {
+      "title": "Honey",
+      "artist": "Bobby Goldsboro",
+      "storedReleaseDate": "1968-01-01",
+      "musicBrainzFirstReleaseDate": "1968-03",
+      "yearMismatch": false
+    },
+    {
+      "title": "Sunshine of Your Love",
+      "artist": "Cream",
+      "storedReleaseDate": "1967-11-02",
+      "musicBrainzFirstReleaseDate": "1967-12",
+      "yearMismatch": false
+    },
+    {
+      "title": "This Guy's In Love With You",
+      "artist": "Herb Alpert",
+      "storedReleaseDate": "1968-04-01",
+      "musicBrainzFirstReleaseDate": "1968",
+      "yearMismatch": false
+    },
+    {
+      "title": "Mrs. Robinson",
+      "artist": "Simon & Garfunkel",
+      "storedReleaseDate": "1968-04-03",
+      "musicBrainzFirstReleaseDate": "1968",
+      "yearMismatch": false
+    },
+    {
+      "title": "Cry Like a Baby",
+      "artist": "The Box Tops",
+      "storedReleaseDate": "1968-01-01",
+      "musicBrainzFirstReleaseDate": "1968-10-04",
+      "yearMismatch": false
+    },
+    {
+      "title": "Stoned Soul Picnic",
+      "artist": "The 5th Dimension",
+      "storedReleaseDate": "1968-08-01",
+      "musicBrainzFirstReleaseDate": "1968-08",
+      "yearMismatch": false
+    },
+    {
+      "title": "Grazing in the Grass",
+      "artist": "Hugh Masekela",
+      "storedReleaseDate": "1968-01-01",
+      "musicBrainzFirstReleaseDate": "1968",
+      "yearMismatch": false
+    },
+    {
+      "title": "The Horse",
+      "artist": "Cliff Nobles",
+      "storedReleaseDate": "1968-02-28",
+      "musicBrainzFirstReleaseDate": "1968",
+      "yearMismatch": false
+    },
+    {
+      "title": "Cowboys to Girls",
+      "artist": "The Intruders",
+      "storedReleaseDate": "1968-03-01",
+      "musicBrainzFirstReleaseDate": "1968",
+      "yearMismatch": false
+    },
+    {
+      "title": "A Beautiful Morning",
+      "artist": "The Rascals",
+      "storedReleaseDate": "1968-03-22",
+      "musicBrainzFirstReleaseDate": "1968",
+      "yearMismatch": false
+    },
+    {
+      "title": "Fire",
+      "artist": "The Crazy World of Arthur Brown",
+      "storedReleaseDate": "1968-01-01",
+      "musicBrainzFirstReleaseDate": "1968",
+      "yearMismatch": false
+    },
+    {
+      "title": "Love On a Two-Way Street",
+      "artist": "The Moments",
+      "storedReleaseDate": "1968-01-01",
+      "musicBrainzFirstReleaseDate": "1968",
+      "yearMismatch": false
+    },
+    {
+      "title": "All Right Now",
+      "artist": "Free",
+      "storedReleaseDate": "1970-06-26",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": false
+    },
+    {
+      "title": "Signed, Sealed, Delivered (I'm Yours)",
+      "artist": "Stevie Wonder",
+      "storedReleaseDate": "1970-06-03",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": false
+    },
+    {
+      "title": "Venus",
+      "artist": "Shocking Blue",
+      "storedReleaseDate": "1969-07-01",
+      "musicBrainzFirstReleaseDate": "1969",
+      "yearMismatch": false
+    },
+    {
+      "title": "Lookin' Out My Back Door",
+      "artist": "Creedence Clearwater Revival",
+      "storedReleaseDate": "1970-07-16",
+      "musicBrainzFirstReleaseDate": "1970-07-25",
+      "yearMismatch": false
+    },
+    {
+      "title": "Love Grows (Where My Rosemary Goes)",
+      "artist": "Edison Lighthouse",
+      "storedReleaseDate": "1970-01-01",
+      "musicBrainzFirstReleaseDate": "1970",
+      "yearMismatch": false
+    },
+    {
+      "title": "Tie a Yellow Ribbon Round the Ole Oak Tree",
+      "artist": "Dawn",
+      "storedReleaseDate": "1973-03-01",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": false
+    },
+    {
+      "title": "Killing Me Softly With His Song",
+      "artist": "Roberta Flack",
+      "storedReleaseDate": "1973-01-21",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": false
+    },
+    {
+      "title": "My Love",
+      "artist": "Paul McCartney & Wings",
+      "storedReleaseDate": "1973-04-30",
+      "musicBrainzFirstReleaseDate": "1973-03-23",
+      "yearMismatch": false
+    },
+    {
+      "title": "Why Me",
+      "artist": "Kris Kristofferson",
+      "storedReleaseDate": "1972-11-01",
+      "musicBrainzFirstReleaseDate": "1972-11",
+      "yearMismatch": false
+    },
+    {
+      "title": "Will It Go Round in Circles",
+      "artist": "Billy Preston",
+      "storedReleaseDate": "1972-10-08",
+      "musicBrainzFirstReleaseDate": "1972",
+      "yearMismatch": false
+    },
+    {
+      "title": "You're So Vain",
+      "artist": "Carly Simon",
+      "storedReleaseDate": "1972-11-08",
+      "musicBrainzFirstReleaseDate": "1972-11-25",
+      "yearMismatch": false
+    },
+    {
+      "title": "Brother Louie",
+      "artist": "Stories",
+      "storedReleaseDate": "1973-01-01",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": false
+    },
+    {
+      "title": "Delta Dawn",
+      "artist": "Helen Reddy",
+      "storedReleaseDate": "1973-01-01",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": false
+    },
+    {
+      "title": "Frankenstein",
+      "artist": "The Edgar Winter Group",
+      "storedReleaseDate": "1972-01-01",
+      "musicBrainzFirstReleaseDate": "1972",
+      "yearMismatch": false
+    },
+    {
+      "title": "Half-Breed",
+      "artist": "Cher",
+      "storedReleaseDate": "1973-01-01",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": false
+    },
+    {
+      "title": "Loves Me Like a Rock",
+      "artist": "Paul Simon",
+      "storedReleaseDate": "1973-05-05",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": false
+    },
+    {
+      "title": "Stuck in the Middle with You",
+      "artist": "Stealers Wheel",
+      "storedReleaseDate": "1972-01-01",
+      "musicBrainzFirstReleaseDate": "1972",
+      "yearMismatch": false
+    },
+    {
+      "title": "Keep on Truckin'",
+      "artist": "Eddie Kendricks",
+      "storedReleaseDate": "1973-05-01",
+      "musicBrainzFirstReleaseDate": "1973",
+      "yearMismatch": false
+    },
+    {
+      "title": "Jive Talkin'",
+      "artist": "Bee Gees",
+      "storedReleaseDate": "1975-05-16",
+      "musicBrainzFirstReleaseDate": "1975",
+      "yearMismatch": false
+    },
+    {
+      "title": "The Best of My Love",
+      "artist": "Eagles",
+      "storedReleaseDate": "1974-03-22",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": false
+    },
+    {
+      "title": "Black Water",
+      "artist": "The Doobie Brothers",
+      "storedReleaseDate": "1974-02-08",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": false
+    },
+    {
+      "title": "(Hey Won't You Play) Another Somebody Done Somebody Wrong Song",
+      "artist": "B.J. Thomas",
+      "storedReleaseDate": "1975-01-01",
+      "musicBrainzFirstReleaseDate": "1975",
+      "yearMismatch": false
+    },
+    {
+      "title": "Pick Up the Pieces",
+      "artist": "Average White Band",
+      "storedReleaseDate": "1974-08-01",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": false
+    },
+    {
+      "title": "Lady Marmalade",
+      "artist": "LaBelle",
+      "storedReleaseDate": "1974-09-13",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": false
+    },
+    {
+      "title": "Boogie On Reggae Woman",
+      "artist": "Stevie Wonder",
+      "storedReleaseDate": "1974-07-22",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": false
+    },
+    {
+      "title": "Jackie Blue",
+      "artist": "The Ozark Mountain Daredevils",
+      "storedReleaseDate": "1974-01-01",
+      "musicBrainzFirstReleaseDate": "1974-10",
+      "yearMismatch": false
+    },
+    {
+      "title": "Fire",
+      "artist": "Ohio Players",
+      "storedReleaseDate": "1974-11-01",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": false
+    },
+    {
+      "title": "Magic",
+      "artist": "Pilot",
+      "storedReleaseDate": "1974-01-01",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": false
+    },
+    {
+      "title": "Lucy In the Sky With Diamonds",
+      "artist": "Elton John",
+      "storedReleaseDate": "1974-11-01",
+      "musicBrainzFirstReleaseDate": "1974",
+      "yearMismatch": false
+    },
+    {
+      "title": "Cat's In the Cradle",
+      "artist": "Harry Chapin",
+      "storedReleaseDate": "1974-08-01",
+      "musicBrainzFirstReleaseDate": "1974-08-31",
+      "yearMismatch": false
+    },
+    {
+      "title": "Wildfire",
+      "artist": "Michael Martin Murphey",
+      "storedReleaseDate": "1975-01-01",
+      "musicBrainzFirstReleaseDate": "1975",
+      "yearMismatch": false
+    },
+    {
+      "title": "Shadow Dancing",
+      "artist": "Andy Gibb",
+      "storedReleaseDate": "1978-04-01",
+      "musicBrainzFirstReleaseDate": "1978",
+      "yearMismatch": false
+    },
+    {
+      "title": "Night Fever (From \"Saturday Night Fever\" Soundtrack)",
+      "artist": "Bee Gees",
+      "storedReleaseDate": "1977-01-01",
+      "musicBrainzFirstReleaseDate": "1977-11-07",
+      "yearMismatch": false
+    },
+    {
+      "title": "You Light Up My Life",
+      "artist": "Debby Boone",
+      "storedReleaseDate": "1977-07-01",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": false
+    },
+    {
+      "title": "How Deep Is Your Love",
+      "artist": "Bee Gees",
+      "storedReleaseDate": "1977-09-01",
+      "musicBrainzFirstReleaseDate": "1977-11-07",
+      "yearMismatch": false
+    },
+    {
+      "title": "Baby Come Back",
+      "artist": "Player",
+      "storedReleaseDate": "1977-09-01",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": false
+    },
+    {
+      "title": "(Love Is) Thicker Than Water",
+      "artist": "Andy Gibb",
+      "storedReleaseDate": "1977-09-01",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": false
+    },
+    {
+      "title": "Grease",
+      "artist": "Frankie Valli",
+      "storedReleaseDate": "1978-08-01",
+      "musicBrainzFirstReleaseDate": "1978",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Go Crazy",
+      "artist": "Paul Davis",
+      "storedReleaseDate": "1977-01-01",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": false
+    },
+    {
+      "title": "Just the Way You Are",
+      "artist": "Billy Joel",
+      "storedReleaseDate": "1977-09-29",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": false
+    },
+    {
+      "title": "With A Little Luck",
+      "artist": "Wings",
+      "storedReleaseDate": "1978-03-20",
+      "musicBrainzFirstReleaseDate": "1978-03-24",
+      "yearMismatch": false
+    },
+    {
+      "title": "If I Can't Have You",
+      "artist": "Yvonne Elliman",
+      "storedReleaseDate": "1977-11-15",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": false
+    },
+    {
+      "title": "Dance, Dance, Dance (Yowsah, Yowsah, Yowsah)",
+      "artist": "Chic",
+      "storedReleaseDate": "1977-11-22",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": false
+    },
+    {
+      "title": "Feels So Good",
+      "artist": "Chuck Mangione",
+      "storedReleaseDate": "1977-12-08",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": false
+    },
+    {
+      "title": "It's a Heartache",
+      "artist": "Bonnie Tyler",
+      "storedReleaseDate": "1977-11-01",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": false
+    },
+    {
+      "title": "Baker Street",
+      "artist": "Gerry Rafferty",
+      "storedReleaseDate": "1978-01-20",
+      "musicBrainzFirstReleaseDate": "1978",
+      "yearMismatch": false
+    },
+    {
+      "title": "Can't Smile Without You",
+      "artist": "Barry Manilow",
+      "storedReleaseDate": "1978-01-01",
+      "musicBrainzFirstReleaseDate": "1978-01-20",
+      "yearMismatch": false
+    },
+    {
+      "title": "Dance With Me",
+      "artist": "Peter Brown",
+      "storedReleaseDate": "1977-12-01",
+      "musicBrainzFirstReleaseDate": "1977-12",
+      "yearMismatch": false
+    },
+    {
+      "title": "Sometimes When We Touch",
+      "artist": "Dan Hill",
+      "storedReleaseDate": "1977-07-05",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": false
+    },
+    {
+      "title": "Last Dance",
+      "artist": "Donna Summer",
+      "storedReleaseDate": "1978-01-01",
+      "musicBrainzFirstReleaseDate": "1978",
+      "yearMismatch": false
+    },
+    {
+      "title": "Hot Blooded",
+      "artist": "Foreigner",
+      "storedReleaseDate": "1978-06-20",
+      "musicBrainzFirstReleaseDate": "1978",
+      "yearMismatch": false
+    },
+    {
+      "title": "You're In My Heart (The Final Acclaim)",
+      "artist": "Rod Stewart",
+      "storedReleaseDate": "1977-10-07",
+      "musicBrainzFirstReleaseDate": "1977",
+      "yearMismatch": false
+    },
+    {
+      "title": "Magnet and Steel",
+      "artist": "Walter Egan",
+      "storedReleaseDate": "1978-01-01",
+      "musicBrainzFirstReleaseDate": "1978",
+      "yearMismatch": false
+    },
+    {
+      "title": "Call Me",
+      "artist": "Blondie",
+      "storedReleaseDate": "1980-02-01",
+      "musicBrainzFirstReleaseDate": "1980-02",
+      "yearMismatch": false
+    },
+    {
+      "title": "Magic",
+      "artist": "Olivia Newton-John",
+      "storedReleaseDate": "1980-05-23",
+      "musicBrainzFirstReleaseDate": "1980",
+      "yearMismatch": false
+    },
+    {
+      "title": "Do That To Me One More Time",
+      "artist": "Captain & Tennille",
+      "storedReleaseDate": "1979-01-01",
+      "musicBrainzFirstReleaseDate": "1979-10",
+      "yearMismatch": false
+    },
+    {
+      "title": "It's Still Rock and Roll to Me",
+      "artist": "Billy Joel",
+      "storedReleaseDate": "1980-03-10",
+      "musicBrainzFirstReleaseDate": "1980",
+      "yearMismatch": false
+    },
+    {
+      "title": "The Rose",
+      "artist": "Bette Midler",
+      "storedReleaseDate": "1979-01-01",
+      "musicBrainzFirstReleaseDate": "1979",
+      "yearMismatch": false
+    },
+    {
+      "title": "Escape (The Pina Colada Song)",
+      "artist": "Rupert Holmes",
+      "storedReleaseDate": "1979-09-21",
+      "musicBrainzFirstReleaseDate": "1979",
+      "yearMismatch": false
+    },
+    {
+      "title": "Cruisin'",
+      "artist": "Smokey Robinson",
+      "storedReleaseDate": "1979-05-22",
+      "musicBrainzFirstReleaseDate": "1979-08",
+      "yearMismatch": false
+    },
+    {
+      "title": "Lost in Love",
+      "artist": "Air Supply",
+      "storedReleaseDate": "1979-01-01",
+      "musicBrainzFirstReleaseDate": "1979",
+      "yearMismatch": false
+    },
+    {
+      "title": "Little Jeannie",
+      "artist": "Elton John",
+      "storedReleaseDate": "1980-05-01",
+      "musicBrainzFirstReleaseDate": "1980",
+      "yearMismatch": false
+    },
+    {
+      "title": "Ride Like the Wind",
+      "artist": "Christopher Cross",
+      "storedReleaseDate": "1979-12-27",
+      "musicBrainzFirstReleaseDate": "1979",
+      "yearMismatch": false
+    },
+    {
+      "title": "Please Don't Go",
+      "artist": "KC and the Sunshine Band",
+      "storedReleaseDate": "1979-07-12",
+      "musicBrainzFirstReleaseDate": "1979-05-29",
+      "yearMismatch": false
+    },
+    {
+      "title": "Steal Away",
+      "artist": "Robbie Dupree",
+      "storedReleaseDate": "1980-01-01",
+      "musicBrainzFirstReleaseDate": "1980-06",
+      "yearMismatch": false
+    },
+    {
+      "title": "Biggest Part of Me",
+      "artist": "Ambrosia",
+      "storedReleaseDate": "1980-01-01",
+      "musicBrainzFirstReleaseDate": "1980",
+      "yearMismatch": false
+    },
+    {
+      "title": "This Is It",
+      "artist": "Kenny Loggins",
+      "storedReleaseDate": "1979-10-01",
+      "musicBrainzFirstReleaseDate": "1979",
+      "yearMismatch": false
+    },
+    {
+      "title": "Let's Get Serious",
+      "artist": "Jermaine Jackson",
+      "storedReleaseDate": "1980-01-01",
+      "musicBrainzFirstReleaseDate": "1980-03",
+      "yearMismatch": false
+    },
+    {
+      "title": "Longer",
+      "artist": "Dan Fogelberg",
+      "storedReleaseDate": "1979-11-01",
+      "musicBrainzFirstReleaseDate": "1979-12-08",
+      "yearMismatch": false
+    },
+    {
+      "title": "Coward of the County",
+      "artist": "Kenny Rogers",
+      "storedReleaseDate": "1979-09-01",
+      "musicBrainzFirstReleaseDate": "1979",
+      "yearMismatch": false
+    },
+    {
+      "title": "Take Your Time (Do It Right)",
+      "artist": "The S.O.S. Band",
+      "storedReleaseDate": "1980-03-18",
+      "musicBrainzFirstReleaseDate": "1980",
+      "yearMismatch": false
+    },
+    {
+      "title": "More Love",
+      "artist": "Kim Carnes",
+      "storedReleaseDate": "1980-06-01",
+      "musicBrainzFirstReleaseDate": "1980-05",
+      "yearMismatch": false
+    },
+    {
+      "title": "Pop Muzik (Nik Launay '79 12\")",
+      "artist": "M",
+      "storedReleaseDate": "1979-01-01",
+      "musicBrainzFirstReleaseDate": "1979",
+      "yearMismatch": false
+    },
+    {
+      "title": "Brass In Pocket",
+      "artist": "Pretenders",
+      "storedReleaseDate": "1979-12-27",
+      "musicBrainzFirstReleaseDate": "1979-11",
+      "yearMismatch": false
+    },
+    {
+      "title": "Every Breath You Take",
+      "artist": "The Police",
+      "storedReleaseDate": "1983-01-06",
+      "musicBrainzFirstReleaseDate": "1983",
+      "yearMismatch": false
+    },
+    {
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "storedReleaseDate": "1982-11-29",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": false
+    },
+    {
+      "title": "Beat It",
+      "artist": "Michael Jackson",
+      "storedReleaseDate": "1982-11-29",
+      "musicBrainzFirstReleaseDate": "1982-11-30",
+      "yearMismatch": false
+    },
+    {
+      "title": "Total Eclipse of the Heart",
+      "artist": "Bonnie Tyler",
+      "storedReleaseDate": "1983-02-11",
+      "musicBrainzFirstReleaseDate": "1983-04-08",
+      "yearMismatch": false
+    },
+    {
+      "title": "Maniac",
+      "artist": "Michael Sembello",
+      "storedReleaseDate": "1983-01-01",
+      "musicBrainzFirstReleaseDate": "1983",
+      "yearMismatch": false
+    },
+    {
+      "title": "Do You Really Want to Hurt Me",
+      "artist": "Culture Club",
+      "storedReleaseDate": "1982-01-01",
+      "musicBrainzFirstReleaseDate": "1982-09-06",
+      "yearMismatch": false
+    },
+    {
+      "title": "Shame On the Moon",
+      "artist": "Bob Seger & The Silver Bullet Band",
+      "storedReleaseDate": "1982-12-01",
+      "musicBrainzFirstReleaseDate": "1982-11-30",
+      "yearMismatch": false
+    },
+    {
+      "title": "She Works Hard For the Money",
+      "artist": "Donna Summer",
+      "storedReleaseDate": "1983-05-10",
+      "musicBrainzFirstReleaseDate": "1983",
+      "yearMismatch": false
+    },
+    {
+      "title": "Hungry Like the Wolf",
+      "artist": "Duran Duran",
+      "storedReleaseDate": "1982-05-10",
+      "musicBrainzFirstReleaseDate": "1982-05-04",
+      "yearMismatch": false
+    },
+    {
+      "title": "Twilight Zone",
+      "artist": "Golden Earring",
+      "storedReleaseDate": "1982-09-01",
+      "musicBrainzFirstReleaseDate": "1982-08-01",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Know There's Something Going On",
+      "artist": "Frida",
+      "storedReleaseDate": "1982-09-01",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": false
+    },
+    {
+      "title": "Electric Avenue",
+      "artist": "Eddy Grant",
+      "storedReleaseDate": "1982-01-01",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": false
+    },
+    {
+      "title": "She Blinded Me With Science",
+      "artist": "Thomas Dolby",
+      "storedReleaseDate": "1982-03-01",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": false
+    },
+    {
+      "title": "You Are",
+      "artist": "Lionel Richie",
+      "storedReleaseDate": "1982-10-06",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": false
+    },
+    {
+      "title": "Puttin' on the Ritz",
+      "artist": "Taco",
+      "storedReleaseDate": "1982-01-01",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": false
+    },
+    {
+      "title": "Sexual Healing",
+      "artist": "Marvin Gaye",
+      "storedReleaseDate": "1982-10-01",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": false
+    },
+    {
+      "title": "Time (Clock of the Heart)",
+      "artist": "Culture Club",
+      "storedReleaseDate": "1982-10-04",
+      "musicBrainzFirstReleaseDate": "1982",
+      "yearMismatch": false
+    },
+    {
+      "title": "You Can't Hurry Love",
+      "artist": "Phil Collins",
+      "storedReleaseDate": "1982-11-05",
+      "musicBrainzFirstReleaseDate": "1982-11-01",
+      "yearMismatch": false
+    },
+    {
+      "title": "Separate Ways (Worlds Apart)",
+      "artist": "Journey",
+      "storedReleaseDate": "1983-01-04",
+      "musicBrainzFirstReleaseDate": "1983",
+      "yearMismatch": false
+    },
+    {
+      "title": "Careless Whisper",
+      "artist": "George Michael",
+      "storedReleaseDate": "1984-07-24",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": false
+    },
+    {
+      "title": "Like a Virgin",
+      "artist": "Madonna",
+      "storedReleaseDate": "1984-10-31",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": false
+    },
+    {
+      "title": "Wake Me Up Before You Go-Go",
+      "artist": "Wham!",
+      "storedReleaseDate": "1984-05-01",
+      "musicBrainzFirstReleaseDate": "1984-07-21",
+      "yearMismatch": false
+    },
+    {
+      "title": "Out of Touch",
+      "artist": "Daryl Hall & John Oates",
+      "storedReleaseDate": "1984-10-04",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": false
+    },
+    {
+      "title": "Money for Nothing",
+      "artist": "Dire Straits",
+      "storedReleaseDate": "1985-05-14",
+      "musicBrainzFirstReleaseDate": "1985-05-15",
+      "yearMismatch": false
+    },
+    {
+      "title": "Every Time You Go Away",
+      "artist": "Paul Young",
+      "storedReleaseDate": "1985-01-01",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": false
+    },
+    {
+      "title": "Don't You (Forget About Me)",
+      "artist": "Simple Minds",
+      "storedReleaseDate": "1985-02-19",
+      "musicBrainzFirstReleaseDate": "1985-03-19",
+      "yearMismatch": false
+    },
+    {
+      "title": "St. Elmo's Fire (Man in Motion)",
+      "artist": "John Parr",
+      "storedReleaseDate": "1985-06-23",
+      "musicBrainzFirstReleaseDate": "1985-12",
+      "yearMismatch": false
+    },
+    {
+      "title": "We Are the World",
+      "artist": "U.S.A. for Africa",
+      "storedReleaseDate": "1985-03-07",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": false
+    },
+    {
+      "title": "Shout",
+      "artist": "Tears for Fears",
+      "storedReleaseDate": "1984-11-23",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": false
+    },
+    {
+      "title": "Part-Time Lover",
+      "artist": "Stevie Wonder",
+      "storedReleaseDate": "1985-05-21",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": false
+    },
+    {
+      "title": "Saving All My Love for You",
+      "artist": "Whitney Houston",
+      "storedReleaseDate": "1985-02-14",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": false
+    },
+    {
+      "title": "Heaven",
+      "artist": "Bryan Adams",
+      "storedReleaseDate": "1985-01-07",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": false
+    },
+    {
+      "title": "Everything She Wants",
+      "artist": "Wham!",
+      "storedReleaseDate": "1984-10-23",
+      "musicBrainzFirstReleaseDate": "1984-11-21",
+      "yearMismatch": false
+    },
+    {
+      "title": "Cool It Now",
+      "artist": "New Edition",
+      "storedReleaseDate": "1984-06-06",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": false
+    },
+    {
+      "title": "Loverboy",
+      "artist": "Billy Ocean",
+      "storedReleaseDate": "1984-09-12",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": false
+    },
+    {
+      "title": "Oh Sheila",
+      "artist": "Ready for the World",
+      "storedReleaseDate": "1985-01-01",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": false
+    },
+    {
+      "title": "Rhythm of the Night",
+      "artist": "DeBarge",
+      "storedReleaseDate": "1985-02-14",
+      "musicBrainzFirstReleaseDate": "1985-01-29",
+      "yearMismatch": false
+    },
+    {
+      "title": "Sea of Love",
+      "artist": "The Honeydrippers",
+      "storedReleaseDate": "1984-09-24",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": false
+    },
+    {
+      "title": "A View to a Kill",
+      "artist": "Duran Duran",
+      "storedReleaseDate": "1985-05-06",
+      "musicBrainzFirstReleaseDate": "1985",
+      "yearMismatch": false
+    },
+    {
+      "title": "The Wild Boys",
+      "artist": "Duran Duran",
+      "storedReleaseDate": "1984-10-26",
+      "musicBrainzFirstReleaseDate": "1984",
+      "yearMismatch": false
+    },
+    {
+      "title": "You're the Inspiration",
+      "artist": "Chicago",
+      "storedReleaseDate": "1984-05-14",
+      "musicBrainzFirstReleaseDate": "1984-05-01",
+      "yearMismatch": false
+    },
+    {
+      "title": "Faith",
+      "artist": "George Michael",
+      "storedReleaseDate": "1987-10-06",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": false
+    },
+    {
+      "title": "Got My Mind Set on You (Extended Version)",
+      "artist": "George Harrison",
+      "storedReleaseDate": "1987-11-02",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": false
+    },
+    {
+      "title": "So Emotional",
+      "artist": "Whitney Houston",
+      "storedReleaseDate": "1987-06-01",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": false
+    },
+    {
+      "title": "Could've Been",
+      "artist": "Tiffany",
+      "storedReleaseDate": "1987-11-01",
+      "musicBrainzFirstReleaseDate": "1987-09-15",
+      "yearMismatch": false
+    },
+    {
+      "title": "Roll With It",
+      "artist": "Steve Winwood",
+      "storedReleaseDate": "1988-01-01",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": false
+    },
+    {
+      "title": "One More Try",
+      "artist": "George Michael",
+      "storedReleaseDate": "1987-10-30",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": false
+    },
+    {
+      "title": "The Flame",
+      "artist": "Cheap Trick",
+      "storedReleaseDate": "1988-03-01",
+      "musicBrainzFirstReleaseDate": "1988-08",
+      "yearMismatch": false
+    },
+    {
+      "title": "Get Outta My Dreams, Get Into My Car",
+      "artist": "Billy Ocean",
+      "storedReleaseDate": "1988-01-01",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": false
+    },
+    {
+      "title": "Seasons Change",
+      "artist": "Exposé",
+      "storedReleaseDate": "1987-03-02",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": false
+    },
+    {
+      "title": "Wild, Wild West",
+      "artist": "The Escape Club",
+      "storedReleaseDate": "1988-07-05",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": false
+    },
+    {
+      "title": "Hungry Eyes",
+      "artist": "Eric Carmen",
+      "storedReleaseDate": "1987-07-18",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": false
+    },
+    {
+      "title": "Father Figure",
+      "artist": "George Michael",
+      "storedReleaseDate": "1987-10-30",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": false
+    },
+    {
+      "title": "Naughty Girls (Need Love Too)",
+      "artist": "Samantha Fox",
+      "storedReleaseDate": "1987-07-01",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": false
+    },
+    {
+      "title": "Angel",
+      "artist": "Aerosmith",
+      "storedReleaseDate": "1987-03-25",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": false
+    },
+    {
+      "title": "Hazy Shade of Winter",
+      "artist": "The Bangles",
+      "storedReleaseDate": "1987-01-01",
+      "musicBrainzFirstReleaseDate": "1987",
+      "yearMismatch": false
+    },
+    {
+      "title": "Don't Worry, Be Happy",
+      "artist": "Bobby McFerrin",
+      "storedReleaseDate": "1988-08-05",
+      "musicBrainzFirstReleaseDate": "1988",
+      "yearMismatch": false
+    },
+    {
+      "title": "Hold On",
+      "artist": "Wilson Phillips",
+      "storedReleaseDate": "1990-03-24",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "Nothing Compares 2 U",
+      "artist": "Sinéad O'Connor",
+      "storedReleaseDate": "1990-03-20",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "Vogue",
+      "artist": "Madonna",
+      "storedReleaseDate": "1990-03-27",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "Another Day In Paradise",
+      "artist": "Phil Collins",
+      "storedReleaseDate": "1989-11-07",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": false
+    },
+    {
+      "title": "Hold On",
+      "artist": "En Vogue",
+      "storedReleaseDate": "1990-04-03",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "Blaze of Glory",
+      "artist": "Jon Bon Jovi",
+      "storedReleaseDate": "1990-07-21",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "Pump Up the Jam",
+      "artist": "Technotronic",
+      "storedReleaseDate": "1989-09-27",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": false
+    },
+    {
+      "title": "Escapade",
+      "artist": "Janet Jackson",
+      "storedReleaseDate": "1989-09-19",
+      "musicBrainzFirstReleaseDate": "1989-09-15",
+      "yearMismatch": false
+    },
+    {
+      "title": "All I Wanna Do Is Make Love to You",
+      "artist": "Heart",
+      "storedReleaseDate": "1990-03-12",
+      "musicBrainzFirstReleaseDate": "1990-03-26",
+      "yearMismatch": false
+    },
+    {
+      "title": "Close To You",
+      "artist": "Maxi Priest",
+      "storedReleaseDate": "1990-01-01",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "Black Velvet",
+      "artist": "Alannah Myles",
+      "storedReleaseDate": "1989-03-14",
+      "musicBrainzFirstReleaseDate": "1989-03-28",
+      "yearMismatch": false
+    },
+    {
+      "title": "Release Me",
+      "artist": "Wilson Phillips",
+      "storedReleaseDate": "1990-03-24",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Wanna Be Rich",
+      "artist": "Calloway",
+      "storedReleaseDate": "1989-01-01",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": false
+    },
+    {
+      "title": "If Wishes Came True",
+      "artist": "Sweet Sensation",
+      "storedReleaseDate": "1990-04-15",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "The Power",
+      "artist": "Snap!",
+      "storedReleaseDate": "1990-01-01",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "(Can't Live Without Your) Love and Affection",
+      "artist": "Nelson",
+      "storedReleaseDate": "1990-01-01",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "Don't Wanna Fall In Love",
+      "artist": "Jane Child",
+      "storedReleaseDate": "1989-09-12",
+      "musicBrainzFirstReleaseDate": "1989-09-11",
+      "yearMismatch": false
+    },
+    {
+      "title": "Two to Make It Right",
+      "artist": "Seduction",
+      "storedReleaseDate": "1989-01-01",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": false
+    },
+    {
+      "title": "Sending All My Love",
+      "artist": "Linear",
+      "storedReleaseDate": "1990-01-01",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "Step By Step",
+      "artist": "New Kids On the Block",
+      "storedReleaseDate": "1990-06-05",
+      "musicBrainzFirstReleaseDate": "1990",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Don't Have the Heart",
+      "artist": "James Ingram",
+      "storedReleaseDate": "1989-05-23",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": false
+    },
+    {
+      "title": "Roam",
+      "artist": "The B-52's",
+      "storedReleaseDate": "1989-06-27",
+      "musicBrainzFirstReleaseDate": "1989",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Will Always Love You",
+      "artist": "Whitney Houston",
+      "storedReleaseDate": "1992-11-03",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": false
+    },
+    {
+      "title": "That's the Way Love Goes",
+      "artist": "Janet Jackson",
+      "storedReleaseDate": "1993-04-20",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": false
+    },
+    {
+      "title": "Dreamlover",
+      "artist": "Mariah Carey",
+      "storedReleaseDate": "1993-07-27",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": false
+    },
+    {
+      "title": "Rump Shaker",
+      "artist": "Wreckx-n-Effect",
+      "storedReleaseDate": "1992-01-01",
+      "musicBrainzFirstReleaseDate": "1992-11-24",
+      "yearMismatch": false
+    },
+    {
+      "title": "Informer",
+      "artist": "Snow",
+      "storedReleaseDate": "1992-09-30",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": false
+    },
+    {
+      "title": "Don't Walk Away",
+      "artist": "Jade",
+      "storedReleaseDate": "1992-11-17",
+      "musicBrainzFirstReleaseDate": "1992-12-29",
+      "yearMismatch": false
+    },
+    {
+      "title": "Knockin da Boots",
+      "artist": "H-Town",
+      "storedReleaseDate": "1993-03-11",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": false
+    },
+    {
+      "title": "Dazzey Duks",
+      "artist": "Duice",
+      "storedReleaseDate": "1992-01-01",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": false
+    },
+    {
+      "title": "If",
+      "artist": "Janet Jackson",
+      "storedReleaseDate": "1993-05-18",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": false
+    },
+    {
+      "title": "I'm So Into You",
+      "artist": "SWV",
+      "storedReleaseDate": "1992-10-27",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": false
+    },
+    {
+      "title": "I'll Never Get Over You Getting Over Me",
+      "artist": "Exposé",
+      "storedReleaseDate": "1992-10-09",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": false
+    },
+    {
+      "title": "Rhythm Is a Dancer (7\" Edit)",
+      "artist": "Snap!",
+      "storedReleaseDate": "1992-03-24",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": false
+    },
+    {
+      "title": "The River of Dreams",
+      "artist": "Billy Joel",
+      "storedReleaseDate": "1993-07-19",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Have Nothing",
+      "artist": "Whitney Houston",
+      "storedReleaseDate": "1992-11-17",
+      "musicBrainzFirstReleaseDate": "1992",
+      "yearMismatch": false
+    },
+    {
+      "title": "Ordinary World",
+      "artist": "Duran Duran",
+      "storedReleaseDate": "1993-02-11",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": false
+    },
+    {
+      "title": "If I Had No Loot",
+      "artist": "Tony! Toni! Toné!",
+      "storedReleaseDate": "1993-06-01",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": false
+    },
+    {
+      "title": "Looking Through Patient Eyes",
+      "artist": "P.M. Dawn",
+      "storedReleaseDate": "1993-03-23",
+      "musicBrainzFirstReleaseDate": "1993",
+      "yearMismatch": false
+    },
+    {
+      "title": "Kiss from a Rose",
+      "artist": "Seal",
+      "storedReleaseDate": "1994-05-23",
+      "musicBrainzFirstReleaseDate": "1994",
+      "yearMismatch": false
+    },
+    {
+      "title": "On Bended Knee",
+      "artist": "Boyz II Men",
+      "storedReleaseDate": "1994-08-30",
+      "musicBrainzFirstReleaseDate": "1994",
+      "yearMismatch": false
+    },
+    {
+      "title": "Fantasy",
+      "artist": "Mariah Carey",
+      "storedReleaseDate": "1995-09-12",
+      "musicBrainzFirstReleaseDate": "1995",
+      "yearMismatch": false
+    },
+    {
+      "title": "Don't Take It Personal (Just One of Dem Days)",
+      "artist": "Monica",
+      "storedReleaseDate": "1995-04-10",
+      "musicBrainzFirstReleaseDate": "1995",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Know",
+      "artist": "Dionne Farris",
+      "storedReleaseDate": "1994-10-25",
+      "musicBrainzFirstReleaseDate": "1994",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Can Love You Like That",
+      "artist": "All-4-One",
+      "storedReleaseDate": "1995-06-06",
+      "musicBrainzFirstReleaseDate": "1995",
+      "yearMismatch": false
+    },
+    {
+      "title": "Have You Ever Really Loved A Woman? (From \"Don Juan DeMarco\" Soundtrack)",
+      "artist": "Bryan Adams",
+      "storedReleaseDate": "1995-04-04",
+      "musicBrainzFirstReleaseDate": "1995-04-03",
+      "yearMismatch": false
+    },
+    {
+      "title": "Always",
+      "artist": "Bon Jovi",
+      "storedReleaseDate": "1994-09-12",
+      "musicBrainzFirstReleaseDate": "1994",
+      "yearMismatch": false
+    },
+    {
+      "title": "You Gotta Be",
+      "artist": "Des'ree",
+      "storedReleaseDate": "1994-03-28",
+      "musicBrainzFirstReleaseDate": "1994",
+      "yearMismatch": false
+    },
+    {
+      "title": "You Are Not Alone",
+      "artist": "Michael Jackson",
+      "storedReleaseDate": "1995-06-16",
+      "musicBrainzFirstReleaseDate": "1995-05-01",
+      "yearMismatch": false
+    },
+    {
+      "title": "One More Chance / Stay With Me (Radio Edit)",
+      "artist": "The Notorious B.I.G.",
+      "storedReleaseDate": "1995-06-06",
+      "musicBrainzFirstReleaseDate": "1995",
+      "yearMismatch": false
+    },
+    {
+      "title": "Candy Rain",
+      "artist": "Soul for Real",
+      "storedReleaseDate": "1994-11-15",
+      "musicBrainzFirstReleaseDate": "1994",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Believe",
+      "artist": "Blessid Union of Souls",
+      "storedReleaseDate": "1995-01-01",
+      "musicBrainzFirstReleaseDate": "1995",
+      "yearMismatch": false
+    },
+    {
+      "title": "TiK ToK",
+      "artist": "Kesha",
+      "storedReleaseDate": "2009-08-07",
+      "musicBrainzFirstReleaseDate": "2009",
+      "yearMismatch": false
+    },
+    {
+      "title": "Bad Romance",
+      "artist": "Lady Gaga",
+      "storedReleaseDate": "2009-10-26",
+      "musicBrainzFirstReleaseDate": "2009-10",
+      "yearMismatch": false
+    },
+    {
+      "title": "Teenage Dream",
+      "artist": "Katy Perry",
+      "storedReleaseDate": "2010-07-23",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": false
+    },
+    {
+      "title": "Just the Way You Are",
+      "artist": "Bruno Mars",
+      "storedReleaseDate": "2010-07-20",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": false
+    },
+    {
+      "title": "Not Afraid",
+      "artist": "Eminem",
+      "storedReleaseDate": "2010-04-29",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": false
+    },
+    {
+      "title": "Replay",
+      "artist": "Iyaz",
+      "storedReleaseDate": "2009-07-07",
+      "musicBrainzFirstReleaseDate": "2009",
+      "yearMismatch": false
+    },
+    {
+      "title": "Breakeven",
+      "artist": "The Script",
+      "storedReleaseDate": "2008-08-11",
+      "musicBrainzFirstReleaseDate": "2008-07-14",
+      "yearMismatch": false
+    },
+    {
+      "title": "Your Love Is My Drug",
+      "artist": "Kesha",
+      "storedReleaseDate": "2010-01-01",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Gotta Feeling",
+      "artist": "Black Eyed Peas",
+      "storedReleaseDate": "2009-06-03",
+      "musicBrainzFirstReleaseDate": "2009-10-09",
+      "yearMismatch": false
+    },
+    {
+      "title": "Fireflies",
+      "artist": "Owl City",
+      "storedReleaseDate": "2009-01-01",
+      "musicBrainzFirstReleaseDate": "2009",
+      "yearMismatch": false
+    },
+    {
+      "title": "Find Your Love",
+      "artist": "Drake",
+      "storedReleaseDate": "2010-05-05",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": false
+    },
+    {
+      "title": "Ridin' Solo",
+      "artist": "Jason Derulo",
+      "storedReleaseDate": "2010-02-26",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": false
+    },
+    {
+      "title": "Just a Dream",
+      "artist": "Nelly",
+      "storedReleaseDate": "2010-08-16",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": false
+    },
+    {
+      "title": "How Low",
+      "artist": "Ludacris",
+      "storedReleaseDate": "2009-12-08",
+      "musicBrainzFirstReleaseDate": "2009",
+      "yearMismatch": false
+    },
+    {
+      "title": "Haven't Met You Yet",
+      "artist": "Michael Bublé",
+      "storedReleaseDate": "2009-08-31",
+      "musicBrainzFirstReleaseDate": "2009-08-24",
+      "yearMismatch": false
+    },
+    {
+      "title": "Bulletproof",
+      "artist": "La Roux",
+      "storedReleaseDate": "2009-06-21",
+      "musicBrainzFirstReleaseDate": "2009",
+      "yearMismatch": false
+    },
+    {
+      "title": "Only Girl (In The World)",
+      "artist": "Rihanna",
+      "storedReleaseDate": "2010-09-10",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": false
+    },
+    {
+      "title": "Live Like We're Dying",
+      "artist": "Kris Allen",
+      "storedReleaseDate": "2009-09-21",
+      "musicBrainzFirstReleaseDate": "2009-10-15",
+      "yearMismatch": false
+    },
+    {
+      "title": "Rolling in the Deep",
+      "artist": "Adele",
+      "storedReleaseDate": "2010-11-29",
+      "musicBrainzFirstReleaseDate": "2010-10-21",
+      "yearMismatch": false
+    },
+    {
+      "title": "Grenade",
+      "artist": "Bruno Mars",
+      "storedReleaseDate": "2010-09-28",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": false
+    },
+    {
+      "title": "S&M (Dave Aude Radio)",
+      "artist": "Rihanna",
+      "storedReleaseDate": "2011-02-01",
+      "musicBrainzFirstReleaseDate": "2011",
+      "yearMismatch": false
+    },
+    {
+      "title": "Till the World Ends",
+      "artist": "Britney Spears",
+      "storedReleaseDate": "2011-03-04",
+      "musicBrainzFirstReleaseDate": "2011",
+      "yearMismatch": false
+    },
+    {
+      "title": "The Edge of Glory",
+      "artist": "Lady Gaga",
+      "storedReleaseDate": "2011-05-09",
+      "musicBrainzFirstReleaseDate": "2011",
+      "yearMismatch": false
+    },
+    {
+      "title": "If I Die Young",
+      "artist": "The Band Perry",
+      "storedReleaseDate": "2010-06-08",
+      "musicBrainzFirstReleaseDate": "2010-01-01",
+      "yearMismatch": false
+    },
+    {
+      "title": "Lights",
+      "artist": "Ellie Goulding",
+      "storedReleaseDate": "2010-01-01",
+      "musicBrainzFirstReleaseDate": "2010",
+      "yearMismatch": false
+    },
+    {
+      "title": "Starships",
+      "artist": "Nicki Minaj",
+      "storedReleaseDate": "2012-02-14",
+      "musicBrainzFirstReleaseDate": "2012",
+      "yearMismatch": false
+    },
+    {
+      "title": "Good Feeling",
+      "artist": "Flo Rida",
+      "storedReleaseDate": "2011-08-29",
+      "musicBrainzFirstReleaseDate": "2011",
+      "yearMismatch": false
+    },
+    {
+      "title": "One More Night",
+      "artist": "Maroon 5",
+      "storedReleaseDate": "2012-06-18",
+      "musicBrainzFirstReleaseDate": "2012",
+      "yearMismatch": false
+    },
+    {
+      "title": "Drive By",
+      "artist": "Train",
+      "storedReleaseDate": "2012-01-09",
+      "musicBrainzFirstReleaseDate": "2012",
+      "yearMismatch": false
+    },
+    {
+      "title": "Boyfriend",
+      "artist": "Justin Bieber",
+      "storedReleaseDate": "2012-03-26",
+      "musicBrainzFirstReleaseDate": "2012",
+      "yearMismatch": false
+    },
+    {
+      "title": "We Are Never Ever Getting Back Together",
+      "artist": "Taylor Swift",
+      "storedReleaseDate": "2012-08-13",
+      "musicBrainzFirstReleaseDate": "2012-08-10",
+      "yearMismatch": false
+    },
+    {
+      "title": "Give Your Heart a Break",
+      "artist": "Demi Lovato",
+      "storedReleaseDate": "2011-09-20",
+      "musicBrainzFirstReleaseDate": "2011",
+      "yearMismatch": false
+    },
+    {
+      "title": "Feel So Close (Radio Edit)",
+      "artist": "Calvin Harris",
+      "storedReleaseDate": "2011-08-19",
+      "musicBrainzFirstReleaseDate": "2011-11-04",
+      "yearMismatch": false
+    },
+    {
+      "title": "Rack City",
+      "artist": "Tyga",
+      "storedReleaseDate": "2011-12-06",
+      "musicBrainzFirstReleaseDate": "2011-07-18",
+      "yearMismatch": false
+    },
+    {
+      "title": "Harlem Shake",
+      "artist": "Baauer",
+      "storedReleaseDate": "2012-05-22",
+      "musicBrainzFirstReleaseDate": "2012-05-17",
+      "yearMismatch": false
+    },
+    {
+      "title": "Locked Out of Heaven",
+      "artist": "Bruno Mars",
+      "storedReleaseDate": "2012-10-01",
+      "musicBrainzFirstReleaseDate": "2012",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Knew You Were Trouble",
+      "artist": "Taylor Swift",
+      "storedReleaseDate": "2012-10-09",
+      "musicBrainzFirstReleaseDate": "2012-08-10",
+      "yearMismatch": false
+    },
+    {
+      "title": "Diamonds",
+      "artist": "Rihanna",
+      "storedReleaseDate": "2012-09-26",
+      "musicBrainzFirstReleaseDate": "2012",
+      "yearMismatch": false
+    },
+    {
+      "title": "Safe and Sound",
+      "artist": "Capital Cities",
+      "storedReleaseDate": "2011-01-06",
+      "musicBrainzFirstReleaseDate": "2011-06-07",
+      "yearMismatch": false
+    },
+    {
+      "title": "Come & Get It",
+      "artist": "Selena Gomez",
+      "storedReleaseDate": "2013-04-07",
+      "musicBrainzFirstReleaseDate": "2013",
+      "yearMismatch": false
+    },
+    {
+      "title": "My Songs Know What You Did In The Dark (Light Em Up)",
+      "artist": "Fall Out Boy",
+      "storedReleaseDate": "2013-02-04",
+      "musicBrainzFirstReleaseDate": "2013-03-25",
+      "yearMismatch": false
+    },
+    {
+      "title": "Heart Attack",
+      "artist": "Demi Lovato",
+      "storedReleaseDate": "2013-05-10",
+      "musicBrainzFirstReleaseDate": "2013",
+      "yearMismatch": false
+    },
+    {
+      "title": "All of Me",
+      "artist": "John Legend",
+      "storedReleaseDate": "2013-08-12",
+      "musicBrainzFirstReleaseDate": "2013-08-08",
+      "yearMismatch": false
+    },
+    {
+      "title": "Counting Stars",
+      "artist": "OneRepublic",
+      "storedReleaseDate": "2013-06-14",
+      "musicBrainzFirstReleaseDate": "2013",
+      "yearMismatch": false
+    },
+    {
+      "title": "Stay With Me",
+      "artist": "Sam Smith",
+      "storedReleaseDate": "2014-04-14",
+      "musicBrainzFirstReleaseDate": "2014",
+      "yearMismatch": false
+    },
+    {
+      "title": "Shake It Off",
+      "artist": "Taylor Swift",
+      "storedReleaseDate": "2014-08-19",
+      "musicBrainzFirstReleaseDate": "2014",
+      "yearMismatch": false
+    },
+    {
+      "title": "Team",
+      "artist": "Lorde",
+      "storedReleaseDate": "2013-09-13",
+      "musicBrainzFirstReleaseDate": "2013",
+      "yearMismatch": false
+    },
+    {
+      "title": "Let It Go",
+      "artist": "Idina Menzel",
+      "storedReleaseDate": "2013-10-21",
+      "musicBrainzFirstReleaseDate": "2013-11-25",
+      "yearMismatch": false
+    },
+    {
+      "title": "Demons",
+      "artist": "Imagine Dragons",
+      "storedReleaseDate": "2012-09-04",
+      "musicBrainzFirstReleaseDate": "2012-02-14",
+      "yearMismatch": false
+    },
+    {
+      "title": "Chandelier",
+      "artist": "Sia",
+      "storedReleaseDate": "2014-03-17",
+      "musicBrainzFirstReleaseDate": "2014",
+      "yearMismatch": false
+    },
+    {
+      "title": "Boom Clap",
+      "artist": "Charli xcx",
+      "storedReleaseDate": "2014-05-19",
+      "musicBrainzFirstReleaseDate": "2014",
+      "yearMismatch": false
+    },
+    {
+      "title": "Anaconda",
+      "artist": "Nicki Minaj",
+      "storedReleaseDate": "2014-08-04",
+      "musicBrainzFirstReleaseDate": "2014",
+      "yearMismatch": false
+    },
+    {
+      "title": "Burn",
+      "artist": "Ellie Goulding",
+      "storedReleaseDate": "2013-07-05",
+      "musicBrainzFirstReleaseDate": "2013",
+      "yearMismatch": false
+    },
+    {
+      "title": "Wrecking Ball",
+      "artist": "Miley Cyrus",
+      "storedReleaseDate": "2013-08-25",
+      "musicBrainzFirstReleaseDate": "2013",
+      "yearMismatch": false
+    },
+    {
+      "title": "Ain't It Fun",
+      "artist": "Paramore",
+      "storedReleaseDate": "2013-04-05",
+      "musicBrainzFirstReleaseDate": "2013",
+      "yearMismatch": false
+    },
+    {
+      "title": "Blank Space",
+      "artist": "Taylor Swift",
+      "storedReleaseDate": "2014-10-27",
+      "musicBrainzFirstReleaseDate": "2014",
+      "yearMismatch": false
+    },
+    {
+      "title": "Watch Me (Whip / Nae Nae)",
+      "artist": "Silentó",
+      "storedReleaseDate": "2015-05-05",
+      "musicBrainzFirstReleaseDate": "2015",
+      "yearMismatch": false
+    },
+    {
+      "title": "Cheerleader",
+      "artist": "Omi",
+      "storedReleaseDate": "2014-05-19",
+      "musicBrainzFirstReleaseDate": "2014",
+      "yearMismatch": false
+    },
+    {
+      "title": "Can't Feel My Face",
+      "artist": "The Weeknd",
+      "storedReleaseDate": "2015-06-05",
+      "musicBrainzFirstReleaseDate": "2015",
+      "yearMismatch": false
+    },
+    {
+      "title": "Take Me to Church",
+      "artist": "Hozier",
+      "storedReleaseDate": "2013-09-13",
+      "musicBrainzFirstReleaseDate": "2013-07-03",
+      "yearMismatch": false
+    },
+    {
+      "title": "Lips Are Movin",
+      "artist": "Meghan Trainor",
+      "storedReleaseDate": "2014-10-21",
+      "musicBrainzFirstReleaseDate": "2014",
+      "yearMismatch": false
+    },
+    {
+      "title": "What Do You Mean?",
+      "artist": "Justin Bieber",
+      "storedReleaseDate": "2015-08-28",
+      "musicBrainzFirstReleaseDate": "2015",
+      "yearMismatch": false
+    },
+    {
+      "title": "Animals",
+      "artist": "Maroon 5",
+      "storedReleaseDate": "2014-08-22",
+      "musicBrainzFirstReleaseDate": "2014-08-25",
+      "yearMismatch": false
+    },
+    {
+      "title": "My House",
+      "artist": "Flo Rida",
+      "storedReleaseDate": "2015-04-07",
+      "musicBrainzFirstReleaseDate": "2015-03-17",
+      "yearMismatch": false
+    },
+    {
+      "title": "Ride",
+      "artist": "twenty one pilots",
+      "storedReleaseDate": "2015-05-12",
+      "musicBrainzFirstReleaseDate": "2015",
+      "yearMismatch": false
+    },
+    {
+      "title": "PILLOWTALK",
+      "artist": "ZAYN",
+      "storedReleaseDate": "2016-01-29",
+      "musicBrainzFirstReleaseDate": "2016",
+      "yearMismatch": false
+    },
+    {
+      "title": "Treat You Better",
+      "artist": "Shawn Mendes",
+      "storedReleaseDate": "2016-06-03",
+      "musicBrainzFirstReleaseDate": "2016",
+      "yearMismatch": false
+    },
+    {
+      "title": "The Hills",
+      "artist": "The Weeknd",
+      "storedReleaseDate": "2015-05-27",
+      "musicBrainzFirstReleaseDate": "2015",
+      "yearMismatch": false
+    },
+    {
+      "title": "Here",
+      "artist": "Alessia Cara",
+      "storedReleaseDate": "2015-04-27",
+      "musicBrainzFirstReleaseDate": "2015-03-11",
+      "yearMismatch": false
+    },
+    {
+      "title": "One Call Away",
+      "artist": "Charlie Puth",
+      "storedReleaseDate": "2015-08-20",
+      "musicBrainzFirstReleaseDate": "2015",
+      "yearMismatch": false
+    },
+    {
+      "title": "Don't Mind",
+      "artist": "Kent Jones",
+      "storedReleaseDate": "2016-04-25",
+      "musicBrainzFirstReleaseDate": "2016",
+      "yearMismatch": false
+    },
+    {
+      "title": "Gold",
+      "artist": "Kiiara",
+      "storedReleaseDate": "2015-03-22",
+      "musicBrainzFirstReleaseDate": "2015-10-26",
+      "yearMismatch": false
+    },
+    {
+      "title": "That's What I Like",
+      "artist": "Bruno Mars",
+      "storedReleaseDate": "2016-11-18",
+      "musicBrainzFirstReleaseDate": "2016-11-17",
+      "yearMismatch": false
+    },
+    {
+      "title": "Believer",
+      "artist": "Imagine Dragons",
+      "storedReleaseDate": "2017-02-01",
+      "musicBrainzFirstReleaseDate": "2017",
+      "yearMismatch": false
+    },
+    {
+      "title": "XO TOUR Llif3",
+      "artist": "Lil Uzi Vert",
+      "storedReleaseDate": "2017-02-26",
+      "musicBrainzFirstReleaseDate": "2017",
+      "yearMismatch": false
+    },
+    {
+      "title": "Attention",
+      "artist": "Charlie Puth",
+      "storedReleaseDate": "2017-04-21",
+      "musicBrainzFirstReleaseDate": "2017-04-20",
+      "yearMismatch": false
+    },
+    {
+      "title": "Don't Start Now",
+      "artist": "Dua Lipa",
+      "storedReleaseDate": "2019-10-31",
+      "musicBrainzFirstReleaseDate": "2019",
+      "yearMismatch": false
+    },
+    {
+      "title": "The Bones",
+      "artist": "Maren Morris",
+      "storedReleaseDate": "2019-02-22",
+      "musicBrainzFirstReleaseDate": "2019-03-08",
+      "yearMismatch": false
+    },
+    {
+      "title": "Dance Monkey",
+      "artist": "Tones And I",
+      "storedReleaseDate": "2019-05-10",
+      "musicBrainzFirstReleaseDate": "2019",
+      "yearMismatch": false
+    },
+    {
+      "title": "Savage",
+      "artist": "Megan Thee Stallion",
+      "storedReleaseDate": "2020-03-06",
+      "musicBrainzFirstReleaseDate": "2020-03-05",
+      "yearMismatch": false
+    },
+    {
+      "title": "everything i wanted",
+      "artist": "Billie Eilish",
+      "storedReleaseDate": "2019-11-13",
+      "musicBrainzFirstReleaseDate": "2019-03-29",
+      "yearMismatch": false
+    },
+    {
+      "title": "Before You Go",
+      "artist": "Lewis Capaldi",
+      "storedReleaseDate": "2019-11-19",
+      "musicBrainzFirstReleaseDate": "2019-05-17",
+      "yearMismatch": false
+    },
+    {
+      "title": "Blueberry Faygo",
+      "artist": "Lil Mosey",
+      "storedReleaseDate": "2020-02-07",
+      "musicBrainzFirstReleaseDate": "2020-02-06",
+      "yearMismatch": false
+    },
+    {
+      "title": "Heartless",
+      "artist": "The Weeknd",
+      "storedReleaseDate": "2019-11-27",
+      "musicBrainzFirstReleaseDate": "2019",
+      "yearMismatch": false
+    },
+    {
+      "title": "BOP",
+      "artist": "DaBaby",
+      "storedReleaseDate": "2019-09-27",
+      "musicBrainzFirstReleaseDate": "2019",
+      "yearMismatch": false
+    },
+    {
+      "title": "Break My Heart",
+      "artist": "Dua Lipa",
+      "storedReleaseDate": "2020-03-25",
+      "musicBrainzFirstReleaseDate": "2020-03-21",
+      "yearMismatch": false
+    },
+    {
+      "title": "bad guy",
+      "artist": "Billie Eilish",
+      "storedReleaseDate": "2019-03-29",
+      "musicBrainzFirstReleaseDate": "2019",
+      "yearMismatch": false
+    },
+    {
+      "title": "Trampoline",
+      "artist": "SHAED",
+      "storedReleaseDate": "2018-05-18",
+      "musicBrainzFirstReleaseDate": "2018-06-08",
+      "yearMismatch": false
+    },
+    {
+      "title": "One Man Band",
+      "artist": "Old Dominion",
+      "storedReleaseDate": "2019-08-16",
+      "musicBrainzFirstReleaseDate": "2019-01-18",
+      "yearMismatch": false
+    },
+    {
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey",
+      "storedReleaseDate": "1994-10-28",
+      "musicBrainzFirstReleaseDate": "1994-10-29",
+      "yearMismatch": false
+    },
+    {
+      "title": "Panini",
+      "artist": "Lil Nas X",
+      "storedReleaseDate": "2019-06-20",
+      "musicBrainzFirstReleaseDate": "2019-06-21",
+      "yearMismatch": false
+    },
+    {
+      "title": "The Bigger Picture",
+      "artist": "Lil Baby",
+      "storedReleaseDate": "2020-06-12",
+      "musicBrainzFirstReleaseDate": "2020-02-28",
+      "yearMismatch": false
+    },
+    {
+      "title": "Only Human",
+      "artist": "Jonas Brothers",
+      "storedReleaseDate": "2019-06-07",
+      "musicBrainzFirstReleaseDate": "2019-06-06",
+      "yearMismatch": false
+    },
+    {
+      "title": "Homesick",
+      "artist": "Kane Brown",
+      "storedReleaseDate": "2018-09-07",
+      "musicBrainzFirstReleaseDate": "2018-11-09",
+      "yearMismatch": false
+    },
+    {
+      "title": "drivers license",
+      "artist": "Olivia Rodrigo",
+      "storedReleaseDate": "2021-01-08",
+      "musicBrainzFirstReleaseDate": "2021",
+      "yearMismatch": false
+    },
+    {
+      "title": "MONTERO (Call Me By Your Name)",
+      "artist": "Lil Nas X",
+      "storedReleaseDate": "2021-03-26",
+      "musicBrainzFirstReleaseDate": "2021",
+      "yearMismatch": false
+    },
+    {
+      "title": "positions",
+      "artist": "Ariana Grande",
+      "storedReleaseDate": "2020-10-23",
+      "musicBrainzFirstReleaseDate": "2020",
+      "yearMismatch": false
+    },
+    {
+      "title": "Bad Habits",
+      "artist": "Ed Sheeran",
+      "storedReleaseDate": "2021-06-25",
+      "musicBrainzFirstReleaseDate": "2021",
+      "yearMismatch": false
+    },
+    {
+      "title": "Heat Waves",
+      "artist": "Glass Animals",
+      "storedReleaseDate": "2020-06-28",
+      "musicBrainzFirstReleaseDate": "2020-06-29",
+      "yearMismatch": false
+    },
+    {
+      "title": "34+35",
+      "artist": "Ariana Grande",
+      "storedReleaseDate": "2020-10-30",
+      "musicBrainzFirstReleaseDate": "2020-10-29",
+      "yearMismatch": false
+    },
+    {
+      "title": "What You Know Bout Love",
+      "artist": "Pop Smoke",
+      "storedReleaseDate": "2020-07-03",
+      "musicBrainzFirstReleaseDate": "2020",
+      "yearMismatch": false
+    },
+    {
+      "title": "Fancy Like",
+      "artist": "Walker Hayes",
+      "storedReleaseDate": "2021-11-19",
+      "musicBrainzFirstReleaseDate": "2021-06-04",
+      "yearMismatch": false
+    },
+    {
+      "title": "Whoopty",
+      "artist": "CJ",
+      "storedReleaseDate": "2020-07-30",
+      "musicBrainzFirstReleaseDate": "2020-08-20",
+      "yearMismatch": false
+    },
+    {
+      "title": "Lemonade (Instrumental)",
+      "artist": "Internet Money",
+      "storedReleaseDate": "2020-08-28",
+      "musicBrainzFirstReleaseDate": "2020-10-23",
+      "yearMismatch": false
+    },
+    {
+      "title": "Starting Over",
+      "artist": "Chris Stapleton",
+      "storedReleaseDate": "2020-08-29",
+      "musicBrainzFirstReleaseDate": "2020-08-27",
+      "yearMismatch": false
+    },
+    {
+      "title": "What's Next",
+      "artist": "Drake",
+      "storedReleaseDate": "2021-03-05",
+      "musicBrainzFirstReleaseDate": "2021",
+      "yearMismatch": false
+    },
+    {
+      "title": "Thot Shit",
+      "artist": "Megan Thee Stallion",
+      "storedReleaseDate": "2021-06-10",
+      "musicBrainzFirstReleaseDate": "2021-06-11",
+      "yearMismatch": false
+    },
+    {
+      "title": "What's Your Country Song",
+      "artist": "Thomas Rhett",
+      "storedReleaseDate": "2020-11-11",
+      "musicBrainzFirstReleaseDate": "2020-11-10",
+      "yearMismatch": false
+    },
+    {
+      "title": "GOOD TIME",
+      "artist": "Niko Moon",
+      "storedReleaseDate": "2020-03-16",
+      "musicBrainzFirstReleaseDate": "2020-01-17",
+      "yearMismatch": false
+    },
+    {
+      "title": "Bent",
+      "artist": "Matchbox Twenty",
+      "storedReleaseDate": "2000-04-17",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "Higher",
+      "artist": "Creed",
+      "storedReleaseDate": "1999-08-24",
+      "musicBrainzFirstReleaseDate": "1999-07-24",
+      "yearMismatch": false
+    },
+    {
+      "title": "Try Again",
+      "artist": "Aaliyah",
+      "storedReleaseDate": "2000-02-22",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "Music",
+      "artist": "Madonna",
+      "storedReleaseDate": "2000-08-21",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "What a Girl Wants",
+      "artist": "Christina Aguilera",
+      "storedReleaseDate": "1999-08-24",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": false
+    },
+    {
+      "title": "Back At One",
+      "artist": "Brian McKnight",
+      "storedReleaseDate": "1999-08-17",
+      "musicBrainzFirstReleaseDate": "1999-02-18",
+      "yearMismatch": false
+    },
+    {
+      "title": "Bye Bye Bye",
+      "artist": "*NSYNC",
+      "storedReleaseDate": "2000-01-17",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "You Sang to Me",
+      "artist": "Marc Anthony",
+      "storedReleaseDate": "1999-09-28",
+      "musicBrainzFirstReleaseDate": "1999-07-20",
+      "yearMismatch": false
+    },
+    {
+      "title": "Get It On Tonite",
+      "artist": "Montell Jordan",
+      "storedReleaseDate": "1999-10-12",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Try",
+      "artist": "Macy Gray",
+      "storedReleaseDate": "1999-07-01",
+      "musicBrainzFirstReleaseDate": "1999-07-27",
+      "yearMismatch": false
+    },
+    {
+      "title": "It's Gonna Be Me",
+      "artist": "*NSYNC",
+      "storedReleaseDate": "2000-03-21",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "Country Grammar (Hot...)",
+      "artist": "Nelly",
+      "storedReleaseDate": "2000-02-29",
+      "musicBrainzFirstReleaseDate": "2000-06-27",
+      "yearMismatch": false
+    },
+    {
+      "title": "Show Me the Meaning of Being Lonely",
+      "artist": "Backstreet Boys",
+      "storedReleaseDate": "1999-05-18",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": false
+    },
+    {
+      "title": "Hot Boyz",
+      "artist": "Missy Elliott",
+      "storedReleaseDate": "1999-11-09",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": false
+    },
+    {
+      "title": "No More",
+      "artist": "Ruff Endz",
+      "storedReleaseDate": "2000-06-01",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Need You",
+      "artist": "LeAnn Rimes",
+      "storedReleaseDate": "2000-07-18",
+      "musicBrainzFirstReleaseDate": "2000-03-28",
+      "yearMismatch": false
+    },
+    {
+      "title": "My Love Is Your Love",
+      "artist": "Whitney Houston",
+      "storedReleaseDate": "1998-11-17",
+      "musicBrainzFirstReleaseDate": "1998-11-16",
+      "yearMismatch": false
+    },
+    {
+      "title": "Then the Morning Comes",
+      "artist": "Smash Mouth",
+      "storedReleaseDate": "1999-06-08",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": false
+    },
+    {
+      "title": "Oops!…I Did It Again",
+      "artist": "Britney Spears",
+      "storedReleaseDate": "2000-04-11",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "Give Me Just One Night (Una Noche)",
+      "artist": "98°",
+      "storedReleaseDate": "2000-09-12",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "Take a Picture",
+      "artist": "Filter",
+      "storedReleaseDate": "1999-08-23",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": false
+    },
+    {
+      "title": "Otherside",
+      "artist": "Red Hot Chili Peppers",
+      "storedReleaseDate": "1999-06-08",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": false
+    },
+    {
+      "title": "He Can't Love U",
+      "artist": "Jagged Edge",
+      "storedReleaseDate": "1999-11-16",
+      "musicBrainzFirstReleaseDate": "1999-04",
+      "yearMismatch": false
+    },
+    {
+      "title": "Separated",
+      "artist": "Avant",
+      "storedReleaseDate": "2000-04-11",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "Shake Ya Ass (Radio Edit)",
+      "artist": "Mystikal",
+      "storedReleaseDate": "2000-01-01",
+      "musicBrainzFirstReleaseDate": "2000-07-18",
+      "yearMismatch": false
+    },
+    {
+      "title": "Party Up (Up in Here)",
+      "artist": "DMX",
+      "storedReleaseDate": "1999-01-01",
+      "musicBrainzFirstReleaseDate": "1999-12-21",
+      "yearMismatch": false
+    },
+    {
+      "title": "Hanging By a Moment",
+      "artist": "Lifehouse",
+      "storedReleaseDate": "2000-08-16",
+      "musicBrainzFirstReleaseDate": "2000-10-31",
+      "yearMismatch": false
+    },
+    {
+      "title": "Fallin'",
+      "artist": "Alicia Keys",
+      "storedReleaseDate": "2001-03-28",
+      "musicBrainzFirstReleaseDate": "2001",
+      "yearMismatch": false
+    },
+    {
+      "title": "All For You",
+      "artist": "Janet Jackson",
+      "storedReleaseDate": "2001-03-13",
+      "musicBrainzFirstReleaseDate": "2001",
+      "yearMismatch": false
+    },
+    {
+      "title": "Drops of Jupiter (Tell Me)",
+      "artist": "Train",
+      "storedReleaseDate": "2001-02-20",
+      "musicBrainzFirstReleaseDate": "2001-10-08",
+      "yearMismatch": false
+    },
+    {
+      "title": "If You're Gone",
+      "artist": "Matchbox Twenty",
+      "storedReleaseDate": "2000-05-23",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "It's Been Awhile",
+      "artist": "Staind",
+      "storedReleaseDate": "2001-03-20",
+      "musicBrainzFirstReleaseDate": "2001",
+      "yearMismatch": false
+    },
+    {
+      "title": "Follow Me",
+      "artist": "Uncle Kracker",
+      "storedReleaseDate": "2000-06-13",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "Survivor",
+      "artist": "Destiny's Child",
+      "storedReleaseDate": "2001-03-06",
+      "musicBrainzFirstReleaseDate": "2001",
+      "yearMismatch": false
+    },
+    {
+      "title": "Love Don't Cost a Thing",
+      "artist": "Jennifer Lopez",
+      "storedReleaseDate": "2000-12-02",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "Butterfly",
+      "artist": "Crazy Town",
+      "storedReleaseDate": "1999-01-01",
+      "musicBrainzFirstReleaseDate": "1999",
+      "yearMismatch": false
+    },
+    {
+      "title": "I Hope You Dance",
+      "artist": "Lee Ann Womack",
+      "storedReleaseDate": "2000-05-23",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "Don't Tell Me",
+      "artist": "Madonna",
+      "storedReleaseDate": "2000-09-14",
+      "musicBrainzFirstReleaseDate": "2000",
+      "yearMismatch": false
+    },
+    {
+      "title": "Crazy",
+      "artist": "K-Ci & JoJo",
+      "storedReleaseDate": "2000-12-05",
+      "musicBrainzFirstReleaseDate": "2000-01-01",
+      "yearMismatch": false
+    },
+    {
+      "title": "Can't You Hear My Heartbeat",
+      "artist": "Herman's Hermits",
+      "storedReleaseDate": "1965-02-12",
+      "musicBrainzFirstReleaseDate": "1965",
+      "yearMismatch": false
+    }
+  ],
+  "unverified": [
+    {
+      "title": "Candida",
+      "artist": "Dawn & Tony Orlando & Dawn",
+      "storedReleaseDate": "1970-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Thank You (Falettinme Be Mice Elf Agin) [Single Version]",
+      "artist": "Sly & The Family Stone",
+      "storedReleaseDate": "1970-11-21",
+      "reason": "no-match"
+    },
+    {
+      "title": "Before the Next Teardrop Falls (Single Version)",
+      "artist": "Freddy Fender",
+      "storedReleaseDate": "2001-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Easy Lover (with Phil Collins)",
+      "artist": "Philip Bailey",
+      "storedReleaseDate": "1984-10-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Smooth (feat. Rob Thomas)",
+      "artist": "Santana",
+      "storedReleaseDate": "1999-06-15",
+      "reason": "no-match"
+    },
+    {
+      "title": "Maria Maria (feat. The Product G&B) [Radio Mix]",
+      "artist": "Santana",
+      "storedReleaseDate": "1999-06-15",
+      "reason": "no-match"
+    },
+    {
+      "title": "Candy Shop (feat. Olivia)",
+      "artist": "50 Cent",
+      "storedReleaseDate": "2005-02-08",
+      "reason": "no-match"
+    },
+    {
+      "title": "Lose Control (feat. Ciara & Fat Man Scoop)",
+      "artist": "Missy Elliott",
+      "storedReleaseDate": "2005-07-04",
+      "reason": "no-match"
+    },
+    {
+      "title": "Just a Lil Bit (Mixed)",
+      "artist": "50 Cent",
+      "storedReleaseDate": "2023-08-04",
+      "reason": "no-match"
+    },
+    {
+      "title": "How We Do (feat. 50 Cent)",
+      "artist": "The Game",
+      "storedReleaseDate": "2004-11-23",
+      "reason": "no-match"
+    },
+    {
+      "title": "Break Your Heart (feat. Ludacris)",
+      "artist": "Taio Cruz",
+      "storedReleaseDate": "2009-09-13",
+      "reason": "no-match"
+    },
+    {
+      "title": "I Like It (feat. Pitbull)",
+      "artist": "Enrique Iglesias",
+      "storedReleaseDate": "2010-07-05",
+      "reason": "no-match"
+    },
+    {
+      "title": "BedRock (feat. Lloyd)",
+      "artist": "Young Money",
+      "storedReleaseDate": "2009-11-14",
+      "reason": "no-match"
+    },
+    {
+      "title": "Lean On (feat. DJ Snake & MØ)",
+      "artist": "Major Lazer",
+      "storedReleaseDate": "2015-03-02",
+      "reason": "no-match"
+    },
+    {
+      "title": "Intentions (feat. Quavo)",
+      "artist": "Justin Bieber",
+      "storedReleaseDate": "2020-02-07",
+      "reason": "no-match"
+    },
+    {
+      "title": "Theme from \"A Summer Place\" (Single Version)",
+      "artist": "Percy Faith",
+      "storedReleaseDate": "1960-06-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Handy Man - Original",
+      "artist": "Jimmy Jones",
+      "storedReleaseDate": "2006-06-25",
+      "reason": "no-match"
+    },
+    {
+      "title": "Sixteen Reasons (LP Version)",
+      "artist": "Connie Stevens",
+      "storedReleaseDate": "2001-05-08",
+      "reason": "no-match"
+    },
+    {
+      "title": "Baby, You’ve Got What It Takes (feat. Brook Benton)",
+      "artist": "Dinah Washington",
+      "storedReleaseDate": "1960-01-01",
+      "reason": "no-release-date"
+    },
+    {
+      "title": "Go Jimmy Go (Rerecorded)",
+      "artist": "Jimmy Clanton",
+      "storedReleaseDate": "1963-02-09",
+      "reason": "no-match"
+    },
+    {
+      "title": "Because They're Young (Rerecorded)",
+      "artist": "Duane Eddy",
+      "storedReleaseDate": "2007-06-15",
+      "reason": "no-match"
+    },
+    {
+      "title": "Rhythm of the Rain (LP Version)",
+      "artist": "The Cascades",
+      "storedReleaseDate": "1962-11-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Wild Weekend (Remastered)",
+      "artist": "The Rebels",
+      "storedReleaseDate": "2013-09-11",
+      "reason": "no-match"
+    },
+    {
+      "title": "The Box (Adam Doubleyou & NICK BIKE Remix) / Toast (Mixed)",
+      "artist": "Original Koffee & Roddy Ricch",
+      "storedReleaseDate": "2025-09-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "If I Had a Hammer (Re-Recorded Version)",
+      "artist": "Trini Lopez",
+      "storedReleaseDate": "1999-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Sugar Shack (feat. Jimmy Gilmer)",
+      "artist": "The Fireballs",
+      "storedReleaseDate": "1994-10-31",
+      "reason": "no-match"
+    },
+    {
+      "title": "Still (Single Version)",
+      "artist": "Bill Anderson",
+      "storedReleaseDate": "1963-01-28",
+      "reason": "no-match"
+    },
+    {
+      "title": "Wooly Bully (Remastered)",
+      "artist": "Sam the Sham and the Pharaohs",
+      "storedReleaseDate": "2015-11-04",
+      "reason": "no-match"
+    },
+    {
+      "title": "Game of Love (Mindbenders Reunion Re-Record)",
+      "artist": "Wayne Fontana & The Mindbenders",
+      "storedReleaseDate": "2013-10-20",
+      "reason": "no-match"
+    },
+    {
+      "title": "The Good, The Bad and the Ugly (From the film \"The Good, the Bad and the Ugly\")",
+      "artist": "Hugo Montenegro & Hugo Montenegro and His Orchestra",
+      "storedReleaseDate": "1968-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Tighten Up (Original Artist Re-Recording)",
+      "artist": "Archie Bell & The Drells",
+      "storedReleaseDate": "1983-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Harper Valley PTA (Rerecorded)",
+      "artist": "Jeannie C. Riley",
+      "storedReleaseDate": "1994-02-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Young Girl (Re-Recorded)",
+      "artist": "Gary Puckett & The Union Gap",
+      "storedReleaseDate": "1982-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Midnight Confessions (Single)",
+      "artist": "The Grass Roots",
+      "storedReleaseDate": "1968-06-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Angel of the Morning",
+      "artist": "Merrilee Rush & The Turnabouts",
+      "storedReleaseDate": "1975-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "The Ballad of Bonnie and Clyde",
+      "artist": "Georgie Fame, Mitch Murray & Peter Callander",
+      "storedReleaseDate": "2006-07-18",
+      "reason": "no-match"
+    },
+    {
+      "title": "Those Were the Days (Re-Recorded)",
+      "artist": "Mary Hopkin",
+      "storedReleaseDate": "1995-03-31",
+      "reason": "no-match"
+    },
+    {
+      "title": "Lady Willpower (Re-Recorded)",
+      "artist": "Gary Puckett & The Union Gap",
+      "storedReleaseDate": "1994-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Lay Down (Candles In the Rain) [with The Edwin Hawkins Singers]",
+      "artist": "Melanie",
+      "storedReleaseDate": "1970-05-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Which Way You Goin', Billy? (feat. Terry Jacks & Susan Jacks)",
+      "artist": "The Poppy Family",
+      "storedReleaseDate": "1969-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Ride Captain Ride (Single/LP Version)",
+      "artist": "Blues Image",
+      "storedReleaseDate": "1977-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Instant Karma! (We All Shine On)",
+      "artist": "John Lennon, The Plastic Ono Band & Yoko Ono",
+      "storedReleaseDate": "1970-02-06",
+      "reason": "no-match"
+    },
+    {
+      "title": "Playground in My Mind (Rerecorded)",
+      "artist": "Clint Holmes",
+      "storedReleaseDate": "1985-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "I'm Gonna Love You Just a Little More Baby (Single Version)",
+      "artist": "Barry White",
+      "storedReleaseDate": "1973-03-27",
+      "reason": "no-match"
+    },
+    {
+      "title": "The Hustle - Original Mix",
+      "artist": "Van McCoy & The Soul City Symphony",
+      "storedReleaseDate": "1975-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Fight the Power, Pts. 1 & 2 (Part 1)",
+      "artist": "The Isley Brothers",
+      "storedReleaseDate": "1975-06-07",
+      "reason": "no-match"
+    },
+    {
+      "title": "Three Times a Lady (Single Version)",
+      "artist": "The Commodores",
+      "storedReleaseDate": "1978-05-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Emotion (feat. Bee Gees)",
+      "artist": "Samantha Sang",
+      "storedReleaseDate": "1977-12-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Hot Child in the City",
+      "artist": "Nick Gilder and Time Machine",
+      "storedReleaseDate": "1999-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Too Much, Too Little, Too Late (feat. Deniece Williams)",
+      "artist": "Johnny Mathis",
+      "storedReleaseDate": "1978-03-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Funkytown (Long Version)",
+      "artist": "Lipps, Inc.",
+      "storedReleaseDate": "1979-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "With You I'm Born Again (feat. Syreeta)",
+      "artist": "Billy Preston",
+      "storedReleaseDate": "1979-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Yes, I'm Ready",
+      "artist": "Teri DeSario & KC and the Sunshine Band",
+      "storedReleaseDate": "1996-04-04",
+      "reason": "no-match"
+    },
+    {
+      "title": "Don't Fall in Love with a Dreamer (feat. Kim Carnes)",
+      "artist": "Kenny Rogers",
+      "storedReleaseDate": "1980-03-20",
+      "reason": "no-match"
+    },
+    {
+      "title": "No More Tears (Enough Is Enough) [feat. Donna Summer]",
+      "artist": "Barbra Streisand",
+      "storedReleaseDate": "1979-10-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "You and I (feat. Crystal Gayle)",
+      "artist": "Eddie Rabbitt",
+      "storedReleaseDate": "1982-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "The Safety Dance (Short Version)",
+      "artist": "Men Without Hats",
+      "storedReleaseDate": "1981-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "We've Got Tonight (feat. Sheena Easton)",
+      "artist": "Kenny Rogers",
+      "storedReleaseDate": "1983-12-02",
+      "reason": "no-match"
+    },
+    {
+      "title": "The Heat Is On (Soundtrack Version)",
+      "artist": "Glenn Frey",
+      "storedReleaseDate": "1995-03-29",
+      "reason": "no-match"
+    },
+    {
+      "title": "The Way You Make Me Feel (Single Version)",
+      "artist": "Michael Jackson",
+      "storedReleaseDate": "1987-08-31",
+      "reason": "no-match"
+    },
+    {
+      "title": "Don't Know Much (with Aaron Neville)",
+      "artist": "Linda Ronstadt",
+      "storedReleaseDate": "1989-09-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Rub You the Right Way (Radio Edit)",
+      "artist": "Johnny Gill",
+      "storedReleaseDate": "1993-01-15",
+      "reason": "no-match"
+    },
+    {
+      "title": "She Ain't Worth It (feat. Bobby Brown) [Single Version]",
+      "artist": "Glenn Medeiros",
+      "storedReleaseDate": "2006-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Whoomp! There It Is (Edited)",
+      "artist": "Tag Team",
+      "storedReleaseDate": "2002-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "If I Ever Fall In Love (Original Acapella Version) [Edit]",
+      "artist": "Shai",
+      "storedReleaseDate": "1992-09-28",
+      "reason": "no-match"
+    },
+    {
+      "title": "Nuthin' but a \"G\" Thang (feat. Snoop Dogg)",
+      "artist": "Dr. Dre",
+      "storedReleaseDate": "2016-01-08",
+      "reason": "no-match"
+    },
+    {
+      "title": "Love Is (feat. Vanessa Williams)",
+      "artist": "Brian McKnight",
+      "storedReleaseDate": "2002-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "I'd Do Anything for Love (But I Won't Do That) [Single Edit]",
+      "artist": "Meat Loaf",
+      "storedReleaseDate": "1993-08-31",
+      "reason": "no-release-date"
+    },
+    {
+      "title": "In the Summertime (feat. Rayvon)",
+      "artist": "Shaggy",
+      "storedReleaseDate": "1995-07-11",
+      "reason": "no-match"
+    },
+    {
+      "title": "Total Eclipse of the Heart (Dance Mix)",
+      "artist": "Nicki French",
+      "storedReleaseDate": "1995-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "California Gurls (feat. Snoop Dogg)",
+      "artist": "Katy Perry",
+      "storedReleaseDate": "2010-05-07",
+      "reason": "no-match"
+    },
+    {
+      "title": "Omg (feat. will.i.am)",
+      "artist": "USHER",
+      "storedReleaseDate": "2010-03-22",
+      "reason": "no-match"
+    },
+    {
+      "title": "Love the Way You Lie, Pt. II (feat. Eminem)",
+      "artist": "Rihanna",
+      "storedReleaseDate": "2010-11-12",
+      "reason": "no-match"
+    },
+    {
+      "title": "Telephone (feat. Beyoncé)",
+      "artist": "Lady Gaga",
+      "storedReleaseDate": "2009-11-18",
+      "reason": "no-match"
+    },
+    {
+      "title": "Empire State of Mind (Apple Music Live)",
+      "artist": "Alicia Keys",
+      "storedReleaseDate": "2022-12-22",
+      "reason": "no-match"
+    },
+    {
+      "title": "DJ Got Us Fallin' In Love (feat. Pitbull)",
+      "artist": "USHER",
+      "storedReleaseDate": "2010-07-12",
+      "reason": "no-match"
+    },
+    {
+      "title": "Billionaire (feat. Bruno Mars)",
+      "artist": "Travie McCoy",
+      "storedReleaseDate": "2010-03-09",
+      "reason": "no-match"
+    },
+    {
+      "title": "Sexy Bitch (feat. Akon) [Continuous Mix]",
+      "artist": "David Guetta",
+      "storedReleaseDate": "2009-08-24",
+      "reason": "no-match"
+    },
+    {
+      "title": "Say Aah (feat. Fabolous)",
+      "artist": "Trey Songz",
+      "storedReleaseDate": "2009-08-31",
+      "reason": "no-match"
+    },
+    {
+      "title": "Like a G6 (feat. Cataracs & Dev)",
+      "artist": "Far East Movement",
+      "storedReleaseDate": "2010-04-13",
+      "reason": "no-match"
+    },
+    {
+      "title": "Carry Out (Featuring Justin Timberlake)",
+      "artist": "Timbaland",
+      "storedReleaseDate": "2009-12-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Club Can't Handle Me (feat. David Guetta) [From \"Step Up 3D\"]",
+      "artist": "Flo Rida",
+      "storedReleaseDate": "2010-06-28",
+      "reason": "no-match"
+    },
+    {
+      "title": "Down (feat. Lil Wayne)",
+      "artist": "Jay Sean",
+      "storedReleaseDate": "2009-05-31",
+      "reason": "no-match"
+    },
+    {
+      "title": "Baby (feat. Ludacris)",
+      "artist": "Justin Bieber",
+      "storedReleaseDate": "2010-01-18",
+      "reason": "no-match"
+    },
+    {
+      "title": "On the Floor (feat. Pitbull) [Radio Edit]",
+      "artist": "Jennifer Lopez",
+      "storedReleaseDate": "2011-02-08",
+      "reason": "no-match"
+    },
+    {
+      "title": "What's My Name? (feat. Drake) [Mixed]",
+      "artist": "Rihanna",
+      "storedReleaseDate": "2022-09-16",
+      "reason": "no-match"
+    },
+    {
+      "title": "Down On Me (feat. 50 Cent)",
+      "artist": "Jeremih",
+      "storedReleaseDate": "2010-09-28",
+      "reason": "no-match"
+    },
+    {
+      "title": "Stereo Hearts (feat. Adam Levine)",
+      "artist": "Gym Class Heroes",
+      "storedReleaseDate": "2011-11-11",
+      "reason": "no-match"
+    },
+    {
+      "title": "Coming Home (feat. Skylar Grey) [Dirty South Vocal Mix]",
+      "artist": "Diddy - Dirty Money",
+      "storedReleaseDate": "2011-04-19",
+      "reason": "no-match"
+    },
+    {
+      "title": "Hey Baby (Drop It to the Floor) [feat. T-Pain]",
+      "artist": "Pitbull",
+      "storedReleaseDate": "2010-09-17",
+      "reason": "no-match"
+    },
+    {
+      "title": "Just A Kiss",
+      "artist": "Lady A",
+      "storedReleaseDate": "2011-05-02",
+      "reason": "no-match"
+    },
+    {
+      "title": "Somebody That I Used to Know (feat. Kimbra)",
+      "artist": "Gotye",
+      "storedReleaseDate": "2011-07-05",
+      "reason": "no-match"
+    },
+    {
+      "title": "We Are Young (feat. Janelle Monáe)",
+      "artist": "Fun.",
+      "storedReleaseDate": "2011-09-20",
+      "reason": "no-match"
+    },
+    {
+      "title": "We Found Love (feat. Calvin Harris)",
+      "artist": "Rihanna",
+      "storedReleaseDate": "2011-11-18",
+      "reason": "no-match"
+    },
+    {
+      "title": "Take Care (feat. Rihanna)",
+      "artist": "Drake",
+      "storedReleaseDate": "2011-11-15",
+      "reason": "no-match"
+    },
+    {
+      "title": "Titanium (feat. Sia)",
+      "artist": "David Guetta",
+      "storedReleaseDate": "2011-08-08",
+      "reason": "no-match"
+    },
+    {
+      "title": "As Long As You Love Me (feat. Big Sean)",
+      "artist": "Justin Bieber",
+      "storedReleaseDate": "2012-06-15",
+      "reason": "no-match"
+    },
+    {
+      "title": "Turn Me On (feat. Nicki Minaj)",
+      "artist": "David Guetta",
+      "storedReleaseDate": "2011-08-26",
+      "reason": "no-match"
+    },
+    {
+      "title": "International Love (feat. Chris Brown)",
+      "artist": "Pitbull",
+      "storedReleaseDate": "2011-06-17",
+      "reason": "no-match"
+    },
+    {
+      "title": "Without You (feat. Usher)",
+      "artist": "David Guetta",
+      "storedReleaseDate": "2011-08-24",
+      "reason": "no-match"
+    },
+    {
+      "title": "Stay (feat. Mikky Ekko)",
+      "artist": "Rihanna",
+      "storedReleaseDate": "2012-11-19",
+      "reason": "no-match"
+    },
+    {
+      "title": "Get Lucky (feat. Pharrell Williams) [Mixed]",
+      "artist": "Daft Punk",
+      "storedReleaseDate": "2022-10-22",
+      "reason": "no-match"
+    },
+    {
+      "title": "Suit & Tie featuring JAŸ-Z (Radio Edit)",
+      "artist": "Justin Timberlake",
+      "storedReleaseDate": "2013-01-15",
+      "reason": "no-match"
+    },
+    {
+      "title": "The Way (feat. Mac Miller) [Spanglish Version]",
+      "artist": "Ariana Grande",
+      "storedReleaseDate": "2013-08-30",
+      "reason": "no-match"
+    },
+    {
+      "title": "Hold On, We're Going Home (feat. Majid Jordan)",
+      "artist": "Drake",
+      "storedReleaseDate": "2013-08-07",
+      "reason": "no-match"
+    },
+    {
+      "title": "Beauty and a Beat (feat. Nicki Minaj)",
+      "artist": "Justin Bieber",
+      "storedReleaseDate": "2012-06-15",
+      "reason": "no-match"
+    },
+    {
+      "title": "Sweet Nothing (feat. Florence Welch)",
+      "artist": "Calvin Harris",
+      "storedReleaseDate": "2012-10-11",
+      "reason": "no-match"
+    },
+    {
+      "title": "Girl On Fire (feat. Nicki Minaj) [Inferno Version]",
+      "artist": "Alicia Keys",
+      "storedReleaseDate": "2012-09-04",
+      "reason": "no-match"
+    },
+    {
+      "title": "Happy (From \"Despicable Me 2\")",
+      "artist": "Pharrell Williams",
+      "storedReleaseDate": "2013-11-21",
+      "reason": "no-match"
+    },
+    {
+      "title": "Problem (feat. Iggy Azalea)",
+      "artist": "Ariana Grande",
+      "storedReleaseDate": "2014-04-28",
+      "reason": "no-match"
+    },
+    {
+      "title": "Timber (feat. Ke$ha) [Mixed]",
+      "artist": "Pitbull",
+      "storedReleaseDate": "2022-10-19",
+      "reason": "no-match"
+    },
+    {
+      "title": "The Monster (feat. Rihanna)",
+      "artist": "Eminem",
+      "storedReleaseDate": "2013-10-29",
+      "reason": "no-match"
+    },
+    {
+      "title": "Black Widow (feat. Rita Ora)",
+      "artist": "Iggy Azalea",
+      "storedReleaseDate": "2014-04-18",
+      "reason": "no-match"
+    },
+    {
+      "title": "Drunk In Love (feat. JAŸ-Z)",
+      "artist": "Beyoncé",
+      "storedReleaseDate": "2013-12-13",
+      "reason": "no-match"
+    },
+    {
+      "title": "Break Free (feat. Zedd)",
+      "artist": "Ariana Grande",
+      "storedReleaseDate": "2014-07-02",
+      "reason": "no-match"
+    },
+    {
+      "title": "Bailando (feat. Sean Paul, Descemer Bueno & Gente de Zona)",
+      "artist": "Enrique Iglesias",
+      "storedReleaseDate": "2014-03-14",
+      "reason": "no-match"
+    },
+    {
+      "title": "This Is How We Roll (feat. Luke Bryan)",
+      "artist": "Florida Georgia Line",
+      "storedReleaseDate": "2013-01-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "Bad Blood (feat. Kendrick Lamar)",
+      "artist": "Taylor Swift",
+      "storedReleaseDate": "2015-05-17",
+      "reason": "no-match"
+    },
+    {
+      "title": "679 (feat. Monty)",
+      "artist": "Fetty Wap",
+      "storedReleaseDate": "2015-09-25",
+      "reason": "no-match"
+    },
+    {
+      "title": "Worth It (feat. Kid Ink)",
+      "artist": "Fifth Harmony",
+      "storedReleaseDate": "2015-01-30",
+      "reason": "no-match"
+    },
+    {
+      "title": "Post To Be (feat. Chris Brown & Jhene Aiko)",
+      "artist": "Omarion",
+      "storedReleaseDate": "2014-11-11",
+      "reason": "no-match"
+    },
+    {
+      "title": "Good for You (feat. A$AP Rocky)",
+      "artist": "Selena Gomez",
+      "storedReleaseDate": "2015-06-22",
+      "reason": "no-match"
+    },
+    {
+      "title": "Hey Mama (feat. Nicki Minaj, Bebe Rexha & Afrojack)",
+      "artist": "David Guetta",
+      "storedReleaseDate": "2014-03-16",
+      "reason": "no-match"
+    },
+    {
+      "title": "Somebody (feat. Jeremih)",
+      "artist": "Natalie La Rose",
+      "storedReleaseDate": "2015-01-02",
+      "reason": "no-match"
+    },
+    {
+      "title": "My Way (feat. Monty)",
+      "artist": "Fetty Wap",
+      "storedReleaseDate": "2015-07-17",
+      "reason": "no-match"
+    },
+    {
+      "title": "One Dance (feat. Wizkid & Kyla)",
+      "artist": "Drake",
+      "storedReleaseDate": "2016-04-05",
+      "reason": "no-match"
+    },
+    {
+      "title": "Closer (feat. Halsey)",
+      "artist": "The Chainsmokers",
+      "storedReleaseDate": "2016-07-29",
+      "reason": "no-match"
+    },
+    {
+      "title": "Cheap Thrills (feat. Sean Paul)",
+      "artist": "Sia",
+      "storedReleaseDate": "2016-02-10",
+      "reason": "no-match"
+    },
+    {
+      "title": "Cold Water (feat. Justin Bieber & MØ)",
+      "artist": "Major Lazer",
+      "storedReleaseDate": "2016-07-22",
+      "reason": "no-match"
+    },
+    {
+      "title": "Roses (feat. ROZES)",
+      "artist": "The Chainsmokers",
+      "storedReleaseDate": "2015-06-16",
+      "reason": "no-match"
+    },
+    {
+      "title": "Broccoli (feat. Lil Yachty)",
+      "artist": "DRAM",
+      "storedReleaseDate": "2016-04-06",
+      "reason": "no-match"
+    },
+    {
+      "title": "Let Me Love You (feat. Justin Bieber)",
+      "artist": "DJ Snake",
+      "storedReleaseDate": "2016-11-09",
+      "reason": "no-match"
+    },
+    {
+      "title": "Something Just Like This (Live In Buenos Aires)",
+      "artist": "Coldplay",
+      "storedReleaseDate": "2018-12-07",
+      "reason": "no-match"
+    },
+    {
+      "title": "Bad and Boujee (feat. Lil Uzi Vert)",
+      "artist": "Migos",
+      "storedReleaseDate": "2016-10-28",
+      "reason": "no-match"
+    },
+    {
+      "title": "Congratulations (feat. Quavo)",
+      "artist": "Post Malone",
+      "storedReleaseDate": "2016-11-04",
+      "reason": "no-match"
+    },
+    {
+      "title": "I'm the One (feat. Justin Bieber, Quavo, Chance the Rapper & Lil Wayne)",
+      "artist": "DJ Khaled",
+      "storedReleaseDate": "2017-04-28",
+      "reason": "no-match"
+    },
+    {
+      "title": "Wild Thoughts (feat. Rihanna & Bryson Tiller)",
+      "artist": "DJ Khaled",
+      "storedReleaseDate": "2017-06-16",
+      "reason": "no-match"
+    },
+    {
+      "title": "ROCKSTAR (feat. Roddy Ricch)",
+      "artist": "DaBaby",
+      "storedReleaseDate": "2020-04-17",
+      "reason": "no-match"
+    },
+    {
+      "title": "Life Is Good (feat. Drake)",
+      "artist": "Future",
+      "storedReleaseDate": "2020-01-10",
+      "reason": "no-match"
+    },
+    {
+      "title": "I Hope (feat. Charlie Puth)",
+      "artist": "Gabby Barrett",
+      "storedReleaseDate": "2020-05-01",
+      "reason": "no-match"
+    },
+    {
+      "title": "WAP (feat. Megan Thee Stallion)",
+      "artist": "Cardi B",
+      "storedReleaseDate": "2020-08-07",
+      "reason": "no-match"
+    },
+    {
+      "title": "No Guidance (feat. Drake)",
+      "artist": "Chris Brown",
+      "storedReleaseDate": "2019-06-12",
+      "reason": "no-match"
+    },
+    {
+      "title": "death bed (feat. beabadoobee) [coffee for your head]",
+      "artist": "Powfu",
+      "storedReleaseDate": "2020-05-14",
+      "reason": "no-match"
+    },
+    {
+      "title": "Señorita (feat. Shawn Mendes) [Apple Music Live]",
+      "artist": "Camila Cabello",
+      "storedReleaseDate": "2019-06-21",
+      "reason": "no-match"
+    },
+    {
+      "title": "For The Night (feat. Lil Baby & DaBaby) [Mixed]",
+      "artist": "Pop Smoke",
+      "storedReleaseDate": "2021-04-07",
+      "reason": "no-match"
+    },
+    {
+      "title": "POPSTAR (feat. Drake)",
+      "artist": "DJ Khaled",
+      "storedReleaseDate": "2020-07-17",
+      "reason": "no-match"
+    },
+    {
+      "title": "Hot (feat. Gunna)",
+      "artist": "Young Thug",
+      "storedReleaseDate": "2019-08-16",
+      "reason": "no-match"
+    },
+    {
+      "title": "Suicidal (Remix) [feat. Juice WRLD]",
+      "artist": "YNW Melly",
+      "storedReleaseDate": "2020-03-12",
+      "reason": "no-match"
+    },
+    {
+      "title": "The Woo (feat. 50 Cent & Roddy Ricch)",
+      "artist": "Pop Smoke",
+      "storedReleaseDate": "2020-07-03",
+      "reason": "no-match"
+    },
+    {
+      "title": "Mood Swings (feat. Lil Tjay)",
+      "artist": "Pop Smoke",
+      "storedReleaseDate": "2020-07-03",
+      "reason": "no-match"
+    },
+    {
+      "title": "Supalonely (feat. Gus Dapperton)",
+      "artist": "BENEE",
+      "storedReleaseDate": "2019-11-15",
+      "reason": "no-match"
+    },
+    {
+      "title": "THE SCOTTS",
+      "artist": "THE SCOTTS, Travis Scott & Kid Cudi",
+      "storedReleaseDate": "2020-04-23",
+      "reason": "no-match"
+    },
+    {
+      "title": "Rags2Riches (feat. ATR Son Son)",
+      "artist": "Rod Wave",
+      "storedReleaseDate": "2020-04-03",
+      "reason": "no-match"
+    },
+    {
+      "title": "Does To Me (feat. Eric Church)",
+      "artist": "Luke Combs",
+      "storedReleaseDate": "2019-11-08",
+      "reason": "no-match"
+    },
+    {
+      "title": "ily (i love you baby) [feat. Emilee]",
+      "artist": "Surf Mesa",
+      "storedReleaseDate": "2019-11-26",
+      "reason": "no-match"
+    },
+    {
+      "title": "Slide (feat. YG)",
+      "artist": "H.E.R.",
+      "storedReleaseDate": "2019-09-27",
+      "reason": "no-match"
+    },
+    {
+      "title": "Walk Em Down (feat. Roddy Ricch)",
+      "artist": "NLE Choppa",
+      "storedReleaseDate": "2020-03-19",
+      "reason": "no-match"
+    },
+    {
+      "title": "Leave the Door Open",
+      "artist": "Bruno Mars, Anderson .Paak & Silk Sonic",
+      "storedReleaseDate": "2021-03-05",
+      "reason": "no-match"
+    },
+    {
+      "title": "Peaches (feat. Daniel Caesar & GIVĒON)",
+      "artist": "Justin Bieber",
+      "storedReleaseDate": "2021-03-19",
+      "reason": "no-match"
+    },
+    {
+      "title": "Best Friend (feat. Doja Cat)",
+      "artist": "Saweetie",
+      "storedReleaseDate": "2021-01-08",
+      "reason": "no-match"
+    },
+    {
+      "title": "Holy (feat. Chance the Rapper) [Acoustic]",
+      "artist": "Justin Bieber",
+      "storedReleaseDate": "2020-11-06",
+      "reason": "no-match"
+    },
+    {
+      "title": "Back in Blood (feat. Lil Durk)",
+      "artist": "Pooh Shiesty",
+      "storedReleaseDate": "2020-11-05",
+      "reason": "no-match"
+    },
+    {
+      "title": "Wants and Needs (feat. Lil Baby)",
+      "artist": "Drake",
+      "storedReleaseDate": "2021-03-05",
+      "reason": "no-match"
+    },
+    {
+      "title": "Way 2 Sexy (feat. Future & Young Thug)",
+      "artist": "Drake",
+      "storedReleaseDate": "2021-09-03",
+      "reason": "no-match"
+    },
+    {
+      "title": "You’re Mines Still (feat. Drake)",
+      "artist": "Yung Bleu",
+      "storedReleaseDate": "2020-10-15",
+      "reason": "no-match"
+    },
+    {
+      "title": "EVERY CHANCE I GET (feat. Lil Baby & Lil Durk)",
+      "artist": "DJ Khaled",
+      "storedReleaseDate": "2021-04-30",
+      "reason": "no-match"
+    },
+    {
+      "title": "Essence (feat. Justin Bieber & Tems)",
+      "artist": "Wizkid",
+      "storedReleaseDate": "2021-08-13",
+      "reason": "no-match"
+    },
+    {
+      "title": "Leave Before You Love Me (Live From The O2 London)",
+      "artist": "Jonas Brothers",
+      "storedReleaseDate": "2021-04-28",
+      "reason": "no-match"
+    },
+    {
+      "title": "Knife Talk (feat. 21 Savage & Project Pat)",
+      "artist": "Drake",
+      "storedReleaseDate": "2021-09-03",
+      "reason": "no-match"
+    },
+    {
+      "title": "Bring It All to Me (feat. *NSYNC)",
+      "artist": "Blaque",
+      "storedReleaseDate": "1999-05-19",
+      "reason": "no-match"
+    },
+    {
+      "title": "Thank God I Found You (feat. Joe & 98°)",
+      "artist": "Mariah Carey",
+      "storedReleaseDate": "1999-10-27",
+      "reason": "no-match"
+    },
+    {
+      "title": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Mix]",
+      "artist": "Eiffel 65",
+      "storedReleaseDate": "1998-01-20",
+      "reason": "no-match"
+    },
+    {
+      "title": "Bag Lady (Radio Edit)",
+      "artist": "Erykah Badu",
+      "storedReleaseDate": "2000-09-12",
+      "reason": "no-match"
+    },
+    {
+      "title": "Where the Party At (feat. Nelly) [LP Version]",
+      "artist": "Jagged Edge",
+      "storedReleaseDate": "2001-05-14",
+      "reason": "no-match"
+    },
+    {
+      "title": "Ride Wit Me (feat. City Spud)",
+      "artist": "Nelly featuring City Spud",
+      "storedReleaseDate": "2000-06-27",
+      "reason": "no-match"
+    },
+    {
+      "title": "Get Ur Freak On (Amended LP Version)",
+      "artist": "Missy Elliott",
+      "storedReleaseDate": "2001-03-06",
+      "reason": "no-match"
+    }
+  ]
+}

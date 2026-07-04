@@ -3,7 +3,9 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AudioPlayerBar } from '@/components/AudioPlayerBar';
 import { JudgeControls } from '@/components/JudgeControls';
+import { PlacementResultBanner } from '@/components/PlacementResultBanner';
 import { RoomCodeBanner } from '@/components/RoomCodeBanner';
 import { TeamTimeline } from '@/components/TeamTimeline';
 import { ThemedText } from '@/components/themed-text';
@@ -46,19 +48,6 @@ function PrimaryButton({
   );
 }
 
-// Placement is auto-judged the instant the GM taps a slot — showing this
-// immediately (no tap required) keeps it visually distinct from the
-// token-guess question below, which does require GM judgment.
-function PlacementResultBanner({ correct }: { correct: boolean }) {
-  return (
-    <View style={[styles.placementBanner, correct ? styles.placementCorrect : styles.placementIncorrect]}>
-      <ThemedText type="subtitle" themeColor="background">
-        {correct ? '✓ Correct placement!' : '✕ Wrong placement'}
-      </ThemedText>
-    </View>
-  );
-}
-
 export default function GmGameScreen() {
   const { sessionId } = useLocalSearchParams<{ sessionId: string }>();
   const { session, loading: sessionLoading } = useSession(sessionId ?? null);
@@ -71,6 +60,10 @@ export default function GmGameScreen() {
   const [pending, setPending] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
+  // The just-placed card's id, so its board can highlight + auto-scroll to
+  // it — a full-insertion placement can land anywhere in the timeline, not
+  // just at the end, which made it easy to lose track of after the tap.
+  const [lastPlacedSongId, setLastPlacedSongId] = useState<string | null>(null);
 
   const songId = session?.current_round?.song_id ?? null;
   useEffect(() => {
@@ -87,10 +80,10 @@ export default function GmGameScreen() {
     };
   }, [songId]);
 
-  // preview_url is public per §4 (only title/artist/date are GM-only), so
-  // this doesn't need to wait on the resolvedSong fetch above.
-  const isPlayingPhase = session?.current_round?.phase === 'playing_audio';
-  const previewUrl = isPlayingPhase ? session?.current_round?.preview_url ?? null : null;
+  // Kept alive for the whole round, not just `playing_audio` — clearing it
+  // the instant the GM taps "Ready for Guess" used to silently stop the
+  // music, which is the opposite of what a party game needs mid-guess.
+  const previewUrl = session?.current_round?.preview_url ?? null;
   const audio = useAudioPreview(previewUrl);
   useEffect(() => {
     // Best-effort — web browsers can block autoplay this far from the
@@ -117,6 +110,7 @@ export default function GmGameScreen() {
       setLastPlacementCorrect(null);
       setLastTokenGuessCorrect(null);
       setRevealed(false);
+      setLastPlacedSongId(null);
     }
   }, [phaseForReset]);
 
@@ -127,10 +121,10 @@ export default function GmGameScreen() {
 
   const currentTeam = teams.find((team) => team.id === session.current_team_id);
   const phase = session.current_round?.phase ?? null;
-  // The GM might also be playing on one team — don't let their own control
-  // screen show the answer before that team gets to guess. Placement stays
-  // auto-judged either way, so only the identity display + token-guess
-  // reveal timing change; nothing else about the round loop does.
+  // Only the GM's own designated team needs the hide-until-reveal gate —
+  // that's the one case where the GM operating the device could otherwise
+  // see the answer before their own team places/guesses. Every other team's
+  // turn shows identity immediately; there's no self-peeking risk there.
   const isGmTeamTurn = currentTeam?.is_gm_team === true;
   const showSongIdentity = !isGmTeamTurn;
 
@@ -165,6 +159,7 @@ export default function GmGameScreen() {
       currentRound: session.current_round,
     });
     setLastPlacementCorrect(correct);
+    setLastPlacedSongId(correct ? resolvedSong.id : null);
   });
 
   const handleJudgeTokenGuess = (correct: boolean) => runAction(async () => {
@@ -238,41 +233,24 @@ export default function GmGameScreen() {
 
           {!phase ? <PrimaryButton label="▶ Play Song" onPress={handlePlaySong} disabled={pending} loading={pending} /> : null}
 
-          {phase === 'playing_audio' && resolvedSong ? (
+          {phase === 'playing_audio' ? (
             <>
-              {showSongIdentity ? (
-                <>
-                  <ThemedText type="small" themeColor="textSecondary">
-                    🎵 Now playing (GM only)
-                  </ThemedText>
-                  <ThemedText type="smallBold">
-                    {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
-                  </ThemedText>
-                </>
+              {showSongIdentity && resolvedSong ? (
+                <ThemedText type="smallBold">
+                  {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
+                </ThemedText>
               ) : (
                 <ThemedText type="small" themeColor="textSecondary">
-                  🎵 Now playing — hidden, it&apos;s your team&apos;s turn
+                  🎵 Hidden — it&apos;s your team&apos;s turn
                 </ThemedText>
               )}
-              <View style={styles.audioRow}>
-                <Pressable style={styles.audioButton} onPress={() => (audio.isPlaying ? audio.pause() : audio.play())}>
-                  <ThemedText type="smallBold" themeColor="background">
-                    {audio.isPlaying ? '⏸ Pause' : '▶ Play'}
-                  </ThemedText>
-                </Pressable>
-                <Pressable style={styles.audioButton} onPress={() => audio.play()}>
-                  <ThemedText type="smallBold" themeColor="background">
-                    🔁 Replay
-                  </ThemedText>
-                </Pressable>
-              </View>
               <PrimaryButton label="Ready for Guess" onPress={handleReadyForGuess} disabled={pending} loading={pending} />
             </>
           ) : null}
 
-          {phase === 'awaiting_placement' && resolvedSong && currentTeam ? (
+          {phase === 'awaiting_placement' && currentTeam ? (
             <>
-              {showSongIdentity ? (
+              {showSongIdentity && resolvedSong ? (
                 <ThemedText type="small" themeColor="textSecondary">
                   🎵 {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
                 </ThemedText>
@@ -294,6 +272,9 @@ export default function GmGameScreen() {
             </>
           ) : null}
 
+          {/* Only gated behind a Reveal tap for the GM's own team — see
+              isGmTeamTurn above. Every other team's identity shows as soon
+              as this phase starts, in the block below. */}
           {phase === 'awaiting_token_guess' && currentTeam && isGmTeamTurn && !revealed ? (
             <>
               <PlacementResultBanner correct={lastPlacementCorrect ?? false} />
@@ -309,10 +290,13 @@ export default function GmGameScreen() {
             <>
               <PlacementResultBanner correct={lastPlacementCorrect ?? false} />
               <View style={styles.divider} />
-              {isGmTeamTurn && resolvedSong ? (
-                <ThemedText type="small" themeColor="textSecondary">
-                  🎵 {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
-                </ThemedText>
+              {resolvedSong ? (
+                <ThemedView type="backgroundSelected" style={styles.identityReveal}>
+                  <ThemedText type="subtitle">{resolvedSong.title}</ThemedText>
+                  <ThemedText type="smallBold" themeColor="textSecondary">
+                    {resolvedSong.artist} · {resolvedSong.releaseDate.slice(0, 4)}
+                  </ThemedText>
+                </ThemedView>
               ) : null}
               <ThemedText type="small" themeColor="textSecondary">
                 🎤 SEPARATE BONUS — not the placement above
@@ -344,9 +328,23 @@ export default function GmGameScreen() {
               selectable={phase === 'awaiting_placement' && team.id === session.current_team_id}
               onSelectSlot={handleSelectSlot}
               onEditPress={() => router.push({ pathname: '/gm/edit-team', params: { sessionId: session.id, teamId: team.id } })}
+              isCurrentTurn={team.id === session.current_team_id}
+              highlightEntryId={team.id === session.current_team_id ? lastPlacedSongId : null}
             />
           ))}
         </ScrollView>
+
+        {/* Docked below the boards rather than in the control panel above —
+            keeps the top of the screen to just the current phase's action,
+            and gives playback a clear, consistent home for the whole round. */}
+        {phase ? (
+          <AudioPlayerBar
+            label="🎵 Now playing"
+            isPlaying={audio.isPlaying}
+            onTogglePlay={() => (audio.isPlaying ? audio.pause() : audio.play())}
+            onReplay={() => audio.play()}
+          />
+        ) : null}
       </SafeAreaView>
     </ThemedView>
   );
@@ -386,16 +384,11 @@ const styles = StyleSheet.create({
   primaryButtonLoading: {
     opacity: 0.8,
   },
-  audioRow: {
-    flexDirection: 'row',
-    gap: Spacing.two,
-  },
-  audioButton: {
-    alignSelf: 'flex-start',
+  identityReveal: {
     borderRadius: Spacing.two,
-    paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.four,
-    backgroundColor: '#3c87f7',
+    padding: Spacing.three,
+    gap: Spacing.half,
+    alignItems: 'center',
   },
   tradeButton: {
     alignSelf: 'flex-start',
@@ -406,17 +399,6 @@ const styles = StyleSheet.create({
   },
   tradeButtonDisabled: {
     opacity: 0.4,
-  },
-  placementBanner: {
-    alignItems: 'center',
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-  },
-  placementCorrect: {
-    backgroundColor: '#2e9e5b',
-  },
-  placementIncorrect: {
-    backgroundColor: '#c0392b',
   },
   divider: {
     height: 1,

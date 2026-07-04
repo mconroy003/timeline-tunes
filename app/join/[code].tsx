@@ -3,13 +3,17 @@ import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ActivityFeed } from '@/components/ActivityFeed';
+import { PlacementResultBanner } from '@/components/PlacementResultBanner';
 import { RoomCodeBanner } from '@/components/RoomCodeBanner';
+import { Scoreboard } from '@/components/Scoreboard';
 import { TeamTimeline } from '@/components/TeamTimeline';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { TurnIndicator } from '@/components/TurnIndicator';
 import { Spacing } from '@/constants/theme';
 import { fetchSessionByCode, useSession } from '@/hooks/useSession';
+import { useRoundHistory } from '@/hooks/useRoundHistory';
 import { useTeams } from '@/hooks/useTeams';
 
 // The code -> session id lookup is a one-shot fetch (a wrong or missing code
@@ -38,6 +42,7 @@ export default function JoinScreen() {
 
   const { session, loading: sessionLoading } = useSession(sessionId);
   const { teams, loading: teamsLoading } = useTeams(sessionId);
+  const { rows: historyRows } = useRoundHistory(sessionId);
 
   useEffect(() => {
     if (session?.status === 'ended') {
@@ -67,16 +72,14 @@ export default function JoinScreen() {
   if (teamsLoading) return null;
 
   const phase = session.current_round?.phase ?? null;
+  // Once a result banner takes over (placement/bonus judged), the generic
+  // phase label would just repeat the same info in duller form — only show
+  // it for the two phases that don't have a banner of their own.
   const statusLabel =
-    phase === 'playing_audio'
-      ? '🎵 Song playing…'
-      : phase === 'awaiting_placement'
-        ? '🤔 Placing the card…'
-        : phase === 'awaiting_token_guess'
-          ? '🎤 Naming the song…'
-          : phase === 'resolved'
-            ? '✓ Round resolved'
-            : null;
+    phase === 'playing_audio' ? '🎵 Song playing…' : phase === 'awaiting_placement' ? '🤔 Placing the card…' : null;
+  const placementCorrect = session.current_round?.placement_correct;
+  const tokenGuessCorrect = session.current_round?.token_guess_correct;
+  const showPlacementBanner = placementCorrect !== undefined && (phase === 'awaiting_token_guess' || phase === 'resolved');
 
   return (
     <ThemedView style={styles.container}>
@@ -89,11 +92,20 @@ export default function JoinScreen() {
               {statusLabel}
             </ThemedText>
           ) : null}
+          {showPlacementBanner ? <PlacementResultBanner correct={placementCorrect ?? false} /> : null}
+          {phase === 'resolved' && tokenGuessCorrect !== undefined ? (
+            <ThemedText type="small" themeColor="textSecondary">
+              🎤 Bonus (song + artist naming): {tokenGuessCorrect ? '✓ Correct — +1 token' : '✕ Incorrect'}
+            </ThemedText>
+          ) : null}
         </View>
+
+        <Scoreboard teams={teams} targetScore={session.target_score} />
+        <ActivityFeed rows={historyRows} teams={teams} />
 
         <ScrollView style={styles.boards} contentContainerStyle={styles.boardsContent}>
           {teams.map((team) => (
-            <TeamTimeline key={team.id} team={team} />
+            <TeamTimeline key={team.id} team={team} isCurrentTurn={team.id === session.current_team_id} />
           ))}
         </ScrollView>
       </SafeAreaView>

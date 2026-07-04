@@ -38,6 +38,8 @@ export default function HomeScreen() {
             onChangeText={setCodeInput}
             placeholder="Enter room code"
             autoCapitalize="characters"
+            autoCorrect={false}
+            spellCheck={false}
             style={styles.input}
           />
           <Pressable style={styles.buttonSecondary} onPress={joinRoom} disabled={!codeInput.trim()}>

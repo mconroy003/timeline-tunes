@@ -1,6 +1,6 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
@@ -179,178 +179,196 @@ export default function EditTeamScreen() {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.header}>
-          <ThemedText type="title">Edit {team.name}</ThemedText>
-          <Pressable onPress={() => router.push({ pathname: '/gm/game', params: { sessionId } })}>
-            <ThemedText type="linkPrimary">Back to Game</ThemedText>
-          </Pressable>
-        </View>
-
-        {error ? (
-          <ThemedText type="small" style={styles.error}>
-            {error}
-          </ThemedText>
-        ) : null}
-
-        <ThemedView type="backgroundElement" style={styles.tokensPanel}>
-          <ThemedText type="smallBold">Tokens: {team.tokens}</ThemedText>
-          <View style={styles.tokenButtons}>
-            <Pressable style={styles.tokenButton} onPress={() => handleAdjustTokens(-1)} disabled={pending || team.tokens === 0}>
-              <ThemedText type="smallBold" themeColor="background">
-                −1
-              </ThemedText>
-            </Pressable>
-            <Pressable style={styles.tokenButton} onPress={() => handleAdjustTokens(1)} disabled={pending}>
-              <ThemedText type="smallBold" themeColor="background">
-                +1
-              </ThemedText>
-            </Pressable>
-          </View>
-        </ThemedView>
-
-        {team.seed_card ? (
-          <ThemedView type="backgroundElement" style={styles.row}>
-            <View style={styles.rowInfo}>
-              <ThemedText type="code" themeColor="textSecondary">
-                START
-              </ThemedText>
-              <ThemedText type="smallBold">{team.seed_card.title}</ThemedText>
-              <ThemedText type="small" themeColor="textSecondary">
-                {team.seed_card.artist}
-              </ThemedText>
-              <ThemedText type="code">{team.seed_card.releaseDate.slice(0, 10)}</ThemedText>
+        {/* The whole screen used to be scrollable only from the timeline
+            list down — the tokens/seed/missed-cards panels above it were
+            fixed and could overflow off-screen with no way to reach them.
+            KeyboardAvoidingView also lifts the focused input above the
+            keyboard instead of letting it get covered. */}
+        <KeyboardAvoidingView
+          style={styles.flex}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}
+        >
+          <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+            <View style={styles.header}>
+              <ThemedText type="title">Edit {team.name}</ThemedText>
+              {/* router.back() pops back to the game screen that pushed this
+                  one — router.push here would instead stack a second,
+                  still-mounted game screen underneath, and its live audio
+                  player + Realtime subscription would keep firing alongside
+                  the visible one. */}
+              <Pressable onPress={() => router.back()}>
+                <ThemedText type="linkPrimary">Back to Game</ThemedText>
+              </Pressable>
             </View>
 
-            {editingSeed ? (
-              <View style={styles.editForm}>
-                <TextInput
-                  value={seedDateValue}
-                  onChangeText={setSeedDateValue}
-                  placeholder="YYYY-MM-DD"
-                  placeholderTextColor={theme.textSecondary}
-                  style={[styles.input, { color: theme.text, borderColor: theme.backgroundSelected }]}
-                />
-                <Pressable style={styles.saveButton} onPress={handleSaveSeedDate} disabled={pending}>
-                  <ThemedText type="smallBold" themeColor="background">
-                    Save
-                  </ThemedText>
-                </Pressable>
-                <Pressable style={styles.cancelButton} onPress={cancelEditingSeed} disabled={pending}>
-                  <ThemedText type="smallBold">Cancel</ThemedText>
-                </Pressable>
-              </View>
-            ) : (
-              <View style={styles.rowActions}>
-                <Pressable style={styles.correctButton} onPress={startEditingSeed} disabled={pending}>
-                  <ThemedText type="smallBold" themeColor="background">
-                    Correct Date
-                  </ThemedText>
-                </Pressable>
-              </View>
-            )}
-          </ThemedView>
-        ) : null}
+            {error ? (
+              <ThemedText type="small" style={styles.error}>
+                {error}
+              </ThemedText>
+            ) : null}
 
-        {missedCards.length > 0 ? (
-          <ThemedView type="backgroundElement" style={styles.addCardPanel}>
-            <ThemedText type="smallBold">Missed Cards — drawn this game but not on the board</ThemedText>
-            {missedCards.map((song) =>
-              editingMissedId === song.id ? (
-                <View key={song.id} style={styles.editForm}>
-                  <TextInput
-                    value={missedDateValue}
-                    onChangeText={setMissedDateValue}
-                    placeholder="YYYY-MM-DD"
-                    placeholderTextColor={theme.textSecondary}
-                    style={[styles.input, { color: theme.text, borderColor: theme.backgroundSelected }]}
-                  />
-                  <Pressable style={styles.saveButton} onPress={() => handleSaveMissedDateAndAdd(song)} disabled={pending}>
-                    <ThemedText type="smallBold" themeColor="background">
-                      Save &amp; Add
-                    </ThemedText>
-                  </Pressable>
-                  <Pressable style={styles.cancelButton} onPress={cancelEditingMissed} disabled={pending}>
-                    <ThemedText type="smallBold">Cancel</ThemedText>
-                  </Pressable>
+            <ThemedView type="backgroundElement" style={styles.tokensPanel}>
+              <ThemedText type="smallBold">Tokens: {team.tokens}</ThemedText>
+              <View style={styles.tokenButtons}>
+                <Pressable style={styles.tokenButton} onPress={() => handleAdjustTokens(-1)} disabled={pending || team.tokens === 0}>
+                  <ThemedText type="smallBold" themeColor="background">
+                    −1
+                  </ThemedText>
+                </Pressable>
+                <Pressable style={styles.tokenButton} onPress={() => handleAdjustTokens(1)} disabled={pending}>
+                  <ThemedText type="smallBold" themeColor="background">
+                    +1
+                  </ThemedText>
+                </Pressable>
+              </View>
+            </ThemedView>
+
+            {team.seed_card ? (
+              <ThemedView type="backgroundElement" style={styles.row}>
+                <View style={styles.rowInfo}>
+                  <ThemedText type="code" themeColor="textSecondary">
+                    START
+                  </ThemedText>
+                  <ThemedText type="smallBold">{team.seed_card.title}</ThemedText>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    {team.seed_card.artist}
+                  </ThemedText>
+                  <ThemedText type="code">{team.seed_card.releaseDate.slice(0, 10)}</ThemedText>
                 </View>
-              ) : (
-                <View key={song.id} style={styles.missedCardRow}>
-                  <View style={styles.rowInfo}>
-                    <ThemedText type="smallBold">{song.title}</ThemedText>
-                    <ThemedText type="small" themeColor="textSecondary">
-                      {song.artist} · {song.releaseDate.slice(0, 4)}
-                    </ThemedText>
+
+                {editingSeed ? (
+                  <View style={styles.editForm}>
+                    <TextInput
+                      value={seedDateValue}
+                      onChangeText={setSeedDateValue}
+                      placeholder="YYYY-MM-DD"
+                      placeholderTextColor={theme.textSecondary}
+                      style={[styles.input, { color: theme.text, borderColor: theme.backgroundSelected }]}
+                    />
+                    <Pressable style={styles.saveButton} onPress={handleSaveSeedDate} disabled={pending}>
+                      <ThemedText type="smallBold" themeColor="background">
+                        Save
+                      </ThemedText>
+                    </Pressable>
+                    <Pressable style={styles.cancelButton} onPress={cancelEditingSeed} disabled={pending}>
+                      <ThemedText type="smallBold">Cancel</ThemedText>
+                    </Pressable>
                   </View>
+                ) : (
                   <View style={styles.rowActions}>
-                    <Pressable style={styles.correctButton} onPress={() => startEditingMissed(song)} disabled={pending}>
+                    <Pressable style={styles.correctButton} onPress={startEditingSeed} disabled={pending}>
                       <ThemedText type="smallBold" themeColor="background">
                         Correct Date
                       </ThemedText>
                     </Pressable>
-                    <Pressable style={styles.saveButton} onPress={() => handleRestoreCard(song)} disabled={pending}>
-                      <ThemedText type="smallBold" themeColor="background">
-                        + Add to Board
-                      </ThemedText>
-                    </Pressable>
                   </View>
-                </View>
-              )
-            )}
-          </ThemedView>
-        ) : null}
+                )}
+              </ThemedView>
+            ) : null}
 
-        <ScrollView contentContainerStyle={styles.list}>
-          {team.timeline.length === 0 ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              No placed cards yet for this team.
-            </ThemedText>
-          ) : null}
+            {missedCards.length > 0 ? (
+              <ThemedView type="backgroundElement" style={styles.addCardPanel}>
+                <ThemedText type="smallBold">Missed Cards — drawn this game but not on the board</ThemedText>
+                {missedCards.map((song) =>
+                  editingMissedId === song.id ? (
+                    <View key={song.id} style={styles.editForm}>
+                      <TextInput
+                        value={missedDateValue}
+                        onChangeText={setMissedDateValue}
+                        placeholder="YYYY-MM-DD"
+                        placeholderTextColor={theme.textSecondary}
+                        style={[styles.input, { color: theme.text, borderColor: theme.backgroundSelected }]}
+                      />
+                      <Pressable style={styles.saveButton} onPress={() => handleSaveMissedDateAndAdd(song)} disabled={pending}>
+                        <ThemedText type="smallBold" themeColor="background">
+                          Save &amp; Add
+                        </ThemedText>
+                      </Pressable>
+                      <Pressable style={styles.cancelButton} onPress={cancelEditingMissed} disabled={pending}>
+                        <ThemedText type="smallBold">Cancel</ThemedText>
+                      </Pressable>
+                    </View>
+                  ) : (
+                    <View key={song.id} style={styles.missedCardRow}>
+                      <View style={styles.rowInfo}>
+                        <ThemedText type="smallBold">{song.title}</ThemedText>
+                        <ThemedText type="small" themeColor="textSecondary">
+                          {song.artist} · {song.releaseDate.slice(0, 4)}
+                        </ThemedText>
+                      </View>
+                      <View style={styles.rowActions}>
+                        <Pressable style={styles.correctButton} onPress={() => startEditingMissed(song)} disabled={pending}>
+                          <ThemedText type="smallBold" themeColor="background">
+                            Correct Date
+                          </ThemedText>
+                        </Pressable>
+                        <Pressable style={styles.saveButton} onPress={() => handleRestoreCard(song)} disabled={pending}>
+                          <ThemedText type="smallBold" themeColor="background">
+                            + Add to Board
+                          </ThemedText>
+                        </Pressable>
+                      </View>
+                    </View>
+                  )
+                )}
+              </ThemedView>
+            ) : null}
 
-          {team.timeline.map((entry, index) => (
-            <ThemedView key={`${entry.id}-${index}`} type="backgroundElement" style={styles.row}>
-              <View style={styles.rowInfo}>
-                <ThemedText type="smallBold">{entry.title}</ThemedText>
+            <View style={styles.list}>
+              {team.timeline.length === 0 ? (
                 <ThemedText type="small" themeColor="textSecondary">
-                  {entry.artist}
+                  No placed cards yet for this team.
                 </ThemedText>
-                <ThemedText type="code">{entry.releaseDate.slice(0, 10)}</ThemedText>
-              </View>
+              ) : null}
 
-              {editingIndex === index ? (
-                <View style={styles.editForm}>
-                  <TextInput
-                    value={dateValue}
-                    onChangeText={setDateValue}
-                    placeholder="YYYY-MM-DD"
-                    placeholderTextColor={theme.textSecondary}
-                    style={[styles.input, { color: theme.text, borderColor: theme.backgroundSelected }]}
-                  />
-                  <Pressable style={styles.saveButton} onPress={handleSaveDate} disabled={pending}>
-                    <ThemedText type="smallBold" themeColor="background">
-                      Save
+              {team.timeline.map((entry, index) => (
+                <ThemedView key={`${entry.id}-${index}`} type="backgroundElement" style={styles.row}>
+                  <View style={styles.rowInfo}>
+                    <ThemedText type="smallBold">{entry.title}</ThemedText>
+                    <ThemedText type="small" themeColor="textSecondary">
+                      {entry.artist}
                     </ThemedText>
-                  </Pressable>
-                  <Pressable style={styles.cancelButton} onPress={cancelEditing} disabled={pending}>
-                    <ThemedText type="smallBold">Cancel</ThemedText>
-                  </Pressable>
-                </View>
-              ) : (
-                <View style={styles.rowActions}>
-                  <Pressable style={styles.correctButton} onPress={() => startEditing(index)} disabled={pending}>
-                    <ThemedText type="smallBold" themeColor="background">
-                      Correct Date
-                    </ThemedText>
-                  </Pressable>
-                  <Pressable style={styles.deleteButton} onPress={() => handleDelete(index)} disabled={pending}>
-                    <ThemedText type="smallBold" themeColor="background">
-                      Delete
-                    </ThemedText>
-                  </Pressable>
-                </View>
-              )}
-            </ThemedView>
-          ))}
-        </ScrollView>
+                    <ThemedText type="code">{entry.releaseDate.slice(0, 10)}</ThemedText>
+                  </View>
+
+                  {editingIndex === index ? (
+                    <View style={styles.editForm}>
+                      <TextInput
+                        value={dateValue}
+                        onChangeText={setDateValue}
+                        placeholder="YYYY-MM-DD"
+                        placeholderTextColor={theme.textSecondary}
+                        style={[styles.input, { color: theme.text, borderColor: theme.backgroundSelected }]}
+                      />
+                      <Pressable style={styles.saveButton} onPress={handleSaveDate} disabled={pending}>
+                        <ThemedText type="smallBold" themeColor="background">
+                          Save
+                        </ThemedText>
+                      </Pressable>
+                      <Pressable style={styles.cancelButton} onPress={cancelEditing} disabled={pending}>
+                        <ThemedText type="smallBold">Cancel</ThemedText>
+                      </Pressable>
+                    </View>
+                  ) : (
+                    <View style={styles.rowActions}>
+                      <Pressable style={styles.correctButton} onPress={() => startEditing(index)} disabled={pending}>
+                        <ThemedText type="smallBold" themeColor="background">
+                          Correct Date
+                        </ThemedText>
+                      </Pressable>
+                      <Pressable style={styles.deleteButton} onPress={() => handleDelete(index)} disabled={pending}>
+                        <ThemedText type="smallBold" themeColor="background">
+                          Delete
+                        </ThemedText>
+                      </Pressable>
+                    </View>
+                  )}
+                </ThemedView>
+              ))}
+            </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </SafeAreaView>
     </ThemedView>
   );
@@ -362,9 +380,15 @@ const styles = StyleSheet.create({
   },
   safeArea: {
     flex: 1,
-    gap: Spacing.three,
     paddingHorizontal: Spacing.three,
     paddingTop: Spacing.three,
+  },
+  flex: {
+    flex: 1,
+  },
+  scrollContent: {
+    gap: Spacing.three,
+    paddingBottom: Spacing.five,
   },
   header: {
     flexDirection: 'row',
@@ -373,7 +397,6 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: Spacing.two,
-    paddingBottom: Spacing.five,
   },
   row: {
     borderRadius: Spacing.two,
