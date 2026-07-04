@@ -95,7 +95,17 @@ Once submitted, the build appears in App Store Connect under **TestFlight** afte
 1. App Store Connect → your app → **TestFlight** tab.
 2. Once the build shows as "Ready to Test", fill in **"What to Test"** notes.
 3. **Internal testing** (fastest — no Apple review): add testers by Apple ID email under Internal Testing → up to 100 people, must be added as Users with a role on your App Store Connect team first (Users and Access → "+"). They get an email/TestFlight notification once you add the build.
-4. **External testing** (optional, for testers outside your Apple team, up to 10,000): requires a one-time **Beta App Review** (usually fast, under a day) before external testers can install.
+4. **External testing** (optional, for testers outside your Apple team, up to 10,000) — this is the option for sharing with friends without adding each one individually or publishing to the App Store. Still TestFlight-only; the app never appears in App Store search/browsing.
+
+   1. App Store Connect → your app → TestFlight → **External Testing** → create a new group (e.g. "Friends & Family") — separate from Internal Testing.
+   2. Add your latest production build to that group.
+   3. Fill in the group's **Test Information** — external groups require a beta app description and a feedback email (internal groups don't).
+   4. Submit the group for **Beta App Review** (button on the group's page).
+   5. Once approved, open the group's settings and toggle on **Public Link** — this generates a shareable URL. Anyone who opens it can install TestFlight (if needed) and self-enroll as a tester, with no per-person invite from you.
+
+   **Review timing:** Apple doesn't publish an official turnaround SLA. Per their own docs, review is required for the *first* build added to a group; "subsequent builds may not require a full review," so later updates to an already-approved external group are typically much faster (often near-instant) — it's really only that first approval you're waiting on. ([TestFlight overview — App Store Connect Help](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/))
+
+   **Build expiry:** each build (internal or external) expires from TestFlight 90 days after upload, so a public link will eventually need a fresh build pushed to keep working for long-running testing.
 
 ## 7. After the first release — OTA updates for JS-only changes
 
