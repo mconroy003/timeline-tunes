@@ -19,7 +19,11 @@ export function useGmActions() {
   const gmUserId = authSession?.user.id;
 
   const createSession = useCallback(
-    async (teamNames: string[], targetScore: number): Promise<{ sessionId: string; code: string }> => {
+    async (
+      teamNames: string[],
+      targetScore: number,
+      gmTeamIndex: number | null = null
+    ): Promise<{ sessionId: string; code: string }> => {
       if (!gmUserId) throw new Error('Not signed in yet — try again in a moment.');
 
       let sessionId: string | null = null;
@@ -60,6 +64,7 @@ export function useGmActions() {
             session_id: sessionId,
             name,
             turn_order: index,
+            is_gm_team: index === gmTeamIndex,
             seed_card: {
               id: seedSongs[index].id,
               title: seedSongs[index].title,
@@ -250,6 +255,55 @@ export function useGmActions() {
     []
   );
 
+  // Corrects the seed/starting card's date. It lives in `teams.seed_card`,
+  // not `timeline`, so this is a separate update from correctCardDate —
+  // no re-sorting needed since it's not part of the scored sequence.
+  const correctSeedCardDate = useCallback(
+    async (params: { sessionId: string; team: TeamRow; newReleaseDate: string }) => {
+      const { sessionId, team, newReleaseDate } = params;
+      if (!team.seed_card) return;
+      const updatedSeed: Song = { ...team.seed_card, releaseDate: newReleaseDate };
+      await supabase.from('teams').update({ seed_card: updatedSeed }).eq('id', team.id);
+      await supabase.from('round_history').insert({
+        session_id: sessionId,
+        team_id: team.id,
+        event_type: 'edit',
+        song_id: team.seed_card.id,
+        release_date_override: newReleaseDate,
+      });
+    },
+    []
+  );
+
+  // Manually inserts a card the GM knows should be on this team's board —
+  // e.g. a placement that auto-judged incorrect because of a bad
+  // `release_date` in the library. Inserted at its correct chronological
+  // spot like any other card, so `correctSlotIndex` keeps working normally.
+  const addCard = useCallback(async (params: { sessionId: string; team: TeamRow; song: Song }) => {
+    const { sessionId, team, song } = params;
+    const insertIndex = correctSlotIndex(team.timeline, song.releaseDate);
+    const newTimeline = insertAtSlot(team.timeline, insertIndex, song);
+    await supabase.from('teams').update({ timeline: newTimeline }).eq('id', team.id);
+    await supabase.from('round_history').insert({
+      session_id: sessionId,
+      team_id: team.id,
+      event_type: 'edit',
+      song_id: song.id,
+      correct: true,
+      release_date_override: song.releaseDate,
+    });
+  }, []);
+
+  // Manual token correction — e.g. the GM tapped the wrong button judging
+  // the title+artist bonus and needs to fix it after the fact. Not tied to
+  // a specific song, so `song_id` stays null in the audit log.
+  const adjustTokens = useCallback(async (params: { sessionId: string; team: TeamRow; delta: number }) => {
+    const { sessionId, team, delta } = params;
+    const newTokens = Math.max(0, team.tokens + delta);
+    await supabase.from('teams').update({ tokens: newTokens }).eq('id', team.id);
+    await supabase.from('round_history').insert({ session_id: sessionId, team_id: team.id, event_type: 'edit' });
+  }, []);
+
   return {
     createSession,
     playSong,
@@ -260,7 +314,10 @@ export function useGmActions() {
     tradeSong,
     deleteCard,
     correctCardDate,
+    correctSeedCardDate,
     endGame,
     rematch,
+    addCard,
+    adjustTokens,
   };
 }

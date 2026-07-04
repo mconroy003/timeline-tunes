@@ -51,6 +51,7 @@ export default function GmGameScreen() {
   const [lastTokenGuessCorrect, setLastTokenGuessCorrect] = useState<boolean | null>(null);
   const [pending, setPending] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState(false);
 
   const songId = session?.current_round?.song_id ?? null;
   useEffect(() => {
@@ -86,6 +87,20 @@ export default function GmGameScreen() {
     }
   }, [session?.status, session?.id]);
 
+  // Only clear the ephemeral result banners once the phase has actually
+  // (confirmed via Realtime) moved past `resolved` — clearing them
+  // immediately on the Next Team click, before that round-trip lands, made
+  // the banner briefly render as "incorrect" (null ?? false) while the UI
+  // was still showing the resolved phase for the round that just ended.
+  const phaseForReset = session?.current_round?.phase ?? null;
+  useEffect(() => {
+    if (!phaseForReset) {
+      setLastPlacementCorrect(null);
+      setLastTokenGuessCorrect(null);
+      setRevealed(false);
+    }
+  }, [phaseForReset]);
+
   if (!sessionId) return <Redirect href="/gm/setup" />;
   if (sessionLoading || teamsLoading) return null;
   if (!session) return <Redirect href="/gm/setup" />;
@@ -93,6 +108,12 @@ export default function GmGameScreen() {
 
   const currentTeam = teams.find((team) => team.id === session.current_team_id);
   const phase = session.current_round?.phase ?? null;
+  // The GM might also be playing on one team — don't let their own control
+  // screen show the answer before that team gets to guess. Placement stays
+  // auto-judged either way, so only the identity display + token-guess
+  // reveal timing change; nothing else about the round loop does.
+  const isGmTeamTurn = currentTeam?.is_gm_team === true;
+  const showSongIdentity = !isGmTeamTurn;
 
   const runAction = async (fn: () => Promise<void>) => {
     if (pending) return;
@@ -145,8 +166,6 @@ export default function GmGameScreen() {
       return;
     }
     await actions.continueToNextTeam({ sessionId: session.id, teams, currentTeamId: session.current_team_id });
-    setLastPlacementCorrect(null);
-    setLastTokenGuessCorrect(null);
   });
 
   return (
@@ -168,12 +187,20 @@ export default function GmGameScreen() {
 
           {phase === 'playing_audio' && resolvedSong ? (
             <>
-              <ThemedText type="small" themeColor="textSecondary">
-                🎵 Now playing (GM only)
-              </ThemedText>
-              <ThemedText type="smallBold">
-                {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
-              </ThemedText>
+              {showSongIdentity ? (
+                <>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    🎵 Now playing (GM only)
+                  </ThemedText>
+                  <ThemedText type="smallBold">
+                    {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
+                  </ThemedText>
+                </>
+              ) : (
+                <ThemedText type="small" themeColor="textSecondary">
+                  🎵 Now playing — hidden, it&apos;s your team&apos;s turn
+                </ThemedText>
+              )}
               <View style={styles.audioRow}>
                 <Pressable style={styles.audioButton} onPress={() => (audio.isPlaying ? audio.pause() : audio.play())}>
                   <ThemedText type="smallBold" themeColor="background">
@@ -192,9 +219,11 @@ export default function GmGameScreen() {
 
           {phase === 'awaiting_placement' && resolvedSong && currentTeam ? (
             <>
-              <ThemedText type="small" themeColor="textSecondary">
-                🎵 {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
-              </ThemedText>
+              {showSongIdentity ? (
+                <ThemedText type="small" themeColor="textSecondary">
+                  🎵 {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
+                </ThemedText>
+              ) : null}
               <ThemedText type="smallBold">Tap the correct slot in {currentTeam.name}&apos;s timeline below</ThemedText>
               <Pressable
                 style={[styles.tradeButton, currentTeam.tokens < 3 && styles.tradeButtonDisabled]}
@@ -208,10 +237,26 @@ export default function GmGameScreen() {
             </>
           ) : null}
 
-          {phase === 'awaiting_token_guess' && currentTeam ? (
+          {phase === 'awaiting_token_guess' && currentTeam && isGmTeamTurn && !revealed ? (
             <>
               <PlacementResultBanner correct={lastPlacementCorrect ?? false} />
               <View style={styles.divider} />
+              <ThemedText type="smallBold">
+                Have {currentTeam.name} say the song title + artist out loud, then reveal to judge.
+              </ThemedText>
+              <PrimaryButton label="🔒 Reveal Answer" onPress={() => setRevealed(true)} disabled={pending} />
+            </>
+          ) : null}
+
+          {phase === 'awaiting_token_guess' && currentTeam && (!isGmTeamTurn || revealed) ? (
+            <>
+              <PlacementResultBanner correct={lastPlacementCorrect ?? false} />
+              <View style={styles.divider} />
+              {isGmTeamTurn && resolvedSong ? (
+                <ThemedText type="small" themeColor="textSecondary">
+                  🎵 {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
+                </ThemedText>
+              ) : null}
               <ThemedText type="small" themeColor="textSecondary">
                 🎤 SEPARATE BONUS — not the placement above
               </ThemedText>

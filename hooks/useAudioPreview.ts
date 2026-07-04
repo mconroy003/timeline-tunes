@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
-import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 
 // expo-audio's web player calls the underlying <audio>.play() without
 // awaiting or catching its promise, so a play() immediately followed by a
@@ -24,6 +24,13 @@ function suppressBenignPlaybackAbortRejection() {
 // song" for free — no manual load/unload bookkeeping needed here.
 export function useAudioPreview(previewUrl: string | null) {
   useEffect(() => suppressBenignPlaybackAbortRejection(), []);
+
+  // Without this, iOS mutes preview playback whenever the phone's hardware
+  // ring/silent switch is flipped to silent — a party game needs the music
+  // to play regardless of that switch's position.
+  useEffect(() => {
+    setAudioModeAsync({ playsInSilentMode: true });
+  }, []);
 
   const player = useAudioPlayer(previewUrl ?? null);
   const status = useAudioPlayerStatus(player);

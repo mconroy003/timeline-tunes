@@ -48,4 +48,8 @@ export type TeamRow = {
   seed_card: Song | null;
   tokens: number;
   turn_order: number;
+  // True for the one team (if any) the GM has designated as their own —
+  // the game screen hides song identity from itself during this team's
+  // turn so the GM doesn't see the answer before their own team guesses.
+  is_gm_team: boolean;
 };

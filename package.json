@@ -39,7 +39,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "song-library:build": "tsx scripts/song-library/build-library.ts"
+    "song-library:build": "tsx scripts/song-library/build-library.ts",
+    "song-library:audit-dates": "tsx scripts/song-library/audit-dates.ts"
   },
   "private": true
 }

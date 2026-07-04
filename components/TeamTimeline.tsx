@@ -52,10 +52,8 @@ export function TeamTimeline({ team, selectable = false, onSelectSlot, onEditPre
                   START
                 </ThemedText>
               ) : null}
-              <ThemedText type="small" numberOfLines={2}>
-                {entry.title}
-              </ThemedText>
-              <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
+              <ThemedText type="small">{entry.title}</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary">
                 {entry.artist}
               </ThemedText>
               <ThemedText type="code">{entry.releaseDate.slice(0, 4)}</ThemedText>
@@ -92,7 +90,7 @@ const styles = StyleSheet.create({
     gap: Spacing.one,
   },
   card: {
-    width: 96,
+    width: 130,
     borderRadius: Spacing.two,
     padding: Spacing.two,
     gap: Spacing.half,

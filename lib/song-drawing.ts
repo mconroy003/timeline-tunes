@@ -20,14 +20,18 @@ function toSong(row: LibraryRow): Song & { previewUrl: string } {
   return { id: row.id, title: row.title, artist: row.artist, releaseDate: row.release_date, previewUrl: row.preview_url };
 }
 
+// Any song this GM's device has touched for this session — not just
+// `placement` events. This also covers cards added via Edit Mode
+// (event_type 'edit', logged by `useGmActions.addCard`) and traded-away
+// songs, so none of them can be drawn again later in the same game.
 async function getUsedThisSessionSongIds(sessionId: string): Promise<Set<string>> {
-  const [{ data: placements }, { data: teams }] = await Promise.all([
-    supabase.from('round_history').select('song_id').eq('session_id', sessionId).eq('event_type', 'placement'),
+  const [{ data: history }, { data: teams }] = await Promise.all([
+    supabase.from('round_history').select('song_id').eq('session_id', sessionId),
     supabase.from('teams').select('seed_card').eq('session_id', sessionId),
   ]);
 
   const ids = new Set<string>();
-  for (const row of placements ?? []) {
+  for (const row of history ?? []) {
     if (row.song_id) ids.add(row.song_id);
   }
   for (const team of teams ?? []) {
@@ -86,6 +90,24 @@ export async function recordSongPlay(gmUserId: string, songId: string): Promise<
       .from('gm_song_plays')
       .insert({ gm_user_id: gmUserId, song_id: songId, times_played: 1, last_played_at: new Date().toISOString() });
   }
+}
+
+// Backs Edit Mode's "Missed Cards" list — every song this team has ever
+// drawn this session (correct, wrongly-judged, traded away — round_history
+// logs all of them by team_id) minus whatever's currently on their board.
+// Lets a GM restore a card that auto-judged incorrect only because the
+// library had a bad `release_date`, without needing to re-search the library.
+export async function fetchMissedCardsForTeam(teamId: string, currentTimelineIds: Set<string>): Promise<Song[]> {
+  const { data: history } = await supabase.from('round_history').select('song_id').eq('team_id', teamId);
+  const candidateIds = Array.from(new Set((history ?? []).map((row) => row.song_id).filter((id): id is string => !!id))).filter(
+    (id) => !currentTimelineIds.has(id)
+  );
+  if (candidateIds.length === 0) return [];
+
+  const { data: songs } = await supabase.from('song_library').select('id, title, artist, release_date').in('id', candidateIds);
+  return (songs ?? [])
+    .map((row) => ({ id: row.id, title: row.title, artist: row.artist, releaseDate: row.release_date }))
+    .sort((a, b) => a.releaseDate.localeCompare(b.releaseDate));
 }
 
 // Resolves an opaque `current_round.song_id` back to its full record — only
