@@ -1,97 +1,132 @@
-import { Link, router } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput } from 'react-native';
+import { Link } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Colors, Spacing } from '@/constants/theme';
+import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
 
+// Landing step of the Host Setup design — Create/Join are now two full
+// steps of their own (app/gm/setup.tsx.../app/join/index.tsx), not an
+// inline code field on this screen.
 export default function HomeScreen() {
-  const [codeInput, setCodeInput] = useState('');
-
-  const joinRoom = () => {
-    const code = codeInput.trim().toUpperCase();
-    if (!code) return;
-    router.push(`/join/${code}`);
-  };
-
   return (
-    <ThemedView style={styles.container}>
+    <View style={styles.screen}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="title">Timeline Tunes</ThemedText>
+        <View style={styles.logoBlock}>
+          <View style={styles.logoIcon}>
+            <Text style={styles.logoIconText}>🎵</Text>
+          </View>
+          <Text style={styles.logoTitle}>TIMELINE</Text>
+          <Text style={styles.logoSubtitle}>the music guessing party</Text>
+        </View>
 
-        <Link href="/gm/setup" asChild>
-          <Pressable style={styles.buttonPrimary}>
-            <ThemedText type="smallBold" themeColor="background">
-              Create Room
-            </ThemedText>
-          </Pressable>
-        </Link>
-
-        <ThemedView type="backgroundElement" style={styles.joinSection}>
-          <ThemedText type="small" themeColor="textSecondary">
-            Have a room code?
-          </ThemedText>
-          <TextInput
-            value={codeInput}
-            onChangeText={setCodeInput}
-            placeholder="Enter room code"
-            autoCapitalize="characters"
-            autoCorrect={false}
-            spellCheck={false}
-            style={styles.input}
-          />
-          <Pressable style={styles.buttonSecondary} onPress={joinRoom} disabled={!codeInput.trim()}>
-            <ThemedText type="smallBold" themeColor={codeInput.trim() ? 'text' : 'textSecondary'}>
-              Join Room
-            </ThemedText>
-          </Pressable>
-        </ThemedView>
+        <View style={styles.buttons}>
+          <Link href="/gm/setup" asChild>
+            <Pressable style={styles.createButton}>
+              <Text style={styles.createButtonText}>🎉 Create a game</Text>
+            </Pressable>
+          </Link>
+          {/* Typed-routes generation doesn't expose the bare "/join" index
+              path as a literal here (it only lists "/join/index", which at
+              runtime actually matches the sibling [code].tsx dynamic route
+              with code="index" instead of this folder's index screen —
+              confirmed by hand). "/join" is the correct runtime path. */}
+          <Link href={'/join' as never} asChild>
+            <Pressable style={styles.joinButton}>
+              <Text style={styles.joinButtonText}>🔑 Join a game</Text>
+            </Pressable>
+          </Link>
+          <Text style={styles.caption}>Create if you're hosting · Join with a room code</Text>
+        </View>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
+    backgroundColor: SpotlightColors.cardBackground,
   },
   safeArea: {
     flex: 1,
+    justifyContent: 'center',
+    gap: 40,
+    paddingHorizontal: 26,
+  },
+  logoBlock: {
+    alignItems: 'center',
+    gap: 14,
+  },
+  logoIcon: {
+    width: 80,
+    height: 80,
+    borderRadius: 24,
+    backgroundColor: SpotlightColors.danger,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.three,
-    paddingHorizontal: Spacing.four,
+    shadowColor: SpotlightColors.danger,
+    shadowOpacity: 0.35,
+    shadowRadius: 34,
+    shadowOffset: { width: 0, height: 16 },
+    elevation: 8,
   },
-  buttonPrimary: {
-    width: '100%',
-    maxWidth: 320,
-    alignItems: 'center',
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-    backgroundColor: '#3c87f7',
+  logoIconText: {
+    fontSize: 40,
   },
-  buttonSecondary: {
-    width: '100%',
-    alignItems: 'center',
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-    borderWidth: 1,
+  logoTitle: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 38,
+    letterSpacing: 0.5,
+    color: SpotlightColors.dark,
+    lineHeight: 50,
   },
-  joinSection: {
-    width: '100%',
-    maxWidth: 320,
-    borderRadius: Spacing.two,
-    padding: Spacing.three,
-    gap: Spacing.two,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: Colors.light.backgroundSelected,
-    borderRadius: Spacing.two,
-    paddingHorizontal: Spacing.two,
-    paddingVertical: Spacing.two,
+  logoSubtitle: {
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 12,
     letterSpacing: 2,
+    textTransform: 'uppercase',
+    color: SpotlightColors.mutedLight,
+    marginTop: -8,
+  },
+  buttons: {
+    gap: 12,
+  },
+  createButton: {
+    height: 64,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: SpotlightColors.dark,
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowRadius: 26,
+    shadowOffset: { width: 0, height: 12 },
+    elevation: 6,
+  },
+  createButtonText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 19,
+    color: SpotlightColors.white,
+  },
+  joinButton: {
+    height: 64,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: SpotlightColors.white,
+    borderWidth: 2,
+    borderColor: 'rgba(42,32,24,0.15)',
+  },
+  joinButtonText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 19,
+    color: SpotlightColors.dark,
+  },
+  caption: {
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 12,
+    color: SpotlightColors.mutedLight,
+    textAlign: 'center',
+    marginTop: 6,
   },
 });

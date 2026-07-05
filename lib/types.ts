@@ -11,22 +11,35 @@ export type TimelineEntry = Song;
 
 export type SessionStatus = 'lobby' | 'playing' | 'ended';
 
-// `null` current_round means idle (no round in progress) — the other four
-// phases from §5's state machine only exist while a round is live.
-export type RoundPhase = 'playing_audio' | 'awaiting_placement' | 'awaiting_token_guess' | 'resolved';
+// `null` current_round means idle (no round in progress). `playing_audio` is
+// gone — `playSong` now goes straight to `awaiting_placement` since the
+// Spotlight Stage redesign lets a team place their card while the song is
+// still playing rather than requiring a separate "ready for guess" step.
+// There's no separate `reveal` phase either (removed after playtesting) —
+// `placeCard` goes straight to `awaiting_token_guess`, and the result +
+// identity + bonus judging all show in one merged overlay (ResultOverlay /
+// PlayerResultOverlay) instead of two sequential screens with an extra tap
+// between them.
+export type RoundPhase = 'awaiting_placement' | 'awaiting_token_guess' | 'resolved';
 
-// Deliberately only `song_id` + `preview_url` — never title/artist/date.
-// This row is broadcast to every device via Realtime, so identity hiding is
-// enforced by what we choose to put here, not by RLS (§4). The two
-// `*_correct` booleans are safe to include, though: they carry no song
-// identity, just a yes/no outcome, and are what lets player devices show a
-// result banner for a round they can't otherwise see the details of.
+// `title`/`artist`/`release_date` stay absent through `awaiting_placement` —
+// that's the actual hiding boundary (enforced by what we choose to put
+// here, not by RLS, since this row broadcasts to every device via
+// Realtime). `placeCard` (useGmActions.ts) adds them the moment a
+// placement is judged (correct or not), since the outcome is already
+// decided by then — the imported Team View design shows the answer to
+// every player at that same moment, not just the GM. The two `*_correct`
+// booleans were always safe to include even before this, since they carry
+// no identity.
 export type CurrentRound = {
   song_id: string;
   preview_url: string;
   phase: RoundPhase;
   placement_correct?: boolean;
   token_guess_correct?: boolean;
+  title?: string;
+  artist?: string;
+  release_date?: string;
 };
 
 // Mirrors the `sessions` table (§4).
@@ -36,6 +49,7 @@ export type SessionRow = {
   gm_user_id: string;
   status: SessionStatus;
   target_score: number;
+  round: number;
   current_team_id: string | null;
   winner_team_id: string | null;
   current_round: CurrentRound | null;
@@ -57,4 +71,8 @@ export type TeamRow = {
   // the game screen hides song identity from itself during this team's
   // turn so the GM doesn't see the answer before their own team guesses.
   is_gm_team: boolean;
+  // Explicit, host-assigned at setup (Host Setup design's color-cycling
+  // dot) — index into lib/teamColors.ts's PALETTE. No longer derived from
+  // turn_order, so two teams can share a color if the host picks that.
+  color_index: number;
 };

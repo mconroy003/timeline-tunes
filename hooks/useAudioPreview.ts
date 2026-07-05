@@ -61,5 +61,10 @@ export function useAudioPreview(previewUrl: string | null) {
     isPlaying: status.playing,
     isLoaded: status.isLoaded,
     didJustFinish: status.didJustFinish,
+    // Seconds — back the Now Playing card's time label + progress bar.
+    // `duration` is 0 until expo-audio has determined it, same as an
+    // unloaded/loading state.
+    currentTime: status.currentTime ?? 0,
+    duration: status.duration ?? 0,
   };
 }

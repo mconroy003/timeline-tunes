@@ -1,24 +1,20 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AudioPlayerBar } from '@/components/AudioPlayerBar';
-import { JudgeSheet } from '@/components/JudgeSheet';
-import { PlacementResultBanner } from '@/components/PlacementResultBanner';
-import { PrimaryButton } from '@/components/PrimaryButton';
-import { RoomCodeBanner } from '@/components/RoomCodeBanner';
-import { TeamTimeline } from '@/components/TeamTimeline';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { TurnIndicator } from '@/components/TurnIndicator';
-import { Spacing } from '@/constants/theme';
+import { NowPlayingCard } from '@/components/NowPlayingCard';
+import { ResultOverlay } from '@/components/ResultOverlay';
+import { StandingsSheet } from '@/components/StandingsSheet';
+import { TimelineRail } from '@/components/TimelineRail';
+import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
 import { useAudioPreview } from '@/hooks/useAudioPreview';
 import { useGmActions } from '@/hooks/useGmActions';
 import { useSession } from '@/hooks/useSession';
 import { useTeams } from '@/hooks/useTeams';
+import { getTeamColor } from '@/lib/teamColors';
 import { fetchSongById } from '@/lib/song-drawing';
-import type { Song } from '@/lib/types';
+import type { Song, TeamRow } from '@/lib/types';
 
 export default function GmGameScreen() {
   const { sessionId } = useLocalSearchParams<{ sessionId: string }>();
@@ -27,15 +23,17 @@ export default function GmGameScreen() {
   const actions = useGmActions();
 
   const [resolvedSong, setResolvedSong] = useState<Song | null>(null);
-  const [lastPlacementCorrect, setLastPlacementCorrect] = useState<boolean | null>(null);
-  const [lastTokenGuessCorrect, setLastTokenGuessCorrect] = useState<boolean | null>(null);
   const [pending, setPending] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
-  // The just-placed card's id, so its board can highlight + auto-scroll to
-  // it — a full-insertion placement can land anywhere in the timeline, not
-  // just at the end, which made it easy to lose track of after the tap.
+  // Tapping a gap only tentatively selects it — committing is a separate
+  // "Lock it in" tap, matching the imported design's two-step placement
+  // (our old flow committed the instant a slot was tapped).
+  const [chosenSlotIndex, setChosenSlotIndex] = useState<number | null>(null);
+  // The just-placed card's id, so the rail can highlight + auto-scroll to
+  // it — a full-insertion placement can land anywhere, not just at the end.
   const [lastPlacedSongId, setLastPlacedSongId] = useState<string | null>(null);
+  const [standingsOpen, setStandingsOpen] = useState(false);
 
   const songId = session?.current_round?.song_id ?? null;
   useEffect(() => {
@@ -52,15 +50,15 @@ export default function GmGameScreen() {
     };
   }, [songId]);
 
-  // Kept alive for the whole round, not just `playing_audio` — clearing it
-  // the instant the GM taps "Ready for Guess" used to silently stop the
-  // music, which is the opposite of what a party game needs mid-guess.
+  // Kept alive for the whole round, not just while placing — the audio is
+  // explicitly paused (not unloaded) once a placement locks in, see
+  // handleLockIn below.
   const previewUrl = session?.current_round?.preview_url ?? null;
   const audio = useAudioPreview(previewUrl);
   useEffect(() => {
     // Best-effort — web browsers can block autoplay this far from the
     // originating click (it fires after a Realtime round-trip), so the
-    // manual Play/Replay button below is the reliable path, not this.
+    // manual play/restart controls on NowPlayingCard are the reliable path.
     if (previewUrl) audio.restart();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [previewUrl]);
@@ -71,17 +69,13 @@ export default function GmGameScreen() {
     }
   }, [session?.status, session?.id]);
 
-  // Only clear the ephemeral result banners once the phase has actually
-  // (confirmed via Realtime) moved past `resolved` — clearing them
-  // immediately on the Next Team click, before that round-trip lands, made
-  // the banner briefly render as "incorrect" (null ?? false) while the UI
-  // was still showing the resolved phase for the round that just ended.
+  // Reset per-round local state once the round has actually ended
+  // (current_round back to null), confirmed via Realtime.
   const phaseForReset = session?.current_round?.phase ?? null;
   useEffect(() => {
     if (!phaseForReset) {
-      setLastPlacementCorrect(null);
-      setLastTokenGuessCorrect(null);
       setRevealed(false);
+      setChosenSlotIndex(null);
       setLastPlacedSongId(null);
     }
   }, [phaseForReset]);
@@ -96,9 +90,11 @@ export default function GmGameScreen() {
   // Only the GM's own designated team needs the hide-until-reveal gate —
   // that's the one case where the GM operating the device could otherwise
   // see the answer before their own team places/guesses. Every other team's
-  // turn shows identity immediately; there's no self-peeking risk there.
+  // turn shows identity immediately (ResultOverlay), no self-peeking risk.
   const isGmTeamTurn = currentTeam?.is_gm_team === true;
-  const showSongIdentity = !isGmTeamTurn;
+  const placementCorrect = session.current_round?.placement_correct ?? false;
+  const tokenGuessOutcome = session.current_round?.token_guess_correct ?? null;
+  const teamColor = currentTeam ? getTeamColor(currentTeam.color_index) : SpotlightColors.dark;
 
   const runAction = async (fn: () => Promise<void>) => {
     if (pending) return;
@@ -117,32 +113,34 @@ export default function GmGameScreen() {
     await actions.playSong(session.id);
   });
 
-  const handleReadyForGuess = () => runAction(async () => {
-    if (session.current_round) await actions.readyForGuess(session.id, session.current_round);
-  });
+  const handleChooseSlot = (index: number) => {
+    if (phase !== 'awaiting_placement') return;
+    setChosenSlotIndex(index);
+  };
 
-  const handleSelectSlot = (slotIndex: number) => runAction(async () => {
-    if (!currentTeam || !resolvedSong || !session.current_round) return;
+  const handleLockIn = () => runAction(async () => {
+    if (!currentTeam || !resolvedSong || !session.current_round || chosenSlotIndex === null) return;
     const correct = await actions.placeCard({
       sessionId: session.id,
       team: currentTeam,
       song: resolvedSong,
-      slotIndex,
+      slotIndex: chosenSlotIndex,
       currentRound: session.current_round,
     });
-    setLastPlacementCorrect(correct);
     setLastPlacedSongId(correct ? resolvedSong.id : null);
-  });
-
-  const handleJudgeTokenGuess = (correct: boolean) => runAction(async () => {
-    if (!currentTeam || !resolvedSong || !session.current_round) return;
-    await actions.judgeTokenGuess({ sessionId: session.id, team: currentTeam, song: resolvedSong, correct, currentRound: session.current_round });
-    setLastTokenGuessCorrect(correct);
+    setChosenSlotIndex(null);
+    audio.pause();
   });
 
   const handleTradeSong = () => runAction(async () => {
     if (!currentTeam || !resolvedSong) return;
     await actions.tradeSong({ sessionId: session.id, team: currentTeam, discardedSongId: resolvedSong.id });
+    setChosenSlotIndex(null);
+  });
+
+  const handleJudgeTokenGuess = (correct: boolean) => runAction(async () => {
+    if (!currentTeam || !resolvedSong || !session.current_round) return;
+    await actions.judgeTokenGuess({ sessionId: session.id, team: currentTeam, song: resolvedSong, correct, currentRound: session.current_round });
   });
 
   const handleNextTeam = () => runAction(async () => {
@@ -151,13 +149,22 @@ export default function GmGameScreen() {
       await actions.endGame({ sessionId: session.id, winnerTeamId: currentTeam.id });
       return;
     }
-    await actions.continueToNextTeam({ sessionId: session.id, teams, currentTeamId: session.current_team_id });
+    await actions.continueToNextTeam({ sessionId: session.id, teams, currentTeamId: session.current_team_id, round: session.round });
   });
 
+  const handleRestart = () => runAction(async () => {
+    await actions.rematch({ sessionId: session.id, teams });
+    setStandingsOpen(false);
+  });
+
+  const handleEditTeam = (team: TeamRow) => {
+    setStandingsOpen(false);
+    router.push({ pathname: '/gm/edit-team', params: { sessionId: session.id, teamId: team.id } });
+  };
+
   // Manual early stop — e.g. everyone's ready to quit before anyone hits
-  // target_score, or (in practice) a leftover test session that never
-  // reached a real end state. Whoever's ahead becomes the "winner" so the
-  // Who Won recap still has something sensible to show.
+  // target_score. Whoever's ahead becomes the "winner" so the Who Won recap
+  // still has something sensible to show.
   const confirmEndGameEarly = () => {
     const message = 'This ends the game now for everyone. Whoever is currently ahead will be shown as the winner.';
     const doEndGame = () =>
@@ -166,10 +173,8 @@ export default function GmGameScreen() {
         await actions.endGame({ sessionId: session.id, winnerTeamId: leader.id });
       });
 
-    // RN's Alert.alert() is a documented no-op on web (react-native-web has
-    // no dialog UI backing it), so this app also targets web (per
-    // app.json), fall back to window.confirm there instead of silently
-    // doing nothing when tapped.
+    // RN's Alert.alert() is a documented no-op on web, so fall back to
+    // window.confirm there instead of silently doing nothing when tapped.
     if (Platform.OS === 'web') {
       if (window.confirm(`End Game Early?\n\n${message}`)) doEndGame();
       return;
@@ -181,176 +186,303 @@ export default function GmGameScreen() {
     ]);
   };
 
+  const showRail = currentTeam && (phase === 'awaiting_placement' || !phase);
+
   return (
-    <ThemedView style={styles.container}>
+    <View style={styles.screen}>
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.header}>
-          <View style={styles.topRow}>
-            <Pressable onPress={confirmEndGameEarly} disabled={pending} hitSlop={8}>
-              <ThemedText type="small" themeColor="textSecondary">
-                End Game
-              </ThemedText>
-            </Pressable>
+        <View style={styles.topBar}>
+          <Pressable style={styles.teamPill} onPress={() => setStandingsOpen(true)} disabled={!currentTeam}>
+            <View style={[styles.teamDot, { backgroundColor: teamColor }]} />
+            <Text style={styles.teamPillName}>{currentTeam?.name ?? '—'}</Text>
+            <Text style={styles.chevron}>▾</Text>
+          </Pressable>
+          <View style={styles.topBarRight}>
+            <View style={styles.pill}>
+              <Text style={styles.pillText}>ROUND {session.round}</Text>
+            </View>
+            <View style={styles.pill}>
+              <Text style={styles.pillText}>🎟️ {currentTeam?.tokens ?? 0}</Text>
+            </View>
           </View>
-          <RoomCodeBanner code={session.code} />
-          <TurnIndicator teams={teams} currentTeamId={session.current_team_id} />
         </View>
 
-        {/* Capped height + its own internal scroll — without this, a long
-            action (e.g. Trade Song disabled state + explanatory text) could
-            grow tall enough to push the boards ScrollView below it down to
-            almost nothing. The busiest phase (bonus judging) moved out to
-            JudgeSheet entirely rather than trying to fit it in here. */}
-        <ThemedView type="backgroundElement" style={styles.controlPanel}>
-          <ScrollView contentContainerStyle={styles.controlPanelContent}>
-            {actionError ? (
-              <ThemedText type="small" style={styles.error}>
-                {actionError}
-              </ThemedText>
-            ) : null}
+        {actionError ? <Text style={styles.errorText}>{actionError}</Text> : null}
 
-            {!phase ? <PrimaryButton label="▶ Play Song" onPress={handlePlaySong} disabled={pending} loading={pending} /> : null}
+        <View style={styles.focalArea}>
+          {!phase && currentTeam ? (
+            <View style={styles.readyBlock}>
+              <View style={styles.upNextText}>
+                <Text style={styles.upNextSmall}>It&apos;s</Text>
+                <Text style={[styles.upNextTeam, { color: teamColor }]}>{currentTeam.name}</Text>
+                <Text style={styles.upNextSmall}>up next</Text>
+              </View>
+              <Pressable
+                style={[styles.playCircle, { backgroundColor: teamColor, shadowColor: teamColor }]}
+                onPress={handlePlaySong}
+                disabled={pending}
+              >
+                {pending ? <ActivityIndicator color={SpotlightColors.white} size="large" /> : <Text style={styles.playCircleIcon}>▶</Text>}
+              </Pressable>
+              <Text style={styles.playCaption}>Play the mystery sample</Text>
+            </View>
+          ) : null}
 
-            {phase === 'playing_audio' ? (
-              <>
-                {showSongIdentity && resolvedSong ? (
-                  <ThemedText type="smallBold">
-                    {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
-                  </ThemedText>
-                ) : (
-                  <ThemedText type="small" themeColor="textSecondary">
-                    🎵 Hidden — it&apos;s your team&apos;s turn
-                  </ThemedText>
-                )}
-                <PrimaryButton label="Ready for Guess" onPress={handleReadyForGuess} disabled={pending} loading={pending} />
-              </>
-            ) : null}
+          {phase === 'awaiting_placement' ? (
+            <View style={styles.placingBlock}>
+              <NowPlayingCard
+                isPlaying={audio.isPlaying}
+                currentTime={audio.currentTime}
+                duration={audio.duration}
+                onTogglePlay={() => (audio.isPlaying ? audio.pause() : audio.resume())}
+                onRestart={() => audio.restart()}
+              />
+              <View style={styles.placingHeadline}>
+                <Text style={styles.placingTitle}>Tap where it belongs</Text>
+                <Text style={styles.placingSubtitle}>Slot it into {currentTeam?.name}&apos;s timeline below ↓</Text>
+              </View>
+            </View>
+          ) : null}
+        </View>
 
-            {phase === 'awaiting_placement' && currentTeam ? (
-              <>
-                {showSongIdentity && resolvedSong ? (
-                  <ThemedText type="small" themeColor="textSecondary">
-                    🎵 {resolvedSong.title} — {resolvedSong.artist} ({resolvedSong.releaseDate.slice(0, 4)})
-                  </ThemedText>
-                ) : null}
-                <ThemedText type="smallBold">Tap the correct slot in {currentTeam.name}&apos;s timeline below</ThemedText>
-                <Pressable
-                  style={[styles.tradeButton, currentTeam.tokens < 3 && styles.tradeButtonDisabled]}
-                  onPress={handleTradeSong}
-                  disabled={pending || currentTeam.tokens < 3}
-                >
-                  {pending ? (
-                    <ActivityIndicator color="#ffffff" size="small" />
-                  ) : (
-                    <ThemedText type="smallBold" themeColor="background">
-                      🔁 Trade Song (3 tokens)
-                    </ThemedText>
-                  )}
-                </Pressable>
-              </>
-            ) : null}
-
-            {phase === 'resolved' ? (
-              <>
-                <PlacementResultBanner correct={lastPlacementCorrect ?? false} />
-                <ThemedText type="small" themeColor="textSecondary">
-                  🎤 Bonus (song + artist naming): {lastTokenGuessCorrect ? '✓ Correct — +1 token' : '✕ Incorrect'}
-                </ThemedText>
-                <PrimaryButton label="Next Team" onPress={handleNextTeam} disabled={pending} loading={pending} />
-              </>
-            ) : null}
-          </ScrollView>
-        </ThemedView>
-
-        <ScrollView style={styles.boards} contentContainerStyle={styles.boardsContent}>
-          {teams.map((team) => (
-            <TeamTimeline
-              key={team.id}
-              team={team}
-              selectable={phase === 'awaiting_placement' && team.id === session.current_team_id}
-              onSelectSlot={handleSelectSlot}
-              onEditPress={() => router.push({ pathname: '/gm/edit-team', params: { sessionId: session.id, teamId: team.id } })}
-              isCurrentTurn={team.id === session.current_team_id}
-              highlightEntryId={team.id === session.current_team_id ? lastPlacedSongId : null}
-            />
-          ))}
-        </ScrollView>
-
-        {/* Docked below the boards rather than in the control panel above —
-            keeps the top of the screen to just the current phase's action,
-            and gives playback a clear, consistent home for the whole round. */}
-        {phase ? (
-          <AudioPlayerBar
-            label="🎵 Now playing"
-            isPlaying={audio.isPlaying}
-            onTogglePlay={() => (audio.isPlaying ? audio.pause() : audio.resume())}
-            onReplay={() => audio.restart()}
+        {showRail && currentTeam ? (
+          <TimelineRail
+            team={currentTeam}
+            selectable={phase === 'awaiting_placement'}
+            chosenIndex={chosenSlotIndex}
+            onSelectSlot={handleChooseSlot}
+            highlightEntryId={lastPlacedSongId}
           />
         ) : null}
+
+        <View style={styles.bottomAction}>
+          {phase === 'awaiting_placement' && chosenSlotIndex !== null ? (
+            <Pressable style={styles.lockInButton} onPress={handleLockIn} disabled={pending}>
+              {pending ? <ActivityIndicator color={SpotlightColors.white} /> : <Text style={styles.lockInText}>Lock it in</Text>}
+            </Pressable>
+          ) : null}
+          {/* Swap discards the song that's already loaded and draws a new
+              one — it only makes sense once there's actually something
+              loaded to discard (awaiting_placement), unlike the imported
+              design's demo data, which models a pre-play "ready" state with
+              its own already-queued (but unplayed) song. Our playSong draws
+              and plays together, so there's no such pre-play moment here. */}
+          {phase === 'awaiting_placement' && chosenSlotIndex === null && currentTeam && currentTeam.tokens >= 3 ? (
+            <Pressable style={styles.swapButton} onPress={handleTradeSong} disabled={pending}>
+              <Text style={styles.swapButtonText}>🎟️🎟️🎟️ Swap this song for a new one</Text>
+            </Pressable>
+          ) : null}
+          {phase === 'awaiting_placement' && chosenSlotIndex === null && !(currentTeam && currentTeam.tokens >= 3) ? (
+            <Text style={styles.placeHint}>Pick a slot above to lock in…</Text>
+          ) : null}
+        </View>
       </SafeAreaView>
 
-      <JudgeSheet
-        visible={phase === 'awaiting_token_guess' && !!currentTeam}
-        teamName={currentTeam?.name ?? ''}
-        placementCorrect={lastPlacementCorrect ?? false}
-        revealed={!isGmTeamTurn || revealed}
-        resolvedSong={resolvedSong}
+      <ResultOverlay
+        visible={phase === 'awaiting_token_guess' || phase === 'resolved'}
+        correct={placementCorrect}
+        identityHidden={isGmTeamTurn}
+        revealed={revealed}
         onReveal={() => setRevealed(true)}
+        teamName={currentTeam?.name ?? ''}
+        teamColor={teamColor}
+        song={resolvedSong}
+        outcome={tokenGuessOutcome}
         onJudge={handleJudgeTokenGuess}
+        onNext={handleNextTeam}
         disabled={pending}
       />
-    </ThemedView>
+
+      <StandingsSheet
+        visible={standingsOpen}
+        onClose={() => setStandingsOpen(false)}
+        teams={teams}
+        currentTeamId={session.current_team_id}
+        round={session.round}
+        code={session.code}
+        onRestart={handleRestart}
+        onEditTeam={handleEditTeam}
+        onEndGameEarly={confirmEndGameEarly}
+        restarting={pending}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
+    backgroundColor: SpotlightColors.cardBackground,
   },
   safeArea: {
     flex: 1,
-    gap: Spacing.three,
-    paddingHorizontal: Spacing.three,
-    paddingTop: Spacing.three,
+    paddingHorizontal: 14,
+    paddingBottom: 26,
+    gap: 12,
   },
-  header: {
-    gap: Spacing.two,
-  },
-  topRow: {
+  topBar: {
     flexDirection: 'row',
-    justifyContent: 'flex-end',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
-  // Capped rather than left to grow with content — a tall action here used
-  // to be able to push the boards down to almost nothing. `boards` below
-  // gets a matching `minHeight` so between the two, the boards always keep
-  // a usable amount of room no matter which phase is showing.
-  controlPanel: {
-    borderRadius: Spacing.three,
-    maxHeight: 220,
+  teamPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: SpotlightColors.white,
+    borderRadius: 999,
+    paddingVertical: 6,
+    paddingLeft: 9,
+    paddingRight: 12,
+    shadowColor: '#000',
+    shadowOpacity: 0.07,
+    shadowRadius: 7,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
-  controlPanelContent: {
-    padding: Spacing.three,
-    gap: Spacing.two,
+  teamDot: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
   },
-  tradeButton: {
-    alignSelf: 'flex-start',
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.four,
-    backgroundColor: '#8e5cd9',
+  teamPillName: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 14,
+    color: SpotlightColors.dark,
   },
-  tradeButtonDisabled: {
-    opacity: 0.4,
+  chevron: {
+    fontSize: 10,
+    color: SpotlightColors.mutedLight,
+    marginTop: 1,
   },
-  error: {
-    color: '#c0392b',
+  topBarRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
-  boards: {
+  pill: {
+    backgroundColor: SpotlightColors.white,
+    borderRadius: 999,
+    paddingVertical: 7,
+    paddingHorizontal: 11,
+    shadowColor: '#000',
+    shadowOpacity: 0.07,
+    shadowRadius: 7,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
+  },
+  pillText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 12,
+    color: SpotlightColors.dark,
+  },
+  errorText: {
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 12,
+    color: SpotlightColors.danger,
+  },
+  focalArea: {
     flex: 1,
-    minHeight: 180,
+    justifyContent: 'center',
+    minHeight: 0,
   },
-  boardsContent: {
-    gap: Spacing.four,
-    paddingBottom: Spacing.five,
+  readyBlock: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 18,
+  },
+  upNextText: {
+    alignItems: 'center',
+  },
+  upNextSmall: {
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 15,
+    color: SpotlightColors.muted,
+  },
+  upNextTeam: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 30,
+    lineHeight: 40,
+  },
+  playCircle: {
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowOpacity: 0.42,
+    shadowRadius: 34,
+    shadowOffset: { width: 0, height: 16 },
+    elevation: 8,
+  },
+  playCircleIcon: {
+    fontSize: 52,
+    color: SpotlightColors.white,
+    marginLeft: 8,
+  },
+  playCaption: {
+    fontFamily: SpotlightFonts.displayBold,
+    fontSize: 15,
+    color: SpotlightColors.dark,
+  },
+  placingBlock: {
+    justifyContent: 'center',
+    gap: 16,
+  },
+  placingHeadline: {
+    alignItems: 'center',
+  },
+  placingTitle: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 24,
+    lineHeight: 32,
+    color: SpotlightColors.dark,
+  },
+  placingSubtitle: {
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 13,
+    color: SpotlightColors.muted,
+    marginTop: 2,
+  },
+  bottomAction: {
+    minHeight: 52,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  lockInButton: {
+    width: '100%',
+    height: 56,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: SpotlightColors.dark,
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowRadius: 22,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 6,
+  },
+  lockInText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 19,
+    color: SpotlightColors.white,
+  },
+  swapButton: {
+    borderWidth: 2,
+    borderColor: 'rgba(0,0,0,0.1)',
+    borderRadius: 999,
+    paddingVertical: 11,
+    paddingHorizontal: 18,
+  },
+  swapButtonText: {
+    fontFamily: SpotlightFonts.displayBold,
+    fontSize: 13,
+    color: SpotlightColors.dark,
+  },
+  placeHint: {
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 13,
+    color: SpotlightColors.mutedLight,
   },
 });

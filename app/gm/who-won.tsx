@@ -1,12 +1,9 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WinnerBanner } from '@/components/WinnerBanner';
-import { Spacing } from '@/constants/theme';
+import { WhoWonContent } from '@/components/WhoWonContent';
 import { useGmActions } from '@/hooks/useGmActions';
 import { useSession } from '@/hooks/useSession';
 import { useTeams } from '@/hooks/useTeams';
@@ -38,8 +35,6 @@ export default function GmWhoWonScreen() {
   if (!session) return <Redirect href="/gm/setup" />;
   if (session.status !== 'ended') return null;
 
-  const winnerTeam = teams.find((team) => team.id === session.winner_team_id);
-
   const handleRematch = async () => {
     if (pending) return;
     setPending(true);
@@ -54,48 +49,18 @@ export default function GmWhoWonScreen() {
   };
 
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ScrollView contentContainerStyle={styles.content}>
-          <WinnerBanner winnerTeam={winnerTeam} teams={teams} recap={recap} />
-
-          {error ? (
-            <ThemedText type="small" style={styles.error}>
-              {error}
-            </ThemedText>
-          ) : null}
-
-          <Pressable style={styles.rematchButton} onPress={handleRematch} disabled={pending}>
-            <ThemedText type="smallBold" themeColor="background">
-              {pending ? 'Starting rematch…' : '🔁 Rematch'}
-            </ThemedText>
-          </Pressable>
-        </ScrollView>
+    <View style={{ flex: 1 }}>
+      <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
+        <WhoWonContent
+          code={session.code}
+          teams={teams}
+          winnerTeamId={session.winner_team_id}
+          recap={recap}
+          errorMessage={error}
+          primaryAction={{ label: 'Play again', onPress: handleRematch, disabled: pending }}
+          onHome={() => router.replace('/')}
+        />
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.three,
-    paddingTop: Spacing.three,
-  },
-  content: {
-    gap: Spacing.four,
-    paddingBottom: Spacing.five,
-  },
-  rematchButton: {
-    alignItems: 'center',
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-    backgroundColor: '#3c87f7',
-  },
-  error: {
-    color: '#c0392b',
-  },
-});

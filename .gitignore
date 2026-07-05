@@ -30,6 +30,9 @@ yarn-error.*
 .DS_Store
 *.pem
 
+# VS Code local-history extension
+.history/
+
 # local env files
 .env
 .env*.local
