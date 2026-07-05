@@ -35,8 +35,18 @@ export function useAudioPreview(previewUrl: string | null) {
   const player = useAudioPlayer(previewUrl ?? null);
   const status = useAudioPlayerStatus(player);
 
-  const play = () => {
+  // Distinct from `resume` — this is for a fresh song (autoplay on load) or
+  // an explicit Replay tap, both of which should start from the top.
+  const restart = () => {
     player.seekTo(0);
+    player.play();
+  };
+
+  // Resuming after a pause must not seek — `restart`'s seekTo(0) was
+  // getting called here too, which made the play/pause toggle in
+  // AudioPlayerBar restart the song from 0 instead of continuing from
+  // wherever it was paused.
+  const resume = () => {
     player.play();
   };
 
@@ -45,10 +55,16 @@ export function useAudioPreview(previewUrl: string | null) {
   };
 
   return {
-    play,
+    restart,
+    resume,
     pause,
     isPlaying: status.playing,
     isLoaded: status.isLoaded,
     didJustFinish: status.didJustFinish,
+    // Seconds — back the Now Playing card's time label + progress bar.
+    // `duration` is 0 until expo-audio has determined it, same as an
+    // unloaded/loading state.
+    currentTime: status.currentTime ?? 0,
+    duration: status.duration ?? 0,
   };
 }

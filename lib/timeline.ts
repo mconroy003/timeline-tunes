@@ -32,3 +32,14 @@ export function mergedTimeline(team: TeamRow): DisplayEntry[] {
 export function realInsertIndex(merged: DisplayEntry[], mergedSlot: number): number {
   return merged.slice(0, mergedSlot).filter((entry) => !entry.isSeed).length;
 }
+
+// Shared by useGmActions.continueToNextTeam (to actually advance the turn)
+// and the "up next" preview shown on the turn indicator — both need the
+// same "whoever comes after current in turn_order, wrapping around" logic.
+export function nextTeamInOrder(teams: TeamRow[], currentTeamId: string | null): TeamRow | null {
+  if (teams.length === 0) return null;
+  const sorted = [...teams].sort((a, b) => a.turn_order - b.turn_order);
+  const currentIndex = sorted.findIndex((team) => team.id === currentTeamId);
+  if (currentIndex === -1) return sorted[0];
+  return sorted[(currentIndex + 1) % sorted.length];
+}

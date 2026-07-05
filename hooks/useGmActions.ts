@@ -3,12 +3,15 @@ import { useCallback } from 'react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
 import { drawSong, recordSongPlay, shuffle } from '@/lib/song-drawing';
-import { correctSlotIndex, insertAtSlot, mergedTimeline, realInsertIndex } from '@/lib/timeline';
+import { correctSlotIndex, insertAtSlot, mergedTimeline, nextTeamInOrder } from '@/lib/timeline';
 import type { CurrentRound, Song, TeamRow, TimelineEntry } from '@/lib/types';
 
+// 4 digits (not the old 6-char alphanumeric) — Host Setup's Join screen is a
+// literal number pad, which can't produce letters. Plenty of headroom at
+// personal-game-night scale, and the existing collision-retry loop below
+// covers the rest.
 function generateRoomCode(): string {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  return Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+  return Array.from({ length: 4 }, () => Math.floor(Math.random() * 10)).join('');
 }
 
 const UNIQUE_VIOLATION = '23505';
@@ -20,7 +23,7 @@ export function useGmActions() {
 
   const createSession = useCallback(
     async (
-      teamNames: string[],
+      teams: { name: string; colorIndex: number }[],
       targetScore: number,
       gmTeamIndex: number | null = null
     ): Promise<{ sessionId: string; code: string }> => {
@@ -50,20 +53,21 @@ export function useGmActions() {
         .from('song_library')
         .select('id, title, artist, release_date');
       if (libraryError) throw libraryError;
-      if (!library || library.length < teamNames.length) {
+      if (!library || library.length < teams.length) {
         throw new Error('Not enough songs in the library to seed every team.');
       }
-      const seedSongs = shuffle(library).slice(0, teamNames.length);
+      const seedSongs = shuffle(library).slice(0, teams.length);
 
       // order()'s column must be part of select() for a bulk insert's
       // RETURNING — PostgREST otherwise errors with "column does not exist".
       const { data: teamRows, error: teamsError } = await supabase
         .from('teams')
         .insert(
-          teamNames.map((name, index) => ({
+          teams.map((team, index) => ({
             session_id: sessionId,
-            name,
+            name: team.name,
             turn_order: index,
+            color_index: team.colorIndex,
             is_gm_team: index === gmTeamIndex,
             seed_card: {
               id: seedSongs[index].id,
@@ -97,7 +101,10 @@ export function useGmActions() {
 
       await recordSongPlay(gmUserId, song.id);
 
-      const currentRound: CurrentRound = { song_id: song.id, preview_url: song.previewUrl, phase: 'playing_audio' };
+      // Goes straight to `awaiting_placement` — the song plays and the team
+      // can tap a slot at the same time, no separate "ready for guess" step
+      // (Spotlight Stage's merged `isPlacing` state).
+      const currentRound: CurrentRound = { song_id: song.id, preview_url: song.previewUrl, phase: 'awaiting_placement' };
       await supabase.from('sessions').update({ current_round: currentRound, status: 'playing' }).eq('id', sessionId);
 
       return song;
@@ -105,13 +112,8 @@ export function useGmActions() {
     [gmUserId]
   );
 
-  const readyForGuess = useCallback(async (sessionId: string, currentRound: CurrentRound) => {
-    const next: CurrentRound = { ...currentRound, phase: 'awaiting_placement' };
-    await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
-  }, []);
-
   // Spends 3 tokens to discard the current song and draw a fresh one for the
-  // same team, restarting the round from `playing_audio` (§5's Trading rule).
+  // same team, restarting the round from `awaiting_placement` (§5's Trading rule).
   const tradeSong = useCallback(
     async (params: { sessionId: string; team: TeamRow; discardedSongId: string }): Promise<Song> => {
       const { sessionId, team, discardedSongId } = params;
@@ -127,7 +129,7 @@ export function useGmActions() {
         .insert({ session_id: sessionId, team_id: team.id, event_type: 'trade', song_id: discardedSongId });
 
       await recordSongPlay(gmUserId, song.id);
-      const currentRound: CurrentRound = { song_id: song.id, preview_url: song.previewUrl, phase: 'playing_audio' };
+      const currentRound: CurrentRound = { song_id: song.id, preview_url: song.previewUrl, phase: 'awaiting_placement' };
       await supabase.from('sessions').update({ current_round: currentRound }).eq('id', sessionId);
 
       return song;
@@ -150,16 +152,29 @@ export function useGmActions() {
       const merged = mergedTimeline(team);
       const correct = correctSlotIndex(merged, song.releaseDate) === slotIndex;
 
-      if (correct) {
-        const newTimeline = insertAtSlot(team.timeline, realInsertIndex(merged, slotIndex), song);
-        await supabase.from('teams').update({ timeline: newTimeline }).eq('id', team.id);
-      }
-
+      // The actual insert into `teams.timeline` is deferred to
+      // judgeTokenGuess below, even though correctness is already decided
+      // here — `teams.timeline` is the always-visible shared board (by
+      // design, every player sees every team's full board at all times),
+      // so writing it now would reveal the song exactly as much as
+      // broadcasting title/artist would. Both stay withheld until the GM
+      // has judged the bonus.
       await supabase
         .from('round_history')
         .insert({ session_id: sessionId, team_id: team.id, event_type: 'placement', song_id: song.id, correct });
 
-      const next: CurrentRound = { ...currentRound, phase: 'awaiting_token_guess' };
+      // Goes straight to `awaiting_token_guess` — the placement result and
+      // bonus judging question show together in one merged overlay (no
+      // separate "reveal, then choose whether to attempt the bonus" step).
+      // Identity (and the board update for a correct placement) only
+      // happens once judgeTokenGuess below resolves the round — every
+      // device still sees it the moment it's no longer a secret worth
+      // keeping, just not a beat early.
+      const next: CurrentRound = {
+        ...currentRound,
+        phase: 'awaiting_token_guess',
+        placement_correct: correct,
+      };
       await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
 
       return correct;
@@ -171,6 +186,17 @@ export function useGmActions() {
     async (params: { sessionId: string; team: TeamRow; song: Song; correct: boolean; currentRound: CurrentRound }) => {
       const { sessionId, team, song, correct, currentRound } = params;
 
+      // Recomputes the same insert position placeCard already decided on —
+      // safe since nothing else can write to this team's timeline between
+      // the two calls (single-GM-device model), and cheaper than plumbing
+      // the original slotIndex through the broadcast just to avoid a
+      // recompute.
+      if (currentRound.placement_correct) {
+        const insertIndex = correctSlotIndex(team.timeline, song.releaseDate);
+        const newTimeline = insertAtSlot(team.timeline, insertIndex, song);
+        await supabase.from('teams').update({ timeline: newTimeline }).eq('id', team.id);
+      }
+
       if (correct) {
         await supabase.from('teams').update({ tokens: team.tokens + 1 }).eq('id', team.id);
       }
@@ -179,19 +205,34 @@ export function useGmActions() {
         .from('round_history')
         .insert({ session_id: sessionId, team_id: team.id, event_type: 'token_guess', song_id: song.id, correct });
 
-      const next: CurrentRound = { ...currentRound, phase: 'resolved' };
+      // Identity joins the broadcast right here, not a moment sooner — see
+      // placeCard's comment above for why.
+      const next: CurrentRound = {
+        ...currentRound,
+        phase: 'resolved',
+        token_guess_correct: correct,
+        title: song.title,
+        artist: song.artist,
+        release_date: song.releaseDate,
+      };
       await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
     },
     []
   );
 
   const continueToNextTeam = useCallback(
-    async (params: { sessionId: string; teams: TeamRow[]; currentTeamId: string }) => {
-      const { sessionId, teams, currentTeamId } = params;
+    async (params: { sessionId: string; teams: TeamRow[]; currentTeamId: string; round: number }) => {
+      const { sessionId, teams, currentTeamId, round } = params;
+      const nextTeam = nextTeamInOrder(teams, currentTeamId);
+      if (!nextTeam) return;
+      // A new round starts once turn order wraps back to the first team —
+      // mirrors the imported design's own round-tracking logic.
       const sorted = [...teams].sort((a, b) => a.turn_order - b.turn_order);
-      const currentIndex = sorted.findIndex((team) => team.id === currentTeamId);
-      const nextTeam = sorted[(currentIndex + 1) % sorted.length];
-      await supabase.from('sessions').update({ current_team_id: nextTeam.id, current_round: null }).eq('id', sessionId);
+      const wrapped = nextTeam.id === sorted[0]?.id;
+      await supabase
+        .from('sessions')
+        .update({ current_team_id: nextTeam.id, current_round: null, round: wrapped ? round + 1 : round })
+        .eq('id', sessionId);
     },
     []
   );
@@ -233,43 +274,62 @@ export function useGmActions() {
       .insert({ session_id: sessionId, team_id: team.id, event_type: 'edit', song_id: removed.id });
   }, []);
 
-  // Corrects a card's release date and re-sorts it into its new chronological
-  // spot, since the rest of the app assumes `timeline` stays sorted.
-  const correctCardDate = useCallback(
-    async (params: { sessionId: string; team: TeamRow; index: number; newReleaseDate: string }) => {
-      const { sessionId, team, index, newReleaseDate } = params;
+  // Corrects any combination of a card's title/artist/release date. Only
+  // re-sorts into a new chronological spot when the date actually changes,
+  // since the rest of the app assumes `timeline` stays sorted.
+  const updateCard = useCallback(
+    async (params: { sessionId: string; team: TeamRow; index: number; title?: string; artist?: string; releaseDate?: string }) => {
+      const { sessionId, team, index, title, artist, releaseDate } = params;
       const entry = team.timeline[index];
-      const updatedEntry: TimelineEntry = { ...entry, releaseDate: newReleaseDate };
-      const withoutEntry = team.timeline.filter((_, i) => i !== index);
-      const insertIndex = correctSlotIndex(withoutEntry, newReleaseDate);
-      const newTimeline = insertAtSlot(withoutEntry, insertIndex, updatedEntry);
+      const updatedEntry: TimelineEntry = {
+        ...entry,
+        ...(title !== undefined ? { title } : {}),
+        ...(artist !== undefined ? { artist } : {}),
+        ...(releaseDate !== undefined ? { releaseDate } : {}),
+      };
+
+      let newTimeline: TimelineEntry[];
+      if (releaseDate !== undefined && releaseDate !== entry.releaseDate) {
+        const withoutEntry = team.timeline.filter((_, i) => i !== index);
+        const insertIndex = correctSlotIndex(withoutEntry, releaseDate);
+        newTimeline = insertAtSlot(withoutEntry, insertIndex, updatedEntry);
+      } else {
+        newTimeline = team.timeline.map((e, i) => (i === index ? updatedEntry : e));
+      }
+
       await supabase.from('teams').update({ timeline: newTimeline }).eq('id', team.id);
       await supabase.from('round_history').insert({
         session_id: sessionId,
         team_id: team.id,
         event_type: 'edit',
         song_id: entry.id,
-        release_date_override: newReleaseDate,
+        release_date_override: releaseDate ?? entry.releaseDate,
       });
     },
     []
   );
 
-  // Corrects the seed/starting card's date. It lives in `teams.seed_card`,
-  // not `timeline`, so this is a separate update from correctCardDate —
-  // no re-sorting needed since it's not part of the scored sequence.
-  const correctSeedCardDate = useCallback(
-    async (params: { sessionId: string; team: TeamRow; newReleaseDate: string }) => {
-      const { sessionId, team, newReleaseDate } = params;
+  // Corrects the seed/starting card's title/artist/date. It lives in
+  // `teams.seed_card`, not `timeline`, so this is a separate update from
+  // updateCard — no re-sorting needed since it's not part of the scored
+  // sequence.
+  const updateSeedCard = useCallback(
+    async (params: { sessionId: string; team: TeamRow; title?: string; artist?: string; releaseDate?: string }) => {
+      const { sessionId, team, title, artist, releaseDate } = params;
       if (!team.seed_card) return;
-      const updatedSeed: Song = { ...team.seed_card, releaseDate: newReleaseDate };
+      const updatedSeed: Song = {
+        ...team.seed_card,
+        ...(title !== undefined ? { title } : {}),
+        ...(artist !== undefined ? { artist } : {}),
+        ...(releaseDate !== undefined ? { releaseDate } : {}),
+      };
       await supabase.from('teams').update({ seed_card: updatedSeed }).eq('id', team.id);
       await supabase.from('round_history').insert({
         session_id: sessionId,
         team_id: team.id,
         event_type: 'edit',
         song_id: team.seed_card.id,
-        release_date_override: newReleaseDate,
+        release_date_override: releaseDate ?? team.seed_card.releaseDate,
       });
     },
     []
@@ -307,14 +367,13 @@ export function useGmActions() {
   return {
     createSession,
     playSong,
-    readyForGuess,
     placeCard,
     judgeTokenGuess,
     continueToNextTeam,
     tradeSong,
     deleteCard,
-    correctCardDate,
-    correctSeedCardDate,
+    updateCard,
+    updateSeedCard,
     endGame,
     rematch,
     addCard,
