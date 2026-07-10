@@ -56,7 +56,19 @@ Distributed the same way (internal distribution / registered devices) — good f
    - User Access: Full Access (default, fine for a solo/small team)
 3. Note the app's **Apple ID** shown on the App Information page (a numeric ID, e.g. `1234567890`) — this is `ascAppId`, needed for `eas submit` in step 5. Don't confuse it with the SKU; they're different fields.
 
-## 4. Production build
+## 4. Bump the version, then build
+
+**Before every production build**, bump `"version"` in `app.json` (the `expo.version` field — this is what becomes the App Store–visible version / `CFBundleShortVersionString`). It's a manual step; nothing enforces it automatically, so it's easy to forget and end up with several TestFlight builds all labeled the same version.
+
+The iOS **build number** (`CFBundleVersion`) is separate and *is* automatic — `eas.json` has `appVersionSource: "remote"` and the `production` profile has `autoIncrement: true`, so EAS bumps it on every production build without touching any file (you'll see `Incrementing buildNumber from N to N+1` in the build log). No action needed there.
+
+`package.json`'s `version` field is never read by Expo/EAS/Apple — it's purely cosmetic. Keep it in sync with `app.json` anyway so the two files don't drift and mislead whoever's reading them next.
+
+**Bump-size convention** (adjust to taste, but pick *something* before shipping):
+
+- **Patch** (`1.0.1` → `1.0.2`): bug fixes, copy/UX tweaks, no new feature surface — the common case.
+- **Minor** (`1.0.x` → `1.1.0`): new user-facing features (e.g. a new game mode, a new screen).
+- **Major** (`1.x.x` → `2.0.0`): reserved for a genuinely breaking change or full redesign — rare, don't overthink this one until it's actually relevant.
 
 ```
 npx eas build --platform ios --profile production
