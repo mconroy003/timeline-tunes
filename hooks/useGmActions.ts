@@ -25,7 +25,8 @@ export function useGmActions() {
     async (
       teams: { name: string; colorIndex: number }[],
       targetScore: number,
-      gmTeamIndex: number | null = null
+      gmTeamIndex: number | null = null,
+      screencastMode = false
     ): Promise<{ sessionId: string; code: string }> => {
       if (!gmUserId) throw new Error('Not signed in yet — try again in a moment.');
 
@@ -35,7 +36,7 @@ export function useGmActions() {
         code = generateRoomCode();
         const { data, error } = await supabase
           .from('sessions')
-          .insert({ code, gm_user_id: gmUserId, target_score: targetScore, status: 'lobby' })
+          .insert({ code, gm_user_id: gmUserId, target_score: targetScore, status: 'lobby', screencast_mode: screencastMode })
           .select('id')
           .single();
 

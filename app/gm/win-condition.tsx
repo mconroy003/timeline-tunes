@@ -7,6 +7,7 @@ import { StepDots } from '@/components/StepDots';
 import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
 import { useGmActions } from '@/hooks/useGmActions';
 import { useAuth } from '@/lib/auth';
+import { getErrorMessage } from '@/lib/errors';
 
 const MIN_TARGET = 5;
 const MAX_TARGET = 20;
@@ -19,7 +20,11 @@ const PRESETS = [
 type WizardTeam = { name: string; colorIndex: number };
 
 export default function GmWinConditionScreen() {
-  const { teams: teamsParam, gmTeamIndex: gmTeamIndexParam } = useLocalSearchParams<{ teams: string; gmTeamIndex: string }>();
+  const {
+    teams: teamsParam,
+    gmTeamIndex: gmTeamIndexParam,
+    screencastMode: screencastModeParam,
+  } = useLocalSearchParams<{ teams: string; gmTeamIndex: string; screencastMode: string }>();
   const teams = useMemo<WizardTeam[]>(() => {
     try {
       return JSON.parse(teamsParam ?? '[]');
@@ -28,6 +33,7 @@ export default function GmWinConditionScreen() {
     }
   }, [teamsParam]);
   const gmTeamIndex = gmTeamIndexParam ? Number(gmTeamIndexParam) : null;
+  const screencastMode = screencastModeParam === '1';
 
   const { loading: authLoading, session: authSession } = useAuth();
   const { createSession } = useGmActions();
@@ -44,13 +50,14 @@ export default function GmWinConditionScreen() {
     setSubmitting(true);
     setError(null);
     try {
-      const { sessionId, code } = await createSession(teams, target, gmTeamIndex);
+      const { sessionId, code } = await createSession(teams, target, gmTeamIndex, screencastMode);
       router.replace({
         pathname: '/gm/room-ready',
         params: { sessionId, code, teamCount: String(teams.length), target: String(target) },
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create the room — try again.');
+      console.error('[create-session]', err);
+      setError(getErrorMessage(err, 'Could not create the room — try again.'));
       setSubmitting(false);
     }
   };

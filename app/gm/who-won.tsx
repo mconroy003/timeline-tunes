@@ -7,6 +7,7 @@ import { WhoWonContent } from '@/components/WhoWonContent';
 import { useGmActions } from '@/hooks/useGmActions';
 import { useSession } from '@/hooks/useSession';
 import { useTeams } from '@/hooks/useTeams';
+import { getErrorMessage } from '@/lib/errors';
 import { computeRecap, type TeamRecap } from '@/lib/statsRecap';
 
 export default function GmWhoWonScreen() {
@@ -43,7 +44,8 @@ export default function GmWhoWonScreen() {
       await rematch({ sessionId: session.id, teams });
       router.replace({ pathname: '/gm/game', params: { sessionId: session.id } });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not start a rematch — try again.');
+      console.error('[rematch]', err);
+      setError(getErrorMessage(err, 'Could not start a rematch — try again.'));
       setPending(false);
     }
   };
