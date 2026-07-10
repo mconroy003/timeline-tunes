@@ -13,6 +13,7 @@ import { useGmActions } from '@/hooks/useGmActions';
 import { useSession } from '@/hooks/useSession';
 import { useTeams } from '@/hooks/useTeams';
 import { getTeamColor } from '@/lib/teamColors';
+import { getErrorMessage } from '@/lib/errors';
 import { fetchSongById } from '@/lib/song-drawing';
 import type { Song, TeamRow } from '@/lib/types';
 
@@ -87,11 +88,13 @@ export default function GmGameScreen() {
 
   const currentTeam = teams.find((team) => team.id === session.current_team_id);
   const phase = session.current_round?.phase ?? null;
-  // Only the GM's own designated team needs the hide-until-reveal gate —
-  // that's the one case where the GM operating the device could otherwise
-  // see the answer before their own team places/guesses. Every other team's
-  // turn shows identity immediately (ResultOverlay), no self-peeking risk.
+  // The GM's own designated team needs the hide-until-reveal gate so the GM
+  // operating the device can't see the answer before their own team
+  // places/guesses. Screencast mode extends that same gate to every team's
+  // turn, since a shared/mirrored display means the currently-guessing team
+  // could otherwise just read the answer off the screen everyone's watching.
   const isGmTeamTurn = currentTeam?.is_gm_team === true;
+  const identityHidden = session.screencast_mode || isGmTeamTurn;
   const placementCorrect = session.current_round?.placement_correct ?? false;
   const tokenGuessOutcome = session.current_round?.token_guess_correct ?? null;
   const teamColor = currentTeam ? getTeamColor(currentTeam.color_index) : SpotlightColors.dark;
@@ -103,7 +106,8 @@ export default function GmGameScreen() {
     try {
       await fn();
     } catch (err) {
-      setActionError(err instanceof Error ? err.message : 'Something went wrong — try again.');
+      console.error('[gm-action]', err);
+      setActionError(getErrorMessage(err, 'Something went wrong — try again.'));
     } finally {
       setPending(false);
     }
@@ -245,6 +249,23 @@ export default function GmGameScreen() {
           ) : null}
         </View>
 
+        {/* Swap discards the song that's already loaded and draws a new one
+            — it only makes sense once there's actually something loaded to
+            discard (awaiting_placement), unlike the imported design's demo
+            data, which models a pre-play "ready" state with its own
+            already-queued (but unplayed) song. Our playSong draws and plays
+            together, so there's no such pre-play moment here. Placed above
+            the timeline (not in bottomAction) so it's harder to miss — it's
+            only available before a slot is picked, i.e. exactly when a
+            team's about to commit to a placement. */}
+        {showRail && currentTeam && phase === 'awaiting_placement' && chosenSlotIndex === null && currentTeam.tokens >= 3 ? (
+          <View style={styles.swapAction}>
+            <Pressable style={styles.swapButton} onPress={handleTradeSong} disabled={pending}>
+              <Text style={styles.swapButtonText}>🎟️🎟️🎟️ Swap this song for a new one</Text>
+            </Pressable>
+          </View>
+        ) : null}
+
         {showRail && currentTeam ? (
           <TimelineRail
             team={currentTeam}
@@ -261,17 +282,6 @@ export default function GmGameScreen() {
               {pending ? <ActivityIndicator color={SpotlightColors.white} /> : <Text style={styles.lockInText}>Lock it in</Text>}
             </Pressable>
           ) : null}
-          {/* Swap discards the song that's already loaded and draws a new
-              one — it only makes sense once there's actually something
-              loaded to discard (awaiting_placement), unlike the imported
-              design's demo data, which models a pre-play "ready" state with
-              its own already-queued (but unplayed) song. Our playSong draws
-              and plays together, so there's no such pre-play moment here. */}
-          {phase === 'awaiting_placement' && chosenSlotIndex === null && currentTeam && currentTeam.tokens >= 3 ? (
-            <Pressable style={styles.swapButton} onPress={handleTradeSong} disabled={pending}>
-              <Text style={styles.swapButtonText}>🎟️🎟️🎟️ Swap this song for a new one</Text>
-            </Pressable>
-          ) : null}
           {phase === 'awaiting_placement' && chosenSlotIndex === null && !(currentTeam && currentTeam.tokens >= 3) ? (
             <Text style={styles.placeHint}>Pick a slot above to lock in…</Text>
           ) : null}
@@ -281,7 +291,7 @@ export default function GmGameScreen() {
       <ResultOverlay
         visible={phase === 'awaiting_token_guess' || phase === 'resolved'}
         correct={placementCorrect}
-        identityHidden={isGmTeamTurn}
+        identityHidden={identityHidden}
         revealed={revealed}
         onReveal={() => setRevealed(true)}
         teamName={currentTeam?.name ?? ''}
@@ -449,6 +459,10 @@ const styles = StyleSheet.create({
     minHeight: 52,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  swapAction: {
+    alignItems: 'center',
+    paddingBottom: 4,
   },
   lockInButton: {
     width: '100%',

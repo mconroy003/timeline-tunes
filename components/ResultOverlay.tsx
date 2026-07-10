@@ -9,8 +9,9 @@ import type { Song } from '@/lib/types';
 type Props = {
   visible: boolean;
   correct: boolean;
-  // True only for the GM's own marked team, until they've tapped Reveal —
-  // every other team's identity shows immediately, no gate.
+  // True for the GM's own marked team, or every team when screencast mode
+  // is on — hidden until the GM taps Reveal. Otherwise identity shows
+  // immediately, no gate.
   identityHidden: boolean;
   revealed: boolean;
   onReveal: () => void;
@@ -47,6 +48,14 @@ export function ResultOverlay({
   const floodColor = correct ? SpotlightColors.success : SpotlightColors.danger;
   const floodScale = useSharedValue(0);
   const showIdentity = !identityHidden || revealed;
+  // The "before" moment this refers to differs by flow: when identity is
+  // gated behind Reveal, it's unambiguous (before that tap). When identity
+  // shows immediately alongside this same screen, the only real boundary is
+  // locking in the placement itself — the team has to call it out in that
+  // same breath, before the GM's screen shows the answer.
+  const judgeHintText = identityHidden
+    ? `Before you tapped Reveal, did ${teamName} call out the song title and artist out loud? Tap what actually happened — a correct guess earns them a token.`
+    : `The instant ${teamName} locked in their placement — before this screen showed the answer — did they call out the song title and artist out loud? Tap what actually happened.`;
 
   useEffect(() => {
     if (visible) {
@@ -72,8 +81,12 @@ export function ResultOverlay({
           {!showIdentity ? (
             <>
               <View style={styles.identityCard}>
-                <Text style={styles.hiddenText}>🔒 Hidden — your team&apos;s turn</Text>
+                <Text style={styles.hiddenText}>🔒 Hidden until reveal</Text>
               </View>
+              <Text style={styles.hiddenHint}>
+                🎤 Give {teamName} a chance to call out the song title and artist out loud before you tap below — it
+                earns them a bonus token if they're right.
+              </Text>
               <Pressable style={[styles.revealButton, { backgroundColor: teamColor }]} onPress={onReveal} disabled={disabled}>
                 <Text style={styles.revealButtonText}>Reveal the answer</Text>
               </Pressable>
@@ -96,11 +109,8 @@ export function ResultOverlay({
 
               {outcome === null ? (
                 <>
-                  <Text style={styles.judgeQuestion}>🎤 Bonus token</Text>
-                  <Text style={styles.judgeHint}>
-                    Before you looked, did {teamName} call out the song title and artist out loud? Tap what actually
-                    happened — a correct guess earns them a token.
-                  </Text>
+                  <Text style={styles.judgeQuestion}>🎤 Bonus token check</Text>
+                  <Text style={styles.judgeHint}>{judgeHintText}</Text>
                   <View style={styles.judgeRow}>
                     <Pressable style={styles.gotButton} onPress={() => onJudge(true)} disabled={disabled}>
                       {disabled ? <ActivityIndicator color={SpotlightColors.white} /> : <Text style={styles.gotButtonText}>Nailed it +🎟️</Text>}
@@ -193,6 +203,13 @@ const styles = StyleSheet.create({
     fontFamily: SpotlightFonts.displayBold,
     fontSize: 15,
     color: SpotlightColors.muted,
+  },
+  hiddenHint: {
+    fontFamily: SpotlightFonts.bodySemiBold,
+    fontSize: 12.5,
+    lineHeight: 18,
+    color: 'rgba(255,255,255,0.8)',
+    textAlign: 'center',
   },
   subtext: {
     fontFamily: SpotlightFonts.bodyBold,

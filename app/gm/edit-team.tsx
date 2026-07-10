@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
 import { useGmActions } from '@/hooks/useGmActions';
 import { useTeams } from '@/hooks/useTeams';
+import { getErrorMessage } from '@/lib/errors';
 import { fetchMissedCardsForTeam } from '@/lib/song-drawing';
 import { getCardAccent, getTeamColor } from '@/lib/teamColors';
 import { mergedTimeline } from '@/lib/timeline';
@@ -259,7 +260,8 @@ export default function EditTeamScreen() {
       }
       setEditTarget(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not save — try again.');
+      console.error('[edit-team:save]', err);
+      setError(getErrorMessage(err, 'Could not save — try again.'));
     } finally {
       setPending(false);
     }
@@ -284,7 +286,8 @@ export default function EditTeamScreen() {
     try {
       await updateCard({ sessionId, team, index, releaseDate: newReleaseDate });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not update — try again.');
+      console.error('[edit-team:bump-year]', err);
+      setError(getErrorMessage(err, 'Could not update — try again.'));
     } finally {
       setPending(false);
     }
@@ -300,7 +303,8 @@ export default function EditTeamScreen() {
       await deleteCard({ sessionId, team, index });
       if (editTarget?.kind === 'card' && editTarget.entryId === entryId) setEditTarget(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not delete — try again.');
+      console.error('[edit-team:delete]', err);
+      setError(getErrorMessage(err, 'Could not delete — try again.'));
     } finally {
       setPending(false);
     }
@@ -314,7 +318,8 @@ export default function EditTeamScreen() {
       await addCard({ sessionId, team, song });
       if (editTarget?.kind === 'missed' && editTarget.songId === song.id) setEditTarget(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not add that card — try again.');
+      console.error('[edit-team:restore-card]', err);
+      setError(getErrorMessage(err, 'Could not add that card — try again.'));
     } finally {
       setPending(false);
     }
@@ -327,7 +332,8 @@ export default function EditTeamScreen() {
     try {
       await adjustTokens({ sessionId, team, delta });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not update tokens — try again.');
+      console.error('[edit-team:adjust-tokens]', err);
+      setError(getErrorMessage(err, 'Could not update tokens — try again.'));
     } finally {
       setPending(false);
     }

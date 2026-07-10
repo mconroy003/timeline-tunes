@@ -53,6 +53,11 @@ export type SessionRow = {
   current_team_id: string | null;
   winner_team_id: string | null;
   current_round: CurrentRound | null;
+  // When on, the game screen hides song identity behind a Reveal tap for
+  // every team's turn, not just the GM's own marked team — for GMs who
+  // mirror their device to a shared display, so the currently-guessing team
+  // can't just read the answer off the screen everyone's watching.
+  screencast_mode: boolean;
   created_at: string;
 };
 
