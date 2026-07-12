@@ -20,17 +20,19 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.buttons}>
-          <Link href="/gm/setup" asChild>
+          {/* Both routes go through How to Play first (passing which wizard
+              to resume after) rather than straight to /gm/setup or /join —
+              new players get the rules before they're dropped into a room.
+              "as never" because /how-to-play is new and typed-routes'
+              generated .expo/types/router.d.ts (gitignored, per-machine)
+              hasn't picked it up yet — regenerates next `expo start`,
+              matching the same workaround already used for "/join" below. */}
+          <Link href={{ pathname: '/how-to-play', params: { next: 'create' } } as never} asChild>
             <Pressable style={styles.createButton}>
               <Text style={styles.createButtonText}>🎉 Create a game</Text>
             </Pressable>
           </Link>
-          {/* Typed-routes generation doesn't expose the bare "/join" index
-              path as a literal here (it only lists "/join/index", which at
-              runtime actually matches the sibling [code].tsx dynamic route
-              with code="index" instead of this folder's index screen —
-              confirmed by hand). "/join" is the correct runtime path. */}
-          <Link href={'/join' as never} asChild>
+          <Link href={{ pathname: '/how-to-play', params: { next: 'join' } } as never} asChild>
             <Pressable style={styles.joinButton}>
               <Text style={styles.joinButtonText}>🔑 Join a game</Text>
             </Pressable>
