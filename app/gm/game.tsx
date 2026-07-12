@@ -34,6 +34,14 @@ export default function GmGameScreen() {
   // The just-placed card's id, so the rail can highlight + auto-scroll to
   // it — a full-insertion placement can land anywhere, not just at the end.
   const [lastPlacedSongId, setLastPlacedSongId] = useState<string | null>(null);
+  // placeCard() already returns the correct/incorrect verdict synchronously
+  // — this device decided it locally, no need to wait on a Realtime
+  // round-trip to read it back off session.current_round. Deriving the
+  // ResultOverlay's headline reactively from the synced row instead of this
+  // caused a one-frame "Not quite" flash whenever that value briefly lagged
+  // behind (the derived read falls back to `?? false` if current_round
+  // hasn't caught up yet for any reason).
+  const [lastPlacementCorrect, setLastPlacementCorrect] = useState<boolean | null>(null);
   const [standingsOpen, setStandingsOpen] = useState(false);
 
   const songId = session?.current_round?.song_id ?? null;
@@ -78,6 +86,7 @@ export default function GmGameScreen() {
       setRevealed(false);
       setChosenSlotIndex(null);
       setLastPlacedSongId(null);
+      setLastPlacementCorrect(null);
     }
   }, [phaseForReset]);
 
@@ -95,7 +104,11 @@ export default function GmGameScreen() {
   // could otherwise just read the answer off the screen everyone's watching.
   const isGmTeamTurn = currentTeam?.is_gm_team === true;
   const identityHidden = session.screencast_mode || isGmTeamTurn;
-  const placementCorrect = session.current_round?.placement_correct ?? false;
+  // Prefer the locally-known verdict (see lastPlacementCorrect above); fall
+  // back to the synced row only if this device doesn't have one yet (e.g.
+  // a fresh page load mid-round, where there was no local placeCard() call
+  // to capture it from).
+  const placementCorrect = lastPlacementCorrect ?? (session.current_round?.placement_correct ?? false);
   const tokenGuessOutcome = session.current_round?.token_guess_correct ?? null;
   const teamColor = currentTeam ? getTeamColor(currentTeam.color_index) : SpotlightColors.dark;
 
@@ -132,6 +145,7 @@ export default function GmGameScreen() {
       currentRound: session.current_round,
     });
     setLastPlacedSongId(correct ? resolvedSong.id : null);
+    setLastPlacementCorrect(correct);
     setChosenSlotIndex(null);
     audio.pause();
   });
