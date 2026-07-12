@@ -1,13 +1,43 @@
-import { Link } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Link, router } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
 
+const SEEN_HOW_TO_PLAY_KEY = 'timeline-tunes:seenHowToPlay';
+
 // Landing step of the Host Setup design — Create/Join are now two full
 // steps of their own (app/gm/setup.tsx.../app/join/index.tsx), not an
 // inline code field on this screen.
 export default function HomeScreen() {
+  // Gates the initial render so a first-time device redirects straight to
+  // How to Play before this screen's buttons ever show, instead of
+  // flashing them first. Returning devices resolve this near-instantly.
+  const [readyToShow, setReadyToShow] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    AsyncStorage.getItem(SEEN_HOW_TO_PLAY_KEY).then((seen) => {
+      if (cancelled) return;
+      if (seen) {
+        setReadyToShow(true);
+      } else {
+        // Mark it seen now (not after they finish reading) — a mid-read
+        // back-out shouldn't re-trigger the forced screen on next launch,
+        // it's still reachable any time via the button below.
+        AsyncStorage.setItem(SEEN_HOW_TO_PLAY_KEY, '1');
+        router.replace('/how-to-play');
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!readyToShow) return <View style={styles.screen} />;
+
   return (
     <View style={styles.screen}>
       <SafeAreaView style={styles.safeArea}>
@@ -20,24 +50,28 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.buttons}>
-          {/* Both routes go through How to Play first (passing which wizard
-              to resume after) rather than straight to /gm/setup or /join —
-              new players get the rules before they're dropped into a room.
-              "as never" because /how-to-play is new and typed-routes'
-              generated .expo/types/router.d.ts (gitignored, per-machine)
-              hasn't picked it up yet — regenerates next `expo start`,
-              matching the same workaround already used for "/join" below. */}
-          <Link href={{ pathname: '/how-to-play', params: { next: 'create' } } as never} asChild>
+          <Link href="/gm/setup" asChild>
             <Pressable style={styles.createButton}>
               <Text style={styles.createButtonText}>🎉 Create a game</Text>
             </Pressable>
           </Link>
-          <Link href={{ pathname: '/how-to-play', params: { next: 'join' } } as never} asChild>
+          {/* Typed-routes generation doesn't expose the bare "/join" index
+              path as a literal here (it only lists "/join/index", which at
+              runtime actually matches the sibling [code].tsx dynamic route
+              with code="index" instead of this folder's index screen —
+              confirmed by hand). "/join" is the correct runtime path. */}
+          <Link href={'/join' as never} asChild>
             <Pressable style={styles.joinButton}>
               <Text style={styles.joinButtonText}>🔑 Join a game</Text>
             </Pressable>
           </Link>
           <Text style={styles.caption}>Create if you're hosting · Join with a room code</Text>
+
+          <Link href="/how-to-play" asChild>
+            <Pressable style={styles.howToPlayButton} hitSlop={8}>
+              <Text style={styles.howToPlayButtonText}>❓ How to play</Text>
+            </Pressable>
+          </Link>
         </View>
       </SafeAreaView>
     </View>
@@ -130,5 +164,16 @@ const styles = StyleSheet.create({
     color: SpotlightColors.mutedLight,
     textAlign: 'center',
     marginTop: 6,
+  },
+  howToPlayButton: {
+    alignSelf: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    marginTop: 6,
+  },
+  howToPlayButtonText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 14,
+    color: SpotlightColors.muted,
   },
 });

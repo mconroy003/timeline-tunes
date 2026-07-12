@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -16,13 +16,13 @@ const STEPS: Step[] = [
     emoji: '🎧',
     accent: SpotlightColors.amber,
     title: 'Listen',
-    body: 'The Game Master plays a short clip of a mystery song. Nobody — not even the GM — lets on what it is yet.',
+    body: 'The Game Master plays a short clip of a mystery song.',
   },
   {
     emoji: '📍',
     accent: SpotlightColors.danger,
     title: 'Place it',
-    body: "Decide where the song fits in your team's timeline, oldest to newest — anywhere in it, not just tacked onto the end.",
+    body: "Decide where the song fits in your team's timeline, select the spot on the timeline and lock it in.",
   },
   {
     emoji: '✅',
@@ -34,34 +34,31 @@ const STEPS: Step[] = [
     emoji: '🎤',
     accent: SpotlightColors.amber,
     title: 'Bonus token',
-    body: 'Call out the actual title & artist out loud before the reveal — get it right and earn a bonus token.',
+    body: 'For a bonus token, the team has a chance to guess the song and artist.',
   },
   {
     emoji: '🏆',
     accent: SpotlightColors.danger,
     title: 'Win',
-    body: "First team to build a timeline as long as the target the host picked at setup wins the game.",
+    body: "First team to build a timeline to the target score wins the game!",
   },
 ];
 
-// Shown once between the landing screen and either wizard (create or join),
-// so brand-new players get the rules before they're dropped into a room —
-// `next` tells us which flow to resume once they're done reading.
+// Forced once on a device's first-ever launch (see app/index.tsx) so brand
+// new players get the rules before picking Create/Join, then stays
+// reachable any time after via the home screen's own "How to play" button
+// — either way, "done reading" just means back to the home screen.
 export default function HowToPlayScreen() {
-  const { next } = useLocalSearchParams<{ next?: string }>();
-
-  const continueToGame = () => {
-    if (next === 'join') {
-      router.replace('/join' as never);
-    } else {
-      router.replace('/gm/setup');
-    }
-  };
+  // Always replace() rather than back() — on a first-ever launch this
+  // screen was reached via router.replace() with no prior history to pop
+  // back to, so back() would be a no-op there. replace('/') works
+  // regardless of how this screen was reached.
+  const goHome = () => router.replace('/');
 
   return (
     <View style={styles.screen}>
       <SafeAreaView style={styles.safeArea}>
-        <Pressable style={styles.backButton} onPress={() => router.back()} hitSlop={8}>
+        <Pressable style={styles.backButton} onPress={goHome} hitSlop={8}>
           <Text style={styles.backButtonText}>‹ Back</Text>
         </Pressable>
 
@@ -98,7 +95,7 @@ export default function HowToPlayScreen() {
         </ScrollView>
 
         <View style={styles.footer}>
-          <Pressable style={styles.continueButton} onPress={continueToGame}>
+          <Pressable style={styles.continueButton} onPress={goHome}>
             <Text style={styles.continueButtonText}>Got it, let&apos;s play ▶</Text>
           </Pressable>
         </View>
