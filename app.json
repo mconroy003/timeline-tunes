@@ -2,7 +2,7 @@
   "expo": {
     "name": "Timeline Tunes",
     "slug": "timeline-tunes",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "timelinetunes",
@@ -15,6 +15,7 @@
       }
     },
     "android": {
+      "package": "com.mjconroy03.timelinetunes",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

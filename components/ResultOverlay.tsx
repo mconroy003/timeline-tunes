@@ -109,14 +109,19 @@ export function ResultOverlay({
 
               {outcome === null ? (
                 <>
-                  <Text style={styles.judgeQuestion}>🎤 Bonus token check</Text>
+                  {/* Deliberately doesn't say "Nailed it" here — that phrase
+                      is already the placement-result headline above, and
+                      reusing it on this button read as re-confirming the
+                      placement rather than answering the separate bonus
+                      question, leading GMs to tap it reflexively. */}
+                  <Text style={styles.judgeQuestion}>🎤 Bonus: Did they get the title &amp; artist right?</Text>
                   <Text style={styles.judgeHint}>{judgeHintText}</Text>
                   <View style={styles.judgeRow}>
                     <Pressable style={styles.gotButton} onPress={() => onJudge(true)} disabled={disabled}>
-                      {disabled ? <ActivityIndicator color={SpotlightColors.white} /> : <Text style={styles.gotButtonText}>Nailed it +🎟️</Text>}
+                      {disabled ? <ActivityIndicator color={SpotlightColors.white} /> : <Text style={styles.gotButtonText}>Yes +🎟️</Text>}
                     </Pressable>
                     <Pressable style={styles.missedButton} onPress={() => onJudge(false)} disabled={disabled}>
-                      <Text style={styles.missedButtonText}>Missed it</Text>
+                      <Text style={styles.missedButtonText}>No</Text>
                     </Pressable>
                   </View>
                 </>

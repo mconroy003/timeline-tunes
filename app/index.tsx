@@ -1,13 +1,43 @@
-import { Link } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Link, router } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
 
+const SEEN_HOW_TO_PLAY_KEY = 'timeline-tunes:seenHowToPlay';
+
 // Landing step of the Host Setup design — Create/Join are now two full
 // steps of their own (app/gm/setup.tsx.../app/join/index.tsx), not an
 // inline code field on this screen.
 export default function HomeScreen() {
+  // Gates the initial render so a first-time device redirects straight to
+  // How to Play before this screen's buttons ever show, instead of
+  // flashing them first. Returning devices resolve this near-instantly.
+  const [readyToShow, setReadyToShow] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    AsyncStorage.getItem(SEEN_HOW_TO_PLAY_KEY).then((seen) => {
+      if (cancelled) return;
+      if (seen) {
+        setReadyToShow(true);
+      } else {
+        // Mark it seen now (not after they finish reading) — a mid-read
+        // back-out shouldn't re-trigger the forced screen on next launch,
+        // it's still reachable any time via the button below.
+        AsyncStorage.setItem(SEEN_HOW_TO_PLAY_KEY, '1');
+        router.replace('/how-to-play');
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!readyToShow) return <View style={styles.screen} />;
+
   return (
     <View style={styles.screen}>
       <SafeAreaView style={styles.safeArea}>
@@ -36,6 +66,12 @@ export default function HomeScreen() {
             </Pressable>
           </Link>
           <Text style={styles.caption}>Create if you're hosting · Join with a room code</Text>
+
+          <Link href="/how-to-play" asChild>
+            <Pressable style={styles.howToPlayButton} hitSlop={8}>
+              <Text style={styles.howToPlayButtonText}>❓ How to play</Text>
+            </Pressable>
+          </Link>
         </View>
       </SafeAreaView>
     </View>
@@ -128,5 +164,16 @@ const styles = StyleSheet.create({
     color: SpotlightColors.mutedLight,
     textAlign: 'center',
     marginTop: 6,
+  },
+  howToPlayButton: {
+    alignSelf: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    marginTop: 6,
+  },
+  howToPlayButtonText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 14,
+    color: SpotlightColors.muted,
   },
 });

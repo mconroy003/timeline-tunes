@@ -11,13 +11,14 @@ A local multiplayer music-timeline guessing game. Expo (React Native) + Supabase
 - **Use `release_date` (a real date), not a year integer**, anywhere placement correctness or tie-breaking is involved.
 - **Song history tracking is per-GM** (`gm_song_plays`), not global — see §6 for the draw algorithm and its self-clearing fallback.
 - **Follow the build order in `docs/PLAN.md` §9** — don't jump ahead to later steps before earlier ones are working end-to-end.
+- **Bump `version` in `app.json` before every production build/TestFlight submission** — see `docs/IOS_DEPLOYMENT.md` §4 for the bump-size convention. The iOS build number auto-increments via EAS (`appVersionSource: remote` + `autoIncrement: true` in `eas.json`), but the semver `version` string does not — it's a manual step, easy to forget.
 
 ## Stack
 
 - Frontend: Expo (React Native) + Expo Router
 - Backend: Supabase (Postgres + Realtime + Anonymous Auth), free tier
 - Music: Apple Music API previews via `expo-audio`
-- Deployment: EAS Build → App Store Connect + Google Play Console
+- Deployment: EAS Build → App Store Connect (iOS, TestFlight) + free APK sideload (Android, see `docs/ANDROID_DEPLOYMENT.md`) — Google Play Console is a possible later upgrade, not the current path
 
 ## Status
 
