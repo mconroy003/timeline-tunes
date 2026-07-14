@@ -3,6 +3,7 @@ import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, View } from 'rea
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { ConfettiBurst } from '@/components/ConfettiBurst';
+import { NowPlayingCard } from '@/components/NowPlayingCard';
 import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
 import type { Song } from '@/lib/types';
 
@@ -22,6 +23,14 @@ type Props = {
   onJudge: (correct: boolean) => void;
   onNext: () => void;
   disabled?: boolean;
+  // Lets the team replay the sample while calling out the bonus title/artist
+  // guess — placeCard() already paused it on lock-in, so without this it's
+  // gone for good the moment this overlay appears.
+  audioIsPlaying: boolean;
+  audioCurrentTime: number;
+  audioDuration: number;
+  onAudioTogglePlay: () => void;
+  onAudioRestart: () => void;
 };
 
 // Merges what used to be two sequential screens (a placement-result Reveal,
@@ -44,6 +53,11 @@ export function ResultOverlay({
   onJudge,
   onNext,
   disabled,
+  audioIsPlaying,
+  audioCurrentTime,
+  audioDuration,
+  onAudioTogglePlay,
+  onAudioRestart,
 }: Props) {
   const floodColor = correct ? SpotlightColors.success : SpotlightColors.danger;
   const floodScale = useSharedValue(0);
@@ -77,6 +91,18 @@ export function ResultOverlay({
         <View style={styles.content}>
           <Text style={styles.emoji}>{correct ? '🎉' : '🙈'}</Text>
           <Text style={styles.resultTitle}>{correct ? 'Nailed it!' : 'Not quite'}</Text>
+
+          {song ? (
+            <View style={styles.playerWrap}>
+              <NowPlayingCard
+                isPlaying={audioIsPlaying}
+                currentTime={audioCurrentTime}
+                duration={audioDuration}
+                onTogglePlay={onAudioTogglePlay}
+                onRestart={onAudioRestart}
+              />
+            </View>
+          ) : null}
 
           {!showIdentity ? (
             <>
@@ -175,6 +201,9 @@ const styles = StyleSheet.create({
     fontSize: 30,
     lineHeight: 40,
     color: SpotlightColors.white,
+  },
+  playerWrap: {
+    width: '100%',
   },
   identityCard: {
     backgroundColor: SpotlightColors.white,

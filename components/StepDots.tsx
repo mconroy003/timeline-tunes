@@ -2,17 +2,21 @@ import { StyleSheet, View } from 'react-native';
 
 import { SpotlightColors } from '@/constants/spotlightTheme';
 
-// Progress indicator shared by the Host Setup wizard's Teams and Win
-// Condition steps (dot 1 always on; dot/bar 2 light up once you're on or
-// past step 2; dot 3 stays dim — it represents the handoff screen, which
-// this component doesn't need to actively highlight for).
-export function StepDots({ step }: { step: 1 | 2 }) {
+// Progress indicator shared by the Host Setup wizard's Teams, Answer
+// Visibility, and Win Condition steps (dot 1 always on; dot/bar N light up
+// once you're on or past step N; the final dot stays dim — it represents
+// the handoff screen, which this component doesn't need to actively
+// highlight for).
+export function StepDots({ step }: { step: 1 | 2 | 3 }) {
   const step2On = step >= 2;
+  const step3On = step >= 3;
   return (
     <View style={styles.row}>
       <View style={[styles.dot, styles.dotOn]} />
       <View style={[styles.bar, step2On && styles.barOn]} />
       <View style={[styles.dot, step2On && styles.dotOn]} />
+      <View style={[styles.bar, step3On && styles.barOn]} />
+      <View style={[styles.dot, step3On && styles.dotOn]} />
       <View style={styles.bar} />
       <View style={styles.dot} />
     </View>

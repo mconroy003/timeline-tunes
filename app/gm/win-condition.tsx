@@ -69,7 +69,7 @@ export default function GmWinConditionScreen() {
           <Pressable style={styles.backButton} onPress={() => router.back()}>
             <Text style={styles.backButtonText}>‹ Back</Text>
           </Pressable>
-          <StepDots step={2} />
+          <StepDots step={3} />
           <Text style={styles.title}>How long a game?</Text>
           <Text style={styles.subtitle}>First team to build a timeline this long wins.</Text>
         </View>
