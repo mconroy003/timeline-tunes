@@ -315,6 +315,11 @@ export default function GmGameScreen() {
         onJudge={handleJudgeTokenGuess}
         onNext={handleNextTeam}
         disabled={pending}
+        audioIsPlaying={audio.isPlaying}
+        audioCurrentTime={audio.currentTime}
+        audioDuration={audio.duration}
+        onAudioTogglePlay={() => (audio.isPlaying ? audio.pause() : audio.resume())}
+        onAudioRestart={() => audio.restart()}
       />
 
       <StandingsSheet
