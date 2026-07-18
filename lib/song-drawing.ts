@@ -58,7 +58,8 @@ async function getRecentlyPlayedSongIds(gmUserId: string): Promise<Set<string>> 
 export async function drawSong(sessionId: string, gmUserId: string): Promise<(Song & { previewUrl: string }) | null> {
   const { data: library } = await supabase
     .from('song_library')
-    .select('id, title, artist, release_date, preview_url');
+    .select('id, title, artist, release_date, preview_url')
+    .eq('for_review', false);
   if (!library || library.length === 0) return null;
 
   const usedThisSession = await getUsedThisSessionSongIds(sessionId);

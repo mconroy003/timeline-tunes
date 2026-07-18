@@ -1,8 +1,9 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { DateField } from '@/components/DateField';
 import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
 import { useGmActions } from '@/hooks/useGmActions';
 import { useTeams } from '@/hooks/useTeams';
@@ -11,8 +12,6 @@ import { fetchMissedCardsForTeam } from '@/lib/song-drawing';
 import { getCardAccent, getTeamColor } from '@/lib/teamColors';
 import { mergedTimeline } from '@/lib/timeline';
 import type { Song } from '@/lib/types';
-
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 type EditTarget = { kind: 'seed' } | { kind: 'card'; entryId: string } | { kind: 'missed'; songId: string };
 
@@ -37,6 +36,15 @@ type CardRowProps = {
   primaryActionLabel?: string;
   onPrimaryAction?: () => void;
   pending: boolean;
+  // Same onLayout-position + onFocus-scrollTo fix as setup.tsx's team-name
+  // list — a card's fields can otherwise end up hidden behind the keyboard
+  // with nothing to bring them back into view.
+  onRowLayout?: (y: number) => void;
+  onFieldFocus?: () => void;
+  // Fire-and-forget — quarantines the song library-wide until manually
+  // reviewed (via the Supabase dashboard), not something this form tracks
+  // the current state of.
+  onFlagForReview?: () => void;
 };
 
 // Shared row layout for the seed card, scored timeline cards, and missed
@@ -63,9 +71,15 @@ function CardRow({
   primaryActionLabel,
   onPrimaryAction,
   pending,
+  onRowLayout,
+  onFieldFocus,
+  onFlagForReview,
 }: CardRowProps) {
   return (
-    <View style={styles.cardRow}>
+    <View
+      style={styles.cardRow}
+      onLayout={onRowLayout ? (e) => onRowLayout(e.nativeEvent.layout.y) : undefined}
+    >
       <View style={styles.cardRowTop}>
         <View style={[styles.yearBadge, { backgroundColor: badgeColor }]}>
           <Text style={styles.yearBadgeText}>{badgeText}</Text>
@@ -76,6 +90,7 @@ function CardRow({
             <TextInput
               value={titleDraft}
               onChangeText={onChangeTitleDraft}
+              onFocus={onFieldFocus}
               placeholder="Title"
               placeholderTextColor={SpotlightColors.mutedLight}
               style={styles.fieldInput}
@@ -83,6 +98,7 @@ function CardRow({
             <TextInput
               value={artistDraft}
               onChangeText={onChangeArtistDraft}
+              onFocus={onFieldFocus}
               placeholder="Artist"
               placeholderTextColor={SpotlightColors.mutedLight}
               style={styles.fieldInput}
@@ -109,13 +125,7 @@ function CardRow({
       {editing ? (
         <View style={styles.dateEditRow}>
           <Text style={styles.dateIcon}>📅</Text>
-          <TextInput
-            value={dateDraft}
-            onChangeText={onChangeDateDraft}
-            placeholder="YYYY-MM-DD"
-            placeholderTextColor={SpotlightColors.mutedLight}
-            style={styles.dateInput}
-          />
+          <DateField value={dateDraft} onChange={onChangeDateDraft} />
         </View>
       ) : (
         <Text style={styles.dateLabel}>📅 {releaseDate}</Text>
@@ -130,6 +140,11 @@ function CardRow({
             <Pressable style={styles.cancelButton} onPress={onCancel} disabled={pending}>
               <Text style={styles.cancelButtonText}>Cancel</Text>
             </Pressable>
+            {onFlagForReview ? (
+              <Pressable style={styles.flagButton} onPress={onFlagForReview} disabled={pending}>
+                <Text style={styles.flagButtonText}>🚩 Flag for review</Text>
+              </Pressable>
+            ) : null}
           </>
         ) : (
           <>
@@ -157,7 +172,7 @@ function CardRow({
 export default function EditTeamScreen() {
   const { sessionId, teamId } = useLocalSearchParams<{ sessionId: string; teamId: string }>();
   const { teams, loading } = useTeams(sessionId ?? null);
-  const { deleteCard, updateCard, updateSeedCard, addCard, adjustTokens } = useGmActions();
+  const { deleteCard, updateCard, updateSeedCard, addCard, adjustTokens, setSongReview } = useGmActions();
 
   const [activeTeamId, setActiveTeamId] = useState<string | null>(teamId ?? null);
   const [editTarget, setEditTarget] = useState<EditTarget | null>(null);
@@ -167,6 +182,12 @@ export default function EditTeamScreen() {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [missedCards, setMissedCards] = useState<Song[]>([]);
+  const scrollRef = useRef<ScrollView>(null);
+  const rowY = useRef<Record<string, number>>({});
+  const focusRow = (key: string) => {
+    const y = rowY.current[key];
+    if (y !== undefined) scrollRef.current?.scrollTo({ y: Math.max(0, y - 12), animated: true });
+  };
   const [missedPanelOpen, setMissedPanelOpen] = useState(false);
   const [showDoneToast, setShowDoneToast] = useState(false);
 
@@ -236,10 +257,6 @@ export default function EditTeamScreen() {
 
   const handleSave = async () => {
     if (!editTarget || pending) return;
-    if (!DATE_PATTERN.test(dateDraft)) {
-      setError('Enter a date as YYYY-MM-DD.');
-      return;
-    }
     if (!titleDraft.trim() || !artistDraft.trim()) {
       setError("Title and artist can't be empty.");
       return;
@@ -325,6 +342,17 @@ export default function EditTeamScreen() {
     }
   };
 
+  const handleFlagForReview = async (songId: string) => {
+    if (pending) return;
+    setError(null);
+    try {
+      await setSongReview({ songId, forReview: true });
+    } catch (err) {
+      console.error('[edit-team:flag-for-review]', err);
+      setError(getErrorMessage(err, 'Could not flag that song — try again.'));
+    }
+  };
+
   const handleAdjustTokens = async (delta: number) => {
     if (pending) return;
     setPending(true);
@@ -372,7 +400,7 @@ export default function EditTeamScreen() {
         </ScrollView>
 
         <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
-          <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+          <ScrollView ref={scrollRef} contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
             {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
             <View style={styles.tokenCard}>
@@ -418,6 +446,9 @@ export default function EditTeamScreen() {
                     onSave={handleSave}
                     onCancel={closeEdit}
                     pending={pending}
+                    onRowLayout={(y) => { rowY.current[entry.id] = y; }}
+                    onFieldFocus={() => focusRow(entry.id)}
+                    onFlagForReview={() => handleFlagForReview(entry.id)}
                   />
                 );
               }
@@ -444,6 +475,9 @@ export default function EditTeamScreen() {
                   onBumpYear={(delta) => handleBumpYear(entry.id, delta)}
                   onRemove={() => handleDelete(entry.id)}
                   pending={pending}
+                  onRowLayout={(y) => { rowY.current[entry.id] = y; }}
+                  onFieldFocus={() => focusRow(entry.id)}
+                  onFlagForReview={() => handleFlagForReview(entry.id)}
                 />
               );
             })}
@@ -486,6 +520,9 @@ export default function EditTeamScreen() {
                       primaryActionLabel="+ Add to board"
                       onPrimaryAction={() => handleRestoreCard(song)}
                       pending={pending}
+                      onRowLayout={(y) => { rowY.current[song.id] = y; }}
+                      onFieldFocus={() => focusRow(song.id)}
+                      onFlagForReview={() => handleFlagForReview(song.id)}
                     />
                   ))
                 )}
@@ -625,6 +662,9 @@ const styles = StyleSheet.create({
   scrollContent: {
     padding: 22,
     paddingTop: 14,
+    // See setup.tsx's identical comment — headroom for the onFocus scrollTo
+    // fix above to actually clear a focused field from behind the keyboard.
+    paddingBottom: 260,
     gap: 10,
   },
   errorText: {
@@ -806,6 +846,7 @@ const styles = StyleSheet.create({
   },
   cardRowActions: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 8,
   },
   editButton: {
@@ -850,6 +891,17 @@ const styles = StyleSheet.create({
     fontFamily: SpotlightFonts.displayExtraBold,
     fontSize: 12,
     color: SpotlightColors.muted,
+  },
+  flagButton: {
+    borderRadius: 10,
+    paddingVertical: 7,
+    paddingHorizontal: 12,
+    backgroundColor: 'rgba(240,86,58,0.1)',
+  },
+  flagButtonText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 12,
+    color: SpotlightColors.danger,
   },
   addCardButton: {
     borderWidth: 2,
