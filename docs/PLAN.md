@@ -117,6 +117,7 @@ Score is derived as `array_length(timeline)`, not stored separately — this avo
 | release_date | date | full date, not just year — needed for exact tie-breaking during placement |
 | preview_url | text | Apple Music preview URL |
 | tags | text[] | optional: decade, genre — derivable from `release_date` but handy to store directly for filtering |
+| for_review | bool | default `false` — set when a GM flags a song's data as bad mid-game; excluded from every draw (and from ever becoming a seed card) until manually reviewed and cleared |
 
 No play-history columns live here anymore — that tracking is per-GM now, not global (see `gm_song_plays` below). And "already played this session" no longer needs its own column either: it's just derived from `round_history` (any `song_id` already logged with `event_type = 'placement'` for the current `session_id`) — one less thing to keep in sync.
 
@@ -159,7 +160,7 @@ Every meaningful action during a game appends a row here: a placement result, a 
 
 - **`sessions`**: `SELECT` allowed for anyone who knows the row (or matches by `code`); `UPDATE`/`INSERT` only where `auth.uid() = gm_user_id`.
 - **`teams`**: `SELECT` open to anyone in the session; `UPDATE` only allowed via a check that the requesting user is the `gm_user_id` on the parent session (RLS policy with a subquery/join back to `sessions`).
-- **`song_library`**: `SELECT` restricted to any authenticated GM (`auth.uid()` matching any `gm_user_id` in `sessions`) — this table has no per-GM data in it anymore, just the shared catalog, so any GM can read all of it. Players never query this table directly.
+- **`song_library`**: `SELECT` and `UPDATE` restricted to any authenticated GM (`auth.uid()` matching any `gm_user_id` in `sessions`) — this table has no per-GM data in it anymore, just the shared catalog, so any GM can read *and correct* all of it (title/artist/release_date fixes, or flipping `for_review`). Players never query this table directly. No `INSERT`/`DELETE` policy — new songs are still only added by the developer via the sourcing script using the service role key.
 - **`gm_song_plays`**: `SELECT`/`INSERT`/`UPDATE` restricted to `auth.uid() = gm_user_id` — each GM can only see and write their own play history, which is exactly the isolation this feature needs.
 - **`round_history`**: `INSERT`/`SELECT` gated the same way as `teams`.
 

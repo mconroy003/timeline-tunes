@@ -14,6 +14,7 @@ import { useTeams } from '@/hooks/useTeams';
 import { useAuth } from '@/lib/auth';
 import { getClaimedTeamId, setClaimedTeamId } from '@/lib/teamClaim';
 import { getTeamColor, withAlpha } from '@/lib/teamColors';
+import { isSuddenDeath } from '@/lib/timeline';
 
 type Tab = 'live' | 'standings';
 
@@ -154,6 +155,7 @@ export default function JoinScreen() {
     session.current_round?.title && session.current_round.artist && session.current_round.release_date
       ? { title: session.current_round.title, artist: session.current_round.artist, releaseDate: session.current_round.release_date }
       : null;
+  const suddenDeath = isSuddenDeath(teams, session.target_score);
 
   return (
     <View style={styles.screen}>
@@ -169,6 +171,12 @@ export default function JoinScreen() {
             </View>
           ) : null}
         </View>
+
+        {suddenDeath ? (
+          <View style={styles.suddenDeathBanner}>
+            <Text style={styles.suddenDeathText}>🔥 Sudden death — tied at the target, first to break away wins</Text>
+          </View>
+        ) : null}
 
         {tab === 'live' ? (
           <View style={styles.liveTabContent}>
@@ -392,6 +400,19 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 12,
     paddingHorizontal: 2,
+  },
+  suddenDeathBanner: {
+    borderRadius: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    marginHorizontal: 2,
+    backgroundColor: withAlpha(SpotlightColors.amber, 0.3),
+  },
+  suddenDeathText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 12,
+    color: SpotlightColors.dark,
+    textAlign: 'center',
   },
   banner: {
     borderRadius: 18,

@@ -19,9 +19,14 @@ function isCloseMatch(a: string, b: string): boolean {
 // iTunes search often ranks remixed/altered reuploads (sped up, slowed, karaoke...)
 // above the original single. Among otherwise-matching results, prefer one without
 // these markers; fall back to whatever matched if every result has one.
-const MODIFIER_KEYWORDS = ['remix', 'sped up', 'slowed', 'live', 'remaster', 'karaoke', 'cover', 'instrumental'];
+// `acoustic`/`unplugged` were missing here — added after finding acoustic
+// versions had slipped into the library (see replace-live-acoustic.ts).
+const MODIFIER_KEYWORDS = ['remix', 'sped up', 'slowed', 'live', 'remaster', 'karaoke', 'cover', 'instrumental', 'acoustic', 'unplugged'];
 
-function hasModifierKeyword(title: string): boolean {
+// Exported for replace-live-acoustic.ts, which needs the same check to
+// confirm a re-lookup's result is actually a clean studio match and not
+// just a different alternate version.
+export function hasModifierKeyword(title: string): boolean {
   const lower = title.toLowerCase();
   return MODIFIER_KEYWORDS.some((keyword) => lower.includes(keyword));
 }

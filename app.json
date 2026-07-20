@@ -2,7 +2,7 @@
   "expo": {
     "name": "Timeline Tunes",
     "slug": "timeline-tunes",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "timelinetunes",
@@ -46,7 +46,8 @@
       ],
       "expo-audio",
       "expo-asset",
-      "expo-font"
+      "expo-font",
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true

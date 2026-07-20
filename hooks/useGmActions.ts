@@ -52,7 +52,8 @@ export function useGmActions() {
       // since the session row above already makes them qualify (RLS §4).
       const { data: library, error: libraryError } = await supabase
         .from('song_library')
-        .select('id, title, artist, release_date');
+        .select('id, title, artist, release_date')
+        .eq('for_review', false);
       if (libraryError) throw libraryError;
       if (!library || library.length < teams.length) {
         throw new Error('Not enough songs in the library to seed every team.');
@@ -336,6 +337,84 @@ export function useGmActions() {
     []
   );
 
+  // Fixes a bad song_library record right from the round it's caught in
+  // (the right/wrong screen's inline edit) and re-judges the team's already-
+  // locked-in slot against the correction — e.g. the library said 2001 but
+  // the card is really from 1964, and the wrong placement was actually
+  // right all along.
+  const correctRoundSong = useCallback(
+    async (params: {
+      sessionId: string;
+      team: TeamRow;
+      currentRound: CurrentRound;
+      song: Song;
+      lockedSlotIndex: number;
+      title: string;
+      artist: string;
+      releaseDate: string;
+    }): Promise<{ correct: boolean; song: Song }> => {
+      const { sessionId, team, currentRound, song, lockedSlotIndex, title, artist, releaseDate } = params;
+      const updatedSong: Song = { id: song.id, title, artist, releaseDate };
+
+      // Corrects the shared catalog row too, so future draws get the fix,
+      // not just this one team's copy.
+      await supabase.from('song_library').update({ title, artist, release_date: releaseDate }).eq('id', song.id);
+
+      // Recompute against the same merged (seed + scored) sequence placeCard
+      // originally judged `lockedSlotIndex` against, with this round's own
+      // card filtered out of the baseline first (it may already be sitting
+      // in `timeline` if the round already resolved as correct).
+      const baselineTimeline = team.timeline.filter((entry) => entry.id !== song.id);
+      const mergedBaseline = mergedTimeline({ ...team, timeline: baselineTimeline });
+      const correct = correctSlotIndex(mergedBaseline, releaseDate) === lockedSlotIndex;
+
+      // Only touch `teams.timeline` once the round has actually resolved —
+      // before that, judgeTokenGuess hasn't run yet and is what decides the
+      // real insert once it does (reading `placement_correct` fresh off
+      // `current_round`); touching the board earlier here would double-
+      // insert once it runs.
+      if (currentRound.phase === 'resolved') {
+        const alreadyOnBoard = team.timeline.some((entry) => entry.id === song.id);
+        if (correct) {
+          const insertIndex = correctSlotIndex(baselineTimeline, releaseDate);
+          await supabase.from('teams').update({ timeline: insertAtSlot(baselineTimeline, insertIndex, updatedSong) }).eq('id', team.id);
+        } else if (alreadyOnBoard) {
+          await supabase.from('teams').update({ timeline: baselineTimeline }).eq('id', team.id);
+        }
+      }
+
+      await supabase.from('round_history').insert({
+        session_id: sessionId,
+        team_id: team.id,
+        event_type: 'edit',
+        song_id: song.id,
+        correct,
+        release_date_override: releaseDate,
+      });
+
+      // Identity fields only join the broadcast once the round has
+      // resolved (mirrors judgeTokenGuess) — writing them earlier would
+      // leak the answer to players before the bonus question is judged.
+      const next: CurrentRound = {
+        ...currentRound,
+        placement_correct: correct,
+        ...(currentRound.phase === 'resolved' ? { title, artist, release_date: releaseDate } : {}),
+      };
+      await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
+
+      return { correct, song: updatedSong };
+    },
+    []
+  );
+
+  // One-way "this song's data is bad, stop drawing it" flag — a data-
+  // hygiene action, not a round event, so no round_history row (its team_id
+  // is required and this isn't scoped to one team anyway).
+  const setSongReview = useCallback(async (params: { songId: string; forReview: boolean }) => {
+    const { songId, forReview } = params;
+    await supabase.from('song_library').update({ for_review: forReview }).eq('id', songId);
+  }, []);
+
   // Manually inserts a card the GM knows should be on this team's board —
   // e.g. a placement that auto-judged incorrect because of a bad
   // `release_date` in the library. Inserted at its correct chronological
@@ -379,5 +458,7 @@ export function useGmActions() {
     rematch,
     addCard,
     adjustTokens,
+    correctRoundSong,
+    setSongReview,
   };
 }
