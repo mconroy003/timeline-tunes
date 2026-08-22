@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -19,6 +19,12 @@ export default function GmSetupTeamsScreen() {
     { name: DEFAULT_NAMES[1], colorIndex: 1 },
   ]);
   const [error, setError] = useState<string | null>(null);
+  // Neither the list length nor the keyboard are known up front, so nothing
+  // scrolls a focused row into view on its own — same fix as
+  // TimelineRail's auto-scroll-to-highlighted-card: capture each row's
+  // position as it lays out, then scroll to it on focus.
+  const scrollRef = useRef<ScrollView>(null);
+  const rowY = useRef<Record<number, number>>({});
 
   const renameTeam = (index: number, name: string) => {
     setTeams((prev) => prev.map((t, i) => (i === index ? { ...t, name } : t)));
@@ -76,14 +82,24 @@ export default function GmSetupTeamsScreen() {
         </View>
 
         <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
-          <ScrollView contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
+          <ScrollView ref={scrollRef} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
             {teams.map((team, index) => (
-              <View key={index} style={styles.teamCard}>
+              <View
+                key={index}
+                style={styles.teamCard}
+                onLayout={(e) => {
+                  rowY.current[index] = e.nativeEvent.layout.y;
+                }}
+              >
                 <View style={styles.teamRow}>
                   <Pressable style={[styles.colorDot, { backgroundColor: getTeamColor(team.colorIndex) }]} onPress={() => cycleColor(index)} />
                   <TextInput
                     value={team.name}
                     onChangeText={(text) => renameTeam(index, text)}
+                    onFocus={() => {
+                      const y = rowY.current[index];
+                      if (y !== undefined) scrollRef.current?.scrollTo({ y: Math.max(0, y - 12), animated: true });
+                    }}
                     maxLength={18}
                     style={styles.nameInput}
                     placeholderTextColor={SpotlightColors.mutedLight}
@@ -157,6 +173,10 @@ const styles = StyleSheet.create({
   list: {
     padding: 22,
     paddingTop: 16,
+    // Generous bottom padding — without it the last team's row has nowhere
+    // left to scroll to once the keyboard covers the lower half of the
+    // screen, so the onFocus scrollTo above would have no room to work with.
+    paddingBottom: 260,
     gap: 10,
   },
   teamCard: {

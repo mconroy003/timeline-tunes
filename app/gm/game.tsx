@@ -4,7 +4,8 @@ import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Text, View }
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { NowPlayingCard } from '@/components/NowPlayingCard';
-import { ResultOverlay } from '@/components/ResultOverlay';
+import { ResultOverlay, type GuessNeighbors } from '@/components/ResultOverlay';
+import { SkippedSongModal } from '@/components/SkippedSongModal';
 import { StandingsSheet } from '@/components/StandingsSheet';
 import { TimelineRail } from '@/components/TimelineRail';
 import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
@@ -12,9 +13,10 @@ import { useAudioPreview } from '@/hooks/useAudioPreview';
 import { useGmActions } from '@/hooks/useGmActions';
 import { useSession } from '@/hooks/useSession';
 import { useTeams } from '@/hooks/useTeams';
-import { getTeamColor } from '@/lib/teamColors';
+import { getTeamColor, withAlpha } from '@/lib/teamColors';
 import { getErrorMessage } from '@/lib/errors';
 import { fetchSongById } from '@/lib/song-drawing';
+import { isSuddenDeath, mergedTimeline, nextTeamInOrder, resolveRoundWinner } from '@/lib/timeline';
 import type { Song, TeamRow } from '@/lib/types';
 
 export default function GmGameScreen() {
@@ -43,6 +45,17 @@ export default function GmGameScreen() {
   // hasn't caught up yet for any reason).
   const [lastPlacementCorrect, setLastPlacementCorrect] = useState<boolean | null>(null);
   const [standingsOpen, setStandingsOpen] = useState(false);
+  // Snapshot of the slot the team actually locked in and its board
+  // neighbors at that moment — needed to re-judge a placement if the GM
+  // later corrects the song's data (ResultOverlay's inline edit), and to
+  // show the team what range they guessed. Captured in handleLockIn, before
+  // chosenSlotIndex is cleared.
+  const [lockedSlotIndex, setLockedSlotIndex] = useState<number | null>(null);
+  const [guessNeighbors, setGuessNeighbors] = useState<GuessNeighbors | null>(null);
+  // The song just traded away via a token reroll — surfaced in a blocking
+  // popup (see the audio-restart effect below and handleDismissSkipped)
+  // until the GM clears it.
+  const [skippedSong, setSkippedSong] = useState<Song | null>(null);
 
   const songId = session?.current_round?.song_id ?? null;
   useEffect(() => {
@@ -68,7 +81,10 @@ export default function GmGameScreen() {
     // Best-effort — web browsers can block autoplay this far from the
     // originating click (it fires after a Realtime round-trip), so the
     // manual play/restart controls on NowPlayingCard are the reliable path.
-    if (previewUrl) audio.restart();
+    // Skipped while the reroll popup is up — handleDismissSkipped restarts
+    // it manually once the GM clears the popup, so the new song's audio
+    // (and the placement UI it unblocks) only kicks in after that.
+    if (previewUrl && !skippedSong) audio.restart();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [previewUrl]);
 
@@ -87,6 +103,8 @@ export default function GmGameScreen() {
       setChosenSlotIndex(null);
       setLastPlacedSongId(null);
       setLastPlacementCorrect(null);
+      setLockedSlotIndex(null);
+      setGuessNeighbors(null);
     }
   }, [phaseForReset]);
 
@@ -111,6 +129,7 @@ export default function GmGameScreen() {
   const placementCorrect = lastPlacementCorrect ?? (session.current_round?.placement_correct ?? false);
   const tokenGuessOutcome = session.current_round?.token_guess_correct ?? null;
   const teamColor = currentTeam ? getTeamColor(currentTeam.color_index) : SpotlightColors.dark;
+  const suddenDeath = isSuddenDeath(teams, session.target_score);
 
   const runAction = async (fn: () => Promise<void>) => {
     if (pending) return;
@@ -137,6 +156,16 @@ export default function GmGameScreen() {
 
   const handleLockIn = () => runAction(async () => {
     if (!currentTeam || !resolvedSong || !session.current_round || chosenSlotIndex === null) return;
+    // Snapshot before it's judged — both for the guess-range display and so
+    // a later correction (ResultOverlay's inline edit) knows what slot to
+    // re-check the fixed date against.
+    const merged = mergedTimeline(currentTeam);
+    setGuessNeighbors({
+      before: chosenSlotIndex > 0 ? merged[chosenSlotIndex - 1] : null,
+      after: chosenSlotIndex < merged.length ? merged[chosenSlotIndex] : null,
+    });
+    setLockedSlotIndex(chosenSlotIndex);
+
     const correct = await actions.placeCard({
       sessionId: session.id,
       team: currentTeam,
@@ -152,21 +181,67 @@ export default function GmGameScreen() {
 
   const handleTradeSong = () => runAction(async () => {
     if (!currentTeam || !resolvedSong) return;
+    // Identity is always resolved client-side regardless of hiding (see
+    // fetchSongById above) — grab it before the trade replaces
+    // `resolvedSong` with the next draw, so it can be shown in the popup.
+    const discarded = resolvedSong;
     await actions.tradeSong({ sessionId: session.id, team: currentTeam, discardedSongId: resolvedSong.id });
     setChosenSlotIndex(null);
+    setSkippedSong(discarded);
   });
+
+  const handleDismissSkipped = () => {
+    setSkippedSong(null);
+    audio.restart();
+  };
 
   const handleJudgeTokenGuess = (correct: boolean) => runAction(async () => {
     if (!currentTeam || !resolvedSong || !session.current_round) return;
     await actions.judgeTokenGuess({ sessionId: session.id, team: currentTeam, song: resolvedSong, correct, currentRound: session.current_round });
   });
 
+  const handleSaveRoundEdit = async (draft: { title: string; artist: string; releaseDate: string }) => {
+    if (!currentTeam || !resolvedSong || !session.current_round || lockedSlotIndex === null) {
+      throw new Error('Nothing to correct right now — try again.');
+    }
+    const result = await actions.correctRoundSong({
+      sessionId: session.id,
+      team: currentTeam,
+      currentRound: session.current_round,
+      song: resolvedSong,
+      lockedSlotIndex,
+      title: draft.title,
+      artist: draft.artist,
+      releaseDate: draft.releaseDate,
+    });
+    setResolvedSong(result.song);
+    setLastPlacementCorrect(result.correct);
+  };
+
+  const handleFlagRoundSongForReview = async () => {
+    if (!resolvedSong) return;
+    await actions.setSongReview({ songId: resolvedSong.id, forReview: true });
+  };
+
+  // "Answer back": don't end the game the instant someone hits
+  // target_score — only decide a winner once the round would otherwise
+  // wrap back to the first team, so every team gets an equal shot at it
+  // this round. A tie at/above target_score isn't a winner yet (see
+  // resolveRoundWinner) — falls through to another round instead.
   const handleNextTeam = () => runAction(async () => {
     if (!session.current_team_id) return;
-    if (currentTeam && currentTeam.timeline.length >= session.target_score) {
-      await actions.endGame({ sessionId: session.id, winnerTeamId: currentTeam.id });
-      return;
+    const sorted = [...teams].sort((a, b) => a.turn_order - b.turn_order);
+    const upNext = nextTeamInOrder(teams, session.current_team_id);
+    const roundJustCompleted = upNext?.id === sorted[0]?.id;
+
+    if (roundJustCompleted) {
+      const winner = resolveRoundWinner(teams, session.target_score);
+      if (winner) {
+        await actions.endGame({ sessionId: session.id, winnerTeamId: winner.id });
+        return;
+      }
     }
+
     await actions.continueToNextTeam({ sessionId: session.id, teams, currentTeamId: session.current_team_id, round: session.round });
   });
 
@@ -224,6 +299,12 @@ export default function GmGameScreen() {
             </View>
           </View>
         </View>
+
+        {suddenDeath ? (
+          <View style={styles.suddenDeathBanner}>
+            <Text style={styles.suddenDeathText}>🔥 Sudden death — tied at the target, first to break away wins</Text>
+          </View>
+        ) : null}
 
         {actionError ? <Text style={styles.errorText}>{actionError}</Text> : null}
 
@@ -320,7 +401,12 @@ export default function GmGameScreen() {
         audioDuration={audio.duration}
         onAudioTogglePlay={() => (audio.isPlaying ? audio.pause() : audio.resume())}
         onAudioRestart={() => audio.restart()}
+        guessNeighbors={guessNeighbors}
+        onSaveEdit={handleSaveRoundEdit}
+        onFlagForReview={handleFlagRoundSongForReview}
       />
+
+      <SkippedSongModal song={skippedSong} onDismiss={handleDismissSkipped} />
 
       <StandingsSheet
         visible={standingsOpen}
@@ -404,6 +490,18 @@ const styles = StyleSheet.create({
     fontFamily: SpotlightFonts.displayExtraBold,
     fontSize: 12,
     color: SpotlightColors.dark,
+  },
+  suddenDeathBanner: {
+    borderRadius: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    backgroundColor: withAlpha(SpotlightColors.amber, 0.3),
+  },
+  suddenDeathText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 12,
+    color: SpotlightColors.dark,
+    textAlign: 'center',
   },
   errorText: {
     fontFamily: SpotlightFonts.bodyBold,

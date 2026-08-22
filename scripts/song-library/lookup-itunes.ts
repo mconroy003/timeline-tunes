@@ -19,9 +19,21 @@ function isCloseMatch(a: string, b: string): boolean {
 // iTunes search often ranks remixed/altered reuploads (sped up, slowed, karaoke...)
 // above the original single. Among otherwise-matching results, prefer one without
 // these markers; fall back to whatever matched if every result has one.
-const MODIFIER_KEYWORDS = ['remix', 'sped up', 'slowed', 'live', 'remaster', 'karaoke', 'cover', 'instrumental'];
+// `acoustic`/`unplugged` were missing here — added after finding acoustic
+// versions had slipped into the library (see replace-live-acoustic.ts).
+// `mix` added after "Coming Home (feat. Skylar Grey) [Dirty South Vocal Mix]"
+// got drawn during a game — it didn't contain "remix" so it slipped past
+// this list entirely. NOT a blanket fix for every "mix"-tagged title
+// already in the library: some (e.g. "Blue (Da Ba Dee) [Gabry Ponte Ice Pop
+// Mix]") are themselves the actual charting version, so those need a human
+// call, not an auto-replace — this only prevents *new* mismatches during
+// future build-library/audit-dates runs.
+const MODIFIER_KEYWORDS = ['remix', 'sped up', 'slowed', 'live', 'remaster', 'karaoke', 'cover', 'instrumental', 'acoustic', 'unplugged', 'mix'];
 
-function hasModifierKeyword(title: string): boolean {
+// Exported for replace-live-acoustic.ts, which needs the same check to
+// confirm a re-lookup's result is actually a clean studio match and not
+// just a different alternate version.
+export function hasModifierKeyword(title: string): boolean {
   const lower = title.toLowerCase();
   return MODIFIER_KEYWORDS.some((keyword) => lower.includes(keyword));
 }

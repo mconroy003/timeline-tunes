@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-07-18T17:47:50.589Z",
+  "flagged": 3,
+  "replaced": [
+    {
+      "title": "Something Just Like This (Live In Buenos Aires)",
+      "artist": "Coldplay",
+      "cleanTitle": "Something Just Like This",
+      "newTitle": "Something Just Like This",
+      "newArtist": "The Chainsmokers & Coldplay",
+      "oldReleaseDate": "2018-12-07",
+      "newReleaseDate": "2017-02-22"
+    },
+    {
+      "title": "Bluebird (Acoustic)",
+      "artist": "Miranda Lambert",
+      "cleanTitle": "Bluebird",
+      "newTitle": "Bluebird",
+      "newArtist": "Miranda Lambert",
+      "oldReleaseDate": "2020-06-12",
+      "newReleaseDate": "2019-08-15"
+    },
+    {
+      "title": "Leave Before You Love Me (Live From The O2 London)",
+      "artist": "Jonas Brothers",
+      "cleanTitle": "Leave Before You Love Me",
+      "newTitle": "Leave Before You Love Me",
+      "newArtist": "Marshmello & Jonas Brothers",
+      "oldReleaseDate": "2021-04-28",
+      "newReleaseDate": "2021-04-28"
+    }
+  ],
+  "needsReview": []
+}

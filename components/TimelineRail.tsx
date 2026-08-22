@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
+import { formatMonthDay } from '@/lib/dateFormat';
 import { getCardAccent, withAlpha } from '@/lib/teamColors';
 import { mergedTimeline } from '@/lib/timeline';
 import type { TeamRow } from '@/lib/types';
@@ -89,6 +90,11 @@ export function TimelineRail({ team, selectable, chosenIndex, onSelectSlot, high
                   ) : (
                     <Text style={styles.cardTagText}>{entry.releaseDate.slice(0, 4)}</Text>
                   )}
+                  {/* Same-year cards otherwise look identical on the board,
+                      making it hard to tell why a placement was wrong when
+                      the mistake was actually about month/day ordering
+                      within that year. */}
+                  <Text style={styles.cardTagMonthDay}>{formatMonthDay(entry.releaseDate)}</Text>
                 </View>
                 <View style={styles.cardBody}>
                   <Text style={styles.cardTitle} numberOfLines={2}>
@@ -203,7 +209,7 @@ const styles = StyleSheet.create({
     // rather than shrinking the card, so every card in the rail (and every
     // Gap box beside it, via `row`'s stretch above) comes out identical in
     // size. cardTag + cardBody below are sized to add up to this exactly.
-    height: 138,
+    height: 152,
     backgroundColor: SpotlightColors.white,
     borderRadius: 16,
     overflow: 'hidden',
@@ -221,10 +227,13 @@ const styles = StyleSheet.create({
     transform: [{ translateY: -5 }],
   },
   cardTag: {
-    // Fixed height so the seed's two-line "START" + year badge and a
-    // scored card's single-line year both take up the same vertical space
-    // — otherwise the seed card would always end up taller than the rest.
-    height: 50,
+    // Fixed height so the seed's three-line "START" + year + month/day
+    // badge and a scored card's two-line year + month/day both take up the
+    // same vertical space — otherwise the seed card would always end up
+    // taller than the rest. Bumped from 50 to fit the added month/day line
+    // (see cardTagMonthDay) — same-year cards otherwise look identical on
+    // the board.
+    height: 64,
     paddingHorizontal: 8,
     alignItems: 'center',
     justifyContent: 'center',
@@ -255,6 +264,12 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 19,
     color: SpotlightColors.white,
+  },
+  cardTagMonthDay: {
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 10,
+    lineHeight: 13,
+    color: 'rgba(255,255,255,0.8)',
   },
   cardBody: {
     // Fills whatever's left of the fixed `card` height below the fixed

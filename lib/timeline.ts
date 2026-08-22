@@ -43,3 +43,25 @@ export function nextTeamInOrder(teams: TeamRow[], currentTeamId: string | null):
   if (currentIndex === -1) return sorted[0];
   return sorted[(currentIndex + 1) % sorted.length];
 }
+
+// "Answer back": hitting target_score doesn't end the game outright — every
+// team gets to finish out the round first (see game.tsx's handleNextTeam,
+// which only calls this at a round boundary). A sole team at/above
+// target_score wins; a tie at/above it means nobody's broken away yet, so
+// there's nothing to declare — the caller falls through to another round
+// instead ("sudden death"), and this gets re-checked at its end too.
+export function resolveRoundWinner(teams: TeamRow[], targetScore: number): TeamRow | null {
+  if (teams.length === 0) return null;
+  const maxScore = Math.max(...teams.map((team) => team.timeline.length));
+  if (maxScore < targetScore) return null;
+  const leaders = teams.filter((team) => team.timeline.length === maxScore);
+  return leaders.length === 1 ? leaders[0] : null;
+}
+
+// True once two or more teams are tied at or above target_score — surfaced
+// as a "sudden death" banner so it's clear why the game didn't already end.
+export function isSuddenDeath(teams: TeamRow[], targetScore: number): boolean {
+  if (teams.length === 0) return false;
+  const maxScore = Math.max(...teams.map((team) => team.timeline.length));
+  return maxScore >= targetScore && teams.filter((team) => team.timeline.length === maxScore).length > 1;
+}

@@ -1,11 +1,28 @@
-import { useEffect } from 'react';
-import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { ConfettiBurst } from '@/components/ConfettiBurst';
+import { DateField } from '@/components/DateField';
 import { NowPlayingCard } from '@/components/NowPlayingCard';
 import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
+import { formatMonthDay } from '@/lib/dateFormat';
+import { getErrorMessage } from '@/lib/errors';
+import type { DisplayEntry } from '@/lib/timeline';
 import type { Song } from '@/lib/types';
+
+// The two board cards (already public — placed cards are visible to every
+// player at all times) the team's chosen slot fell between, captured at
+// lock-in so the GM/team can be reminded what range was actually guessed.
+export type GuessNeighbors = { before: DisplayEntry | null; after: DisplayEntry | null };
+
+function formatGuessRange(neighbors: GuessNeighbors): string {
+  const label = (entry: DisplayEntry) => `${entry.title} (${entry.releaseDate.slice(0, 4)})`;
+  if (neighbors.before && neighbors.after) return `between ${label(neighbors.before)} and ${label(neighbors.after)}`;
+  if (neighbors.after) return `before ${label(neighbors.after)}`;
+  if (neighbors.before) return `after ${label(neighbors.before)}`;
+  return '';
+}
 
 type Props = {
   visible: boolean;
@@ -31,6 +48,15 @@ type Props = {
   audioDuration: number;
   onAudioTogglePlay: () => void;
   onAudioRestart: () => void;
+  // Snapshot of what the team guessed, taken at lock-in — null once there's
+  // nothing to show (e.g. this device loaded mid-round with no local
+  // lock-in to capture it from).
+  guessNeighbors?: GuessNeighbors | null;
+  // Corrects a bad song_library entry right from this screen and re-judges
+  // the already-locked-in slot against the fix — both optional so callers
+  // that don't wire the flow up just don't get the edit affordance.
+  onSaveEdit?: (draft: { title: string; artist: string; releaseDate: string }) => Promise<void>;
+  onFlagForReview?: () => Promise<void>;
 };
 
 // Merges what used to be two sequential screens (a placement-result Reveal,
@@ -58,10 +84,90 @@ export function ResultOverlay({
   audioDuration,
   onAudioTogglePlay,
   onAudioRestart,
+  guessNeighbors,
+  onSaveEdit,
+  onFlagForReview,
 }: Props) {
   const floodColor = correct ? SpotlightColors.success : SpotlightColors.danger;
   const floodScale = useSharedValue(0);
   const showIdentity = !identityHidden || revealed;
+
+  const [editingSong, setEditingSong] = useState(false);
+  const [titleDraft, setTitleDraft] = useState('');
+  const [artistDraft, setArtistDraft] = useState('');
+  const [dateDraft, setDateDraft] = useState('');
+  const [editPending, setEditPending] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
+  // Separate from `editPending` — sharing one flag meant tapping "Flag for
+  // review" made the Save button show its spinner instead of the button
+  // actually tapped, and success gave no visible confirmation at all
+  // (the form just silently closed).
+  const [flagState, setFlagState] = useState<'idle' | 'pending' | 'done'>('idle');
+  const [lastSeenSongId, setLastSeenSongId] = useState(song?.id);
+
+  // A new round means a new song — drop any stale edit state left over from
+  // the previous one rather than carrying it forward. Adjusting state
+  // during render (React's recommended pattern) instead of a setState-in-
+  // effect, which would cost an extra render pass for the same result.
+  if (song?.id !== lastSeenSongId) {
+    setLastSeenSongId(song?.id);
+    setEditingSong(false);
+    setEditError(null);
+    setFlagState('idle');
+  }
+
+  const openEdit = () => {
+    if (!song) return;
+    setTitleDraft(song.title);
+    setArtistDraft(song.artist);
+    setDateDraft(song.releaseDate.slice(0, 10));
+    setEditError(null);
+    setEditingSong(true);
+  };
+
+  const handleSaveEdit = async () => {
+    if (!onSaveEdit || editPending) return;
+    if (!titleDraft.trim() || !artistDraft.trim()) {
+      setEditError("Title and artist can't be empty.");
+      return;
+    }
+    setEditPending(true);
+    setEditError(null);
+    try {
+      await onSaveEdit({ title: titleDraft.trim(), artist: artistDraft.trim(), releaseDate: dateDraft });
+      setEditingSong(false);
+    } catch (err) {
+      console.error('[result-overlay:save-edit]', err);
+      setEditError(getErrorMessage(err, 'Could not save — try again.'));
+    } finally {
+      setEditPending(false);
+    }
+  };
+
+  const handleFlag = async () => {
+    if (!onFlagForReview || flagState === 'pending') return;
+    setFlagState('pending');
+    setEditError(null);
+    try {
+      await onFlagForReview();
+      setFlagState('done');
+    } catch (err) {
+      console.error('[result-overlay:flag]', err);
+      setEditError(getErrorMessage(err, 'Could not flag that song — try again.'));
+      setFlagState('idle');
+    }
+  };
+  // `disabled` is shared across both judging buttons (it's just the outer
+  // screen's pending flag), so without tracking which one was actually
+  // tapped, hitting "No" made "Yes" show a spinner too. No reset needed for
+  // a later round: the spinner only ever renders while `disabled` is also
+  // true, and a fresh `handleJudge` call always sets this immediately
+  // before `disabled` flips true again.
+  const [judgingChoice, setJudgingChoice] = useState<boolean | null>(null);
+  const handleJudge = (value: boolean) => {
+    setJudgingChoice(value);
+    onJudge(value);
+  };
   // The "before" moment this refers to differs by flow: when identity is
   // gated behind Reveal, it's unambiguous (before that tap). When identity
   // shows immediately alongside this same screen, the only real boundary is
@@ -111,7 +217,7 @@ export function ResultOverlay({
               </View>
               <Text style={styles.hiddenHint}>
                 🎤 Give {teamName} a chance to call out the song title and artist out loud before you tap below — it
-                earns them a bonus token if they're right.
+                earns them a bonus token if they&apos;re right.
               </Text>
               <Pressable style={[styles.revealButton, { backgroundColor: teamColor }]} onPress={onReveal} disabled={disabled}>
                 <Text style={styles.revealButtonText}>Reveal the answer</Text>
@@ -119,9 +225,55 @@ export function ResultOverlay({
             </>
           ) : (
             <>
-              {song ? (
+              {song && editingSong ? (
                 <View style={styles.identityCard}>
+                  <TextInput
+                    value={titleDraft}
+                    onChangeText={setTitleDraft}
+                    placeholder="Title"
+                    placeholderTextColor={SpotlightColors.mutedLight}
+                    style={styles.editInput}
+                  />
+                  <TextInput
+                    value={artistDraft}
+                    onChangeText={setArtistDraft}
+                    placeholder="Artist"
+                    placeholderTextColor={SpotlightColors.mutedLight}
+                    style={styles.editInput}
+                  />
+                  <DateField value={dateDraft} onChange={setDateDraft} />
+                  {editError ? <Text style={styles.editErrorText}>{editError}</Text> : null}
+                  <View style={styles.editActionsRow}>
+                    <Pressable style={styles.editSaveButton} onPress={handleSaveEdit} disabled={editPending || flagState === 'pending'}>
+                      {editPending ? <ActivityIndicator color={SpotlightColors.white} /> : <Text style={styles.editSaveButtonText}>Save &amp; recheck</Text>}
+                    </Pressable>
+                    <Pressable style={styles.editCancelButton} onPress={() => setEditingSong(false)} disabled={editPending || flagState === 'pending'}>
+                      <Text style={styles.editCancelButtonText}>Cancel</Text>
+                    </Pressable>
+                  </View>
+                  {onFlagForReview ? (
+                    flagState === 'done' ? (
+                      <Text style={styles.flagDoneText}>✅ Flagged — won&apos;t be drawn again until reviewed</Text>
+                    ) : (
+                      <Pressable style={styles.flagButton} onPress={handleFlag} disabled={editPending || flagState === 'pending'}>
+                        {flagState === 'pending' ? (
+                          <ActivityIndicator color={SpotlightColors.danger} size="small" />
+                        ) : (
+                          <Text style={styles.flagButtonText}>🚩 Flag for review</Text>
+                        )}
+                      </Pressable>
+                    )
+                  ) : null}
+                </View>
+              ) : song ? (
+                <View style={styles.identityCard}>
+                  {onSaveEdit ? (
+                    <Pressable style={styles.editIconButton} onPress={openEdit} hitSlop={8}>
+                      <Text style={styles.editIconText}>✎</Text>
+                    </Pressable>
+                  ) : null}
                   <Text style={styles.year}>{song.releaseDate.slice(0, 4)}</Text>
+                  <Text style={styles.monthDay}>{formatMonthDay(song.releaseDate)}</Text>
                   <Text style={styles.songTitle}>{song.title}</Text>
                   <Text style={styles.songArtist}>{song.artist}</Text>
                 </View>
@@ -130,6 +282,10 @@ export function ResultOverlay({
               <Text style={styles.subtext}>
                 {correct ? `Added to ${teamName}'s timeline ✓` : `No card this round for ${teamName}`}
               </Text>
+
+              {guessNeighbors ? (
+                <Text style={styles.guessRangeText}>🎯 {teamName} guessed {formatGuessRange(guessNeighbors)}</Text>
+              ) : null}
 
               <View style={styles.divider} />
 
@@ -143,11 +299,19 @@ export function ResultOverlay({
                   <Text style={styles.judgeQuestion}>🎤 Bonus: Did they get the title &amp; artist right?</Text>
                   <Text style={styles.judgeHint}>{judgeHintText}</Text>
                   <View style={styles.judgeRow}>
-                    <Pressable style={styles.gotButton} onPress={() => onJudge(true)} disabled={disabled}>
-                      {disabled ? <ActivityIndicator color={SpotlightColors.white} /> : <Text style={styles.gotButtonText}>Yes +🎟️</Text>}
+                    <Pressable style={styles.gotButton} onPress={() => handleJudge(true)} disabled={disabled}>
+                      {disabled && judgingChoice === true ? (
+                        <ActivityIndicator color={SpotlightColors.white} />
+                      ) : (
+                        <Text style={styles.gotButtonText}>Yes +🎟️</Text>
+                      )}
                     </Pressable>
-                    <Pressable style={styles.missedButton} onPress={() => onJudge(false)} disabled={disabled}>
-                      <Text style={styles.missedButtonText}>No</Text>
+                    <Pressable style={styles.missedButton} onPress={() => handleJudge(false)} disabled={disabled}>
+                      {disabled && judgingChoice === false ? (
+                        <ActivityIndicator color={SpotlightColors.white} />
+                      ) : (
+                        <Text style={styles.missedButtonText}>No</Text>
+                      )}
                     </Pressable>
                   </View>
                 </>
@@ -212,12 +376,105 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     alignItems: 'center',
     minWidth: 220,
+    position: 'relative',
+  },
+  editIconButton: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(42,32,24,0.06)',
+  },
+  editIconText: {
+    fontSize: 13,
+    color: SpotlightColors.dark,
   },
   year: {
     fontFamily: SpotlightFonts.displayExtraBold,
     fontSize: 36,
     lineHeight: 48,
     color: SpotlightColors.dark,
+  },
+  monthDay: {
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 12,
+    color: SpotlightColors.muted,
+    marginTop: -6,
+  },
+  guessRangeText: {
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 12.5,
+    lineHeight: 18,
+    color: 'rgba(255,255,255,0.85)',
+    textAlign: 'center',
+  },
+  editInput: {
+    width: '100%',
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 14,
+    color: SpotlightColors.dark,
+    borderWidth: 1.5,
+    borderColor: 'rgba(0,0,0,0.1)',
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    marginBottom: 8,
+  },
+  editErrorText: {
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 12,
+    color: SpotlightColors.danger,
+    marginTop: 4,
+  },
+  editActionsRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 10,
+  },
+  editSaveButton: {
+    borderRadius: 10,
+    paddingVertical: 9,
+    paddingHorizontal: 16,
+    backgroundColor: SpotlightColors.success,
+  },
+  editSaveButtonText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 12,
+    color: SpotlightColors.white,
+  },
+  editCancelButton: {
+    borderRadius: 10,
+    paddingVertical: 9,
+    paddingHorizontal: 16,
+    backgroundColor: 'rgba(42,32,24,0.06)',
+  },
+  editCancelButtonText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 12,
+    color: SpotlightColors.dark,
+  },
+  flagButton: {
+    marginTop: 8,
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    backgroundColor: 'rgba(240,86,58,0.1)',
+  },
+  flagDoneText: {
+    marginTop: 8,
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 12,
+    color: SpotlightColors.success,
+    textAlign: 'center',
+  },
+  flagButtonText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 12,
+    color: SpotlightColors.danger,
   },
   songTitle: {
     fontFamily: SpotlightFonts.displayExtraBold,
