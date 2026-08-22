@@ -98,6 +98,11 @@ export function ResultOverlay({
   const [dateDraft, setDateDraft] = useState('');
   const [editPending, setEditPending] = useState(false);
   const [editError, setEditError] = useState<string | null>(null);
+  // Separate from `editPending` — sharing one flag meant tapping "Flag for
+  // review" made the Save button show its spinner instead of the button
+  // actually tapped, and success gave no visible confirmation at all
+  // (the form just silently closed).
+  const [flagState, setFlagState] = useState<'idle' | 'pending' | 'done'>('idle');
   const [lastSeenSongId, setLastSeenSongId] = useState(song?.id);
 
   // A new round means a new song — drop any stale edit state left over from
@@ -108,6 +113,7 @@ export function ResultOverlay({
     setLastSeenSongId(song?.id);
     setEditingSong(false);
     setEditError(null);
+    setFlagState('idle');
   }
 
   const openEdit = () => {
@@ -139,17 +145,16 @@ export function ResultOverlay({
   };
 
   const handleFlag = async () => {
-    if (!onFlagForReview || editPending) return;
-    setEditPending(true);
+    if (!onFlagForReview || flagState === 'pending') return;
+    setFlagState('pending');
     setEditError(null);
     try {
       await onFlagForReview();
-      setEditingSong(false);
+      setFlagState('done');
     } catch (err) {
       console.error('[result-overlay:flag]', err);
       setEditError(getErrorMessage(err, 'Could not flag that song — try again.'));
-    } finally {
-      setEditPending(false);
+      setFlagState('idle');
     }
   };
   // `disabled` is shared across both judging buttons (it's just the outer
@@ -239,17 +244,25 @@ export function ResultOverlay({
                   <DateField value={dateDraft} onChange={setDateDraft} />
                   {editError ? <Text style={styles.editErrorText}>{editError}</Text> : null}
                   <View style={styles.editActionsRow}>
-                    <Pressable style={styles.editSaveButton} onPress={handleSaveEdit} disabled={editPending}>
+                    <Pressable style={styles.editSaveButton} onPress={handleSaveEdit} disabled={editPending || flagState === 'pending'}>
                       {editPending ? <ActivityIndicator color={SpotlightColors.white} /> : <Text style={styles.editSaveButtonText}>Save &amp; recheck</Text>}
                     </Pressable>
-                    <Pressable style={styles.editCancelButton} onPress={() => setEditingSong(false)} disabled={editPending}>
+                    <Pressable style={styles.editCancelButton} onPress={() => setEditingSong(false)} disabled={editPending || flagState === 'pending'}>
                       <Text style={styles.editCancelButtonText}>Cancel</Text>
                     </Pressable>
                   </View>
                   {onFlagForReview ? (
-                    <Pressable style={styles.flagButton} onPress={handleFlag} disabled={editPending}>
-                      <Text style={styles.flagButtonText}>🚩 Flag for review</Text>
-                    </Pressable>
+                    flagState === 'done' ? (
+                      <Text style={styles.flagDoneText}>✅ Flagged — won&apos;t be drawn again until reviewed</Text>
+                    ) : (
+                      <Pressable style={styles.flagButton} onPress={handleFlag} disabled={editPending || flagState === 'pending'}>
+                        {flagState === 'pending' ? (
+                          <ActivityIndicator color={SpotlightColors.danger} size="small" />
+                        ) : (
+                          <Text style={styles.flagButtonText}>🚩 Flag for review</Text>
+                        )}
+                      </Pressable>
+                    )
                   ) : null}
                 </View>
               ) : song ? (
@@ -450,6 +463,13 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 12,
     backgroundColor: 'rgba(240,86,58,0.1)',
+  },
+  flagDoneText: {
+    marginTop: 8,
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 12,
+    color: SpotlightColors.success,
+    textAlign: 'center',
   },
   flagButtonText: {
     fontFamily: SpotlightFonts.displayExtraBold,

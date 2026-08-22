@@ -21,7 +21,14 @@ function isCloseMatch(a: string, b: string): boolean {
 // these markers; fall back to whatever matched if every result has one.
 // `acoustic`/`unplugged` were missing here — added after finding acoustic
 // versions had slipped into the library (see replace-live-acoustic.ts).
-const MODIFIER_KEYWORDS = ['remix', 'sped up', 'slowed', 'live', 'remaster', 'karaoke', 'cover', 'instrumental', 'acoustic', 'unplugged'];
+// `mix` added after "Coming Home (feat. Skylar Grey) [Dirty South Vocal Mix]"
+// got drawn during a game — it didn't contain "remix" so it slipped past
+// this list entirely. NOT a blanket fix for every "mix"-tagged title
+// already in the library: some (e.g. "Blue (Da Ba Dee) [Gabry Ponte Ice Pop
+// Mix]") are themselves the actual charting version, so those need a human
+// call, not an auto-replace — this only prevents *new* mismatches during
+// future build-library/audit-dates runs.
+const MODIFIER_KEYWORDS = ['remix', 'sped up', 'slowed', 'live', 'remaster', 'karaoke', 'cover', 'instrumental', 'acoustic', 'unplugged', 'mix'];
 
 // Exported for replace-live-acoustic.ts, which needs the same check to
 // confirm a re-lookup's result is actually a clean studio match and not

@@ -1,6 +1,6 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DateField } from '@/components/DateField';
@@ -41,10 +41,11 @@ type CardRowProps = {
   // with nothing to bring them back into view.
   onRowLayout?: (y: number) => void;
   onFieldFocus?: () => void;
-  // Fire-and-forget — quarantines the song library-wide until manually
-  // reviewed (via the Supabase dashboard), not something this form tracks
-  // the current state of.
-  onFlagForReview?: () => void;
+  // Quarantines the song library-wide until manually reviewed (via the
+  // Supabase dashboard). Resolves to whether it actually succeeded, so
+  // CardRow can show its own success/pending state — previously this was
+  // fire-and-forget with no visible confirmation at all.
+  onFlagForReview?: () => Promise<boolean>;
 };
 
 // Shared row layout for the seed card, scored timeline cards, and missed
@@ -75,6 +76,14 @@ function CardRow({
   onFieldFocus,
   onFlagForReview,
 }: CardRowProps) {
+  const [flagState, setFlagState] = useState<'idle' | 'pending' | 'done'>('idle');
+  const handleFlagPress = async () => {
+    if (!onFlagForReview || flagState === 'pending') return;
+    setFlagState('pending');
+    const success = await onFlagForReview();
+    setFlagState(success ? 'done' : 'idle');
+  };
+
   return (
     <View
       style={styles.cardRow}
@@ -141,9 +150,17 @@ function CardRow({
               <Text style={styles.cancelButtonText}>Cancel</Text>
             </Pressable>
             {onFlagForReview ? (
-              <Pressable style={styles.flagButton} onPress={onFlagForReview} disabled={pending}>
-                <Text style={styles.flagButtonText}>🚩 Flag for review</Text>
-              </Pressable>
+              flagState === 'done' ? (
+                <Text style={styles.flagDoneText}>✅ Flagged for review</Text>
+              ) : (
+                <Pressable style={styles.flagButton} onPress={handleFlagPress} disabled={pending || flagState === 'pending'}>
+                  {flagState === 'pending' ? (
+                    <ActivityIndicator color={SpotlightColors.danger} size="small" />
+                  ) : (
+                    <Text style={styles.flagButtonText}>🚩 Flag for review</Text>
+                  )}
+                </Pressable>
+              )
             ) : null}
           </>
         ) : (
@@ -342,14 +359,19 @@ export default function EditTeamScreen() {
     }
   };
 
-  const handleFlagForReview = async (songId: string) => {
-    if (pending) return;
+  // Returns whether it actually succeeded so CardRow can show its own
+  // pending/success state — this used to be fire-and-forget with no
+  // visible confirmation at all once it resolved.
+  const handleFlagForReview = async (songId: string): Promise<boolean> => {
+    if (pending) return false;
     setError(null);
     try {
       await setSongReview({ songId, forReview: true });
+      return true;
     } catch (err) {
       console.error('[edit-team:flag-for-review]', err);
       setError(getErrorMessage(err, 'Could not flag that song — try again.'));
+      return false;
     }
   };
 
@@ -902,6 +924,12 @@ const styles = StyleSheet.create({
     fontFamily: SpotlightFonts.displayExtraBold,
     fontSize: 12,
     color: SpotlightColors.danger,
+  },
+  flagDoneText: {
+    fontFamily: SpotlightFonts.bodyBold,
+    fontSize: 12,
+    color: SpotlightColors.success,
+    alignSelf: 'center',
   },
   addCardButton: {
     borderWidth: 2,
