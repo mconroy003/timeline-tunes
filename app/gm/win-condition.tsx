@@ -44,6 +44,7 @@ export default function GmWinConditionScreen() {
   const setClamped = (n: number) => setTarget(Math.max(MIN_TARGET, Math.min(MAX_TARGET, n)));
   const pct = ((target - MIN_TARGET) / (MAX_TARGET - MIN_TARGET)) * 100;
   const mins = Math.round(target * teams.length * 0.75);
+  const teamLabel = `${teams.length} team${teams.length === 1 ? '' : 's'}`;
 
   const start = async () => {
     if (submitting || authLoading || !authSession || teams.length === 0) return;
@@ -118,9 +119,9 @@ export default function GmWinConditionScreen() {
           <View style={styles.estimateCard}>
             <Text style={styles.estimateIcon}>⏱️</Text>
             <View>
-              <Text style={styles.estimateTitle}>~{mins} min for {teams.length} teams</Text>
+              <Text style={styles.estimateTitle}>~{mins} min for {teamLabel}</Text>
               <Text style={styles.estimateSubtitle}>
-                {teams.length} teams to {target} songs · rough estimate
+                {teamLabel} to {target} songs · rough estimate
               </Text>
             </View>
           </View>

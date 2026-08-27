@@ -259,7 +259,7 @@ export default function GmGameScreen() {
   // target_score. Whoever's ahead becomes the "winner" so the Who Won recap
   // still has something sensible to show.
   const confirmEndGameEarly = () => {
-    const message = 'This ends the game now for everyone. Whoever is currently ahead will be shown as the winner.';
+    const message = 'This ends the game now for everyone. The current leader will be shown as the winner.';
     const doEndGame = () =>
       runAction(async () => {
         const leader = [...teams].sort((a, b) => b.timeline.length - a.timeline.length || a.turn_order - b.turn_order)[0];
