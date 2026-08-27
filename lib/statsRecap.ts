@@ -26,6 +26,11 @@ export async function computeRecap(sessionId: string): Promise<Record<string, Te
       else teamRecap.placementsIncorrect += 1;
     } else if (row.event_type === 'token_guess' && row.correct) {
       teamRecap.tokensEarned += 1;
+    } else if (row.event_type === 'steal' && row.correct) {
+      // A successful steal is a token the stealing team earned, same as a
+      // token_guess win — teams.tokens already reflects this (judgeSteal),
+      // this just keeps the derived recap in agreement with it.
+      teamRecap.tokensEarned += 1;
     } else if (row.event_type === 'trade') {
       teamRecap.tradesUsed += 1;
     }

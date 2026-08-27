@@ -39,6 +39,17 @@ type Props = {
   outcome: boolean | null;
   onJudge: (correct: boolean) => void;
   onNext: () => void;
+  // Steal offer — shown after `outcome` is false (the active team missed
+  // the bonus guess) when the GM has steal enabled and there's someone left
+  // to offer it to. `stealPhase` is true for the whole offer, regardless of
+  // whether a team is currently selected; `activeStealTeam` is set only
+  // once the GM taps a candidate to judge their attempt.
+  stealPhase?: boolean;
+  stealCandidates?: { id: string; name: string; color: string }[];
+  activeStealTeam?: { id: string; name: string; color: string } | null;
+  onSelectStealTeam?: (teamId: string) => void;
+  onJudgeSteal?: (correct: boolean) => void;
+  onSkipSteal?: () => void;
   disabled?: boolean;
   // Lets the team replay the sample while calling out the bonus title/artist
   // guess — placeCard() already paused it on lock-in, so without this it's
@@ -78,6 +89,12 @@ export function ResultOverlay({
   outcome,
   onJudge,
   onNext,
+  stealPhase,
+  stealCandidates,
+  activeStealTeam,
+  onSelectStealTeam,
+  onJudgeSteal,
+  onSkipSteal,
   disabled,
   audioIsPlaying,
   audioCurrentTime,
@@ -167,6 +184,14 @@ export function ResultOverlay({
   const handleJudge = (value: boolean) => {
     setJudgingChoice(value);
     onJudge(value);
+  };
+  // Same per-button spinner pattern as judgingChoice above, kept separate
+  // since it tracks a different judging step (a steal attempt, not the
+  // active team's own bonus guess).
+  const [stealJudgingChoice, setStealJudgingChoice] = useState<boolean | null>(null);
+  const handleJudgeSteal = (value: boolean) => {
+    setStealJudgingChoice(value);
+    onJudgeSteal?.(value);
   };
   // The "before" moment this refers to differs by flow: when identity is
   // gated behind Reveal, it's unambiguous (before that tap). When identity
@@ -315,9 +340,58 @@ export function ResultOverlay({
                     </Pressable>
                   </View>
                 </>
+              ) : stealPhase ? (
+                activeStealTeam ? (
+                  <>
+                    <Text style={styles.judgeQuestion}>🥷 Did {activeStealTeam.name} steal it?</Text>
+                    <Text style={styles.judgeHint}>Tap what actually happened — a correct guess earns them the token instead.</Text>
+                    <View style={styles.judgeRow}>
+                      <Pressable style={styles.gotButton} onPress={() => handleJudgeSteal(true)} disabled={disabled}>
+                        {disabled && stealJudgingChoice === true ? (
+                          <ActivityIndicator color={SpotlightColors.white} />
+                        ) : (
+                          <Text style={styles.gotButtonText}>Yes +🎟️</Text>
+                        )}
+                      </Pressable>
+                      <Pressable style={styles.missedButton} onPress={() => handleJudgeSteal(false)} disabled={disabled}>
+                        {disabled && stealJudgingChoice === false ? (
+                          <ActivityIndicator color={SpotlightColors.white} />
+                        ) : (
+                          <Text style={styles.missedButtonText}>No</Text>
+                        )}
+                      </Pressable>
+                    </View>
+                  </>
+                ) : (
+                  <>
+                    <Text style={styles.judgeQuestion}>🥷 Anyone stealing it?</Text>
+                    <Text style={styles.judgeHint}>{teamName} missed it — tap a team to let them try, or move on.</Text>
+                    <View style={styles.stealChipRow}>
+                      {(stealCandidates ?? []).map((team) => (
+                        <Pressable
+                          key={team.id}
+                          style={[styles.stealChip, { borderColor: team.color }]}
+                          onPress={() => onSelectStealTeam?.(team.id)}
+                          disabled={disabled}
+                        >
+                          <View style={[styles.stealChipDot, { backgroundColor: team.color }]} />
+                          <Text style={styles.stealChipText}>{team.name}</Text>
+                        </Pressable>
+                      ))}
+                    </View>
+                    <Pressable style={styles.missedButton} onPress={onSkipSteal} disabled={disabled}>
+                      <Text style={styles.missedButtonText}>No one got it</Text>
+                    </Pressable>
+                  </>
+                )
               ) : (
                 <View style={styles.doneBlock}>
-                  <Text style={[styles.outcomeText, { color: teamColor }]}>{outcome ? '🎟️ Token earned!' : 'No token this time'}</Text>
+                  {/* activeStealTeam survives past stealPhase going false once a
+                      steal actually succeeds (game.tsx only clears it on a miss),
+                      so its presence here is exactly "someone stole it." */}
+                  <Text style={[styles.outcomeText, { color: activeStealTeam?.color ?? teamColor }]}>
+                    {activeStealTeam ? `🥷 ${activeStealTeam.name} stole the token!` : outcome ? '🎟️ Token earned!' : 'No token this time'}
+                  </Text>
                   <Pressable style={styles.nextButton} onPress={onNext} disabled={disabled}>
                     {disabled ? <ActivityIndicator color={SpotlightColors.white} /> : <Text style={styles.nextButtonText}>Next team ▶</Text>}
                   </Pressable>
@@ -565,6 +639,32 @@ const styles = StyleSheet.create({
     fontFamily: SpotlightFonts.displayExtraBold,
     fontSize: 15,
     color: SpotlightColors.white,
+  },
+  stealChipRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  stealChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderRadius: 15,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    backgroundColor: SpotlightColors.white,
+    borderWidth: 2,
+  },
+  stealChipDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  stealChipText: {
+    fontFamily: SpotlightFonts.displayExtraBold,
+    fontSize: 14,
+    color: SpotlightColors.dark,
   },
   doneBlock: {
     alignItems: 'center',

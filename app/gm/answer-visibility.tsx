@@ -25,6 +25,7 @@ export default function GmAnswerVisibilityScreen() {
 
   const [gmTeamIndex, setGmTeamIndex] = useState<number | null>(null);
   const [screencastMode, setScreencastMode] = useState(false);
+  const [stealEnabled, setStealEnabled] = useState(false);
 
   const toggleGmTeam = (index: number) => {
     setGmTeamIndex((prev) => (prev === index ? null : index));
@@ -37,6 +38,7 @@ export default function GmAnswerVisibilityScreen() {
         teams: teamsParam ?? '[]',
         gmTeamIndex: gmTeamIndex === null ? '' : String(gmTeamIndex),
         screencastMode: screencastMode ? '1' : '',
+        stealEnabled: stealEnabled ? '1' : '',
       },
     });
   };
@@ -95,6 +97,24 @@ export default function GmAnswerVisibilityScreen() {
             </View>
             <Text style={[styles.checkbox, screencastMode && styles.checkboxActive]}>{screencastMode ? '☑' : '☐'}</Text>
           </Pressable>
+
+          {teams.length >= 2 ? (
+            <Pressable
+              onPress={() => setStealEnabled((prev) => !prev)}
+              style={[styles.screencastCard, stealEnabled && styles.screencastCardActive]}
+            >
+              <View style={styles.screencastIconWrap}>
+                <Text style={styles.screencastIcon}>🥷</Text>
+              </View>
+              <View style={styles.screencastTextWrap}>
+                <Text style={styles.screencastTitle}>Allow token steals</Text>
+                <Text style={styles.screencastSubtitle}>
+                  If a team misses the bonus guess, other teams get a shot at stealing that token before the round ends.
+                </Text>
+              </View>
+              <Text style={[styles.checkbox, stealEnabled && styles.checkboxActive]}>{stealEnabled ? '☑' : '☐'}</Text>
+            </Pressable>
+          ) : null}
         </ScrollView>
 
         <View style={styles.footer}>

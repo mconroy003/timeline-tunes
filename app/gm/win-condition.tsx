@@ -24,7 +24,8 @@ export default function GmWinConditionScreen() {
     teams: teamsParam,
     gmTeamIndex: gmTeamIndexParam,
     screencastMode: screencastModeParam,
-  } = useLocalSearchParams<{ teams: string; gmTeamIndex: string; screencastMode: string }>();
+    stealEnabled: stealEnabledParam,
+  } = useLocalSearchParams<{ teams: string; gmTeamIndex: string; screencastMode: string; stealEnabled: string }>();
   const teams = useMemo<WizardTeam[]>(() => {
     try {
       return JSON.parse(teamsParam ?? '[]');
@@ -34,6 +35,7 @@ export default function GmWinConditionScreen() {
   }, [teamsParam]);
   const gmTeamIndex = gmTeamIndexParam ? Number(gmTeamIndexParam) : null;
   const screencastMode = screencastModeParam === '1';
+  const stealEnabled = stealEnabledParam === '1';
 
   const { loading: authLoading, session: authSession } = useAuth();
   const { createSession } = useGmActions();
@@ -51,7 +53,7 @@ export default function GmWinConditionScreen() {
     setSubmitting(true);
     setError(null);
     try {
-      const { sessionId, code } = await createSession(teams, target, gmTeamIndex, screencastMode);
+      const { sessionId, code } = await createSession(teams, target, gmTeamIndex, screencastMode, stealEnabled);
       router.replace({
         pathname: '/gm/room-ready',
         params: { sessionId, code, teamCount: String(teams.length), target: String(target) },
