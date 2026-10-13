@@ -20,7 +20,7 @@ export type SessionStatus = 'lobby' | 'playing' | 'ended';
 // identity + bonus judging all show in one merged overlay (ResultOverlay /
 // PlayerResultOverlay) instead of two sequential screens with an extra tap
 // between them.
-export type RoundPhase = 'awaiting_placement' | 'awaiting_token_guess' | 'resolved';
+export type RoundPhase = 'awaiting_placement' | 'awaiting_token_guess' | 'awaiting_steal' | 'resolved';
 
 // `title`/`artist`/`release_date` stay absent through `awaiting_placement` —
 // that's the actual hiding boundary (enforced by what we choose to put
@@ -30,13 +30,19 @@ export type RoundPhase = 'awaiting_placement' | 'awaiting_token_guess' | 'resolv
 // decided by then — the imported Team View design shows the answer to
 // every player at that same moment, not just the GM. The two `*_correct`
 // booleans were always safe to include even before this, since they carry
-// no identity.
+// no identity. When the active team misses the bonus guess and steal is
+// offered, identity stays withheld one beat longer still — `judgeTokenGuess`
+// routes to `awaiting_steal` instead of `resolved` in that case, and only
+// `judgeSteal`/`skipSteal` attach identity once the round is actually done.
 export type CurrentRound = {
   song_id: string;
   preview_url: string;
   phase: RoundPhase;
   placement_correct?: boolean;
   token_guess_correct?: boolean;
+  // Set only when a steal succeeds — its absence at `resolved` means nobody
+  // stole it, whether every attempt missed or the GM skipped straight past.
+  steal_team_id?: string;
   title?: string;
   artist?: string;
   release_date?: string;
@@ -58,6 +64,9 @@ export type SessionRow = {
   // mirror their device to a shared display, so the currently-guessing team
   // can't just read the answer off the screen everyone's watching.
   screencast_mode: boolean;
+  // Off by default — when on, a missed bonus guess offers the token to
+  // other teams instead of just being lost (see CurrentRound.steal_team_id).
+  steal_enabled: boolean;
   created_at: string;
 };
 

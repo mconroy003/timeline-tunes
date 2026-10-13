@@ -8,7 +8,7 @@ import { SpotlightColors, SpotlightFonts } from '@/constants/spotlightTheme';
 import { getTeamColor, TEAM_COLOR_PALETTE } from '@/lib/teamColors';
 
 const DEFAULT_NAMES = ['The Vinyls', 'Bass Drop', 'Encore', 'B-Sides', 'Treble Makers', 'Crescendo', 'Sharps', 'The Remixers'];
-const MIN_TEAMS = 2;
+const MIN_TEAMS = 1;
 const MAX_TEAMS = 8;
 
 type WizardTeam = { name: string; colorIndex: number };
@@ -78,7 +78,7 @@ export default function GmSetupTeamsScreen() {
           </Pressable>
           <StepDots step={1} />
           <Text style={styles.title}>Who&apos;s playing?</Text>
-          <Text style={styles.subtitle}>Add 2-8 teams. Tap a name to rename, tap the dot to recolor.</Text>
+          <Text style={styles.subtitle}>Add 1-8 teams. Tap a name to rename, tap the dot to recolor.</Text>
         </View>
 
         <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>

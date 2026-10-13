@@ -26,7 +26,8 @@ export function useGmActions() {
       teams: { name: string; colorIndex: number }[],
       targetScore: number,
       gmTeamIndex: number | null = null,
-      screencastMode = false
+      screencastMode = false,
+      stealEnabled = false
     ): Promise<{ sessionId: string; code: string }> => {
       if (!gmUserId) throw new Error('Not signed in yet — try again in a moment.');
 
@@ -36,7 +37,7 @@ export function useGmActions() {
         code = generateRoomCode();
         const { data, error } = await supabase
           .from('sessions')
-          .insert({ code, gm_user_id: gmUserId, target_score: targetScore, status: 'lobby', screencast_mode: screencastMode })
+          .insert({ code, gm_user_id: gmUserId, target_score: targetScore, status: 'lobby', screencast_mode: screencastMode, steal_enabled: stealEnabled })
           .select('id')
           .single();
 
@@ -185,8 +186,18 @@ export function useGmActions() {
   );
 
   const judgeTokenGuess = useCallback(
-    async (params: { sessionId: string; team: TeamRow; song: Song; correct: boolean; currentRound: CurrentRound }) => {
-      const { sessionId, team, song, correct, currentRound } = params;
+    async (params: {
+      sessionId: string;
+      team: TeamRow;
+      song: Song;
+      correct: boolean;
+      currentRound: CurrentRound;
+      // Whether a missed guess should route to the steal offer instead of
+      // resolving straight away — the caller already knows session.steal_enabled
+      // and the team count, no reason to duplicate that check in here.
+      stealEligible: boolean;
+    }) => {
+      const { sessionId, team, song, correct, currentRound, stealEligible } = params;
 
       // Recomputes the same insert position placeCard already decided on —
       // safe since nothing else can write to this team's timeline between
@@ -207,12 +218,46 @@ export function useGmActions() {
         .from('round_history')
         .insert({ session_id: sessionId, team_id: team.id, event_type: 'token_guess', song_id: song.id, correct });
 
-      // Identity joins the broadcast right here, not a moment sooner — see
-      // placeCard's comment above for why.
+      // A miss with steal offered holds identity back one beat longer —
+      // judgeSteal/skipSteal are what actually let it join the broadcast in
+      // that case. Otherwise, identity joins right here, same as always.
+      const offerSteal = !correct && stealEligible;
+      const next: CurrentRound = offerSteal
+        ? { ...currentRound, phase: 'awaiting_steal', token_guess_correct: false }
+        : {
+            ...currentRound,
+            phase: 'resolved',
+            token_guess_correct: correct,
+            title: song.title,
+            artist: song.artist,
+            release_date: song.releaseDate,
+          };
+      await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
+    },
+    []
+  );
+
+  // Judges one team's attempt to steal the token after the active team
+  // missed it. A correct attempt awards the token and resolves the round
+  // (identity attached, same as judgeTokenGuess); an incorrect one just logs
+  // the attempt and leaves phase at 'awaiting_steal' so the GM can offer it
+  // to another team or call skipSteal.
+  const judgeSteal = useCallback(
+    async (params: { sessionId: string; team: TeamRow; song: Song; correct: boolean; currentRound: CurrentRound }) => {
+      const { sessionId, team, song, correct, currentRound } = params;
+
+      await supabase
+        .from('round_history')
+        .insert({ session_id: sessionId, team_id: team.id, event_type: 'steal', song_id: song.id, correct });
+
+      if (!correct) return;
+
+      await supabase.from('teams').update({ tokens: team.tokens + 1 }).eq('id', team.id);
+
       const next: CurrentRound = {
         ...currentRound,
         phase: 'resolved',
-        token_guess_correct: correct,
+        steal_team_id: team.id,
         title: song.title,
         artist: song.artist,
         release_date: song.releaseDate,
@@ -221,6 +266,20 @@ export function useGmActions() {
     },
     []
   );
+
+  // "No one got it" — closes out the steal offer with nothing to log (no
+  // team attempted it, so there's no round_history row to write).
+  const skipSteal = useCallback(async (params: { sessionId: string; song: Song; currentRound: CurrentRound }) => {
+    const { sessionId, song, currentRound } = params;
+    const next: CurrentRound = {
+      ...currentRound,
+      phase: 'resolved',
+      title: song.title,
+      artist: song.artist,
+      release_date: song.releaseDate,
+    };
+    await supabase.from('sessions').update({ current_round: next }).eq('id', sessionId);
+  }, []);
 
   const continueToNextTeam = useCallback(
     async (params: { sessionId: string; teams: TeamRow[]; currentTeamId: string; round: number }) => {
@@ -449,6 +508,8 @@ export function useGmActions() {
     playSong,
     placeCard,
     judgeTokenGuess,
+    judgeSteal,
+    skipSteal,
     continueToNextTeam,
     tradeSong,
     deleteCard,

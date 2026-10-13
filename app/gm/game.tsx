@@ -56,6 +56,13 @@ export default function GmGameScreen() {
   // popup (see the audio-restart effect below and handleDismissSkipped)
   // until the GM clears it.
   const [skippedSong, setSkippedSong] = useState<Song | null>(null);
+  // Steal-offer state — GM-device-only, never broadcast (only the final
+  // outcome, current_round.steal_team_id, needs to reach other devices).
+  // stealActiveTeamId is which team's attempt is currently being judged;
+  // stealAttemptedTeamIds tracks who's already missed so they don't get
+  // offered it twice in the same round.
+  const [stealActiveTeamId, setStealActiveTeamId] = useState<string | null>(null);
+  const [stealAttemptedTeamIds, setStealAttemptedTeamIds] = useState<string[]>([]);
 
   const songId = session?.current_round?.song_id ?? null;
   useEffect(() => {
@@ -105,6 +112,8 @@ export default function GmGameScreen() {
       setLastPlacementCorrect(null);
       setLockedSlotIndex(null);
       setGuessNeighbors(null);
+      setStealActiveTeamId(null);
+      setStealAttemptedTeamIds([]);
     }
   }, [phaseForReset]);
 
@@ -130,6 +139,11 @@ export default function GmGameScreen() {
   const tokenGuessOutcome = session.current_round?.token_guess_correct ?? null;
   const teamColor = currentTeam ? getTeamColor(currentTeam.color_index) : SpotlightColors.dark;
   const suddenDeath = isSuddenDeath(teams, session.target_score);
+  const stealEligible = session.steal_enabled && teams.length >= 2;
+  const stealActiveTeam = teams.find((team) => team.id === stealActiveTeamId) ?? null;
+  const stealCandidates = teams
+    .filter((team) => team.id !== currentTeam?.id && !stealAttemptedTeamIds.includes(team.id))
+    .map((team) => ({ id: team.id, name: team.name, color: getTeamColor(team.color_index) }));
 
   const runAction = async (fn: () => Promise<void>) => {
     if (pending) return;
@@ -197,7 +211,30 @@ export default function GmGameScreen() {
 
   const handleJudgeTokenGuess = (correct: boolean) => runAction(async () => {
     if (!currentTeam || !resolvedSong || !session.current_round) return;
-    await actions.judgeTokenGuess({ sessionId: session.id, team: currentTeam, song: resolvedSong, correct, currentRound: session.current_round });
+    await actions.judgeTokenGuess({
+      sessionId: session.id,
+      team: currentTeam,
+      song: resolvedSong,
+      correct,
+      currentRound: session.current_round,
+      stealEligible,
+    });
+  });
+
+  const handleSelectStealTeam = (teamId: string) => setStealActiveTeamId(teamId);
+
+  const handleJudgeSteal = (correct: boolean) => runAction(async () => {
+    if (!stealActiveTeam || !resolvedSong || !session.current_round) return;
+    await actions.judgeSteal({ sessionId: session.id, team: stealActiveTeam, song: resolvedSong, correct, currentRound: session.current_round });
+    if (!correct) {
+      setStealAttemptedTeamIds((prev) => [...prev, stealActiveTeam.id]);
+      setStealActiveTeamId(null);
+    }
+  });
+
+  const handleSkipSteal = () => runAction(async () => {
+    if (!resolvedSong || !session.current_round) return;
+    await actions.skipSteal({ sessionId: session.id, song: resolvedSong, currentRound: session.current_round });
   });
 
   const handleSaveRoundEdit = async (draft: { title: string; artist: string; releaseDate: string }) => {
@@ -259,7 +296,7 @@ export default function GmGameScreen() {
   // target_score. Whoever's ahead becomes the "winner" so the Who Won recap
   // still has something sensible to show.
   const confirmEndGameEarly = () => {
-    const message = 'This ends the game now for everyone. Whoever is currently ahead will be shown as the winner.';
+    const message = 'This ends the game now for everyone. The current leader will be shown as the winner.';
     const doEndGame = () =>
       runAction(async () => {
         const leader = [...teams].sort((a, b) => b.timeline.length - a.timeline.length || a.turn_order - b.turn_order)[0];
@@ -384,7 +421,7 @@ export default function GmGameScreen() {
       </SafeAreaView>
 
       <ResultOverlay
-        visible={phase === 'awaiting_token_guess' || phase === 'resolved'}
+        visible={phase === 'awaiting_token_guess' || phase === 'awaiting_steal' || phase === 'resolved'}
         correct={placementCorrect}
         identityHidden={identityHidden}
         revealed={revealed}
@@ -395,6 +432,12 @@ export default function GmGameScreen() {
         outcome={tokenGuessOutcome}
         onJudge={handleJudgeTokenGuess}
         onNext={handleNextTeam}
+        stealPhase={phase === 'awaiting_steal'}
+        stealCandidates={stealCandidates}
+        activeStealTeam={stealActiveTeam ? { id: stealActiveTeam.id, name: stealActiveTeam.name, color: getTeamColor(stealActiveTeam.color_index) } : null}
+        onSelectStealTeam={handleSelectStealTeam}
+        onJudgeSteal={handleJudgeSteal}
+        onSkipSteal={handleSkipSteal}
         disabled={pending}
         audioIsPlaying={audio.isPlaying}
         audioCurrentTime={audio.currentTime}

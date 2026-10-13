@@ -108,7 +108,7 @@ export default function JoinScreen() {
             ) : null}
           </View>
 
-          <Text style={styles.teamCountLabel}>{teams.length} teams joined</Text>
+          <Text style={styles.teamCountLabel}>{teams.length} team{teams.length === 1 ? '' : 's'} joined</Text>
 
           <ScrollView contentContainerStyle={styles.lobbyList}>
             {sortedTeams.map((team) => {

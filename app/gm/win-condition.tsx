@@ -24,7 +24,8 @@ export default function GmWinConditionScreen() {
     teams: teamsParam,
     gmTeamIndex: gmTeamIndexParam,
     screencastMode: screencastModeParam,
-  } = useLocalSearchParams<{ teams: string; gmTeamIndex: string; screencastMode: string }>();
+    stealEnabled: stealEnabledParam,
+  } = useLocalSearchParams<{ teams: string; gmTeamIndex: string; screencastMode: string; stealEnabled: string }>();
   const teams = useMemo<WizardTeam[]>(() => {
     try {
       return JSON.parse(teamsParam ?? '[]');
@@ -34,6 +35,7 @@ export default function GmWinConditionScreen() {
   }, [teamsParam]);
   const gmTeamIndex = gmTeamIndexParam ? Number(gmTeamIndexParam) : null;
   const screencastMode = screencastModeParam === '1';
+  const stealEnabled = stealEnabledParam === '1';
 
   const { loading: authLoading, session: authSession } = useAuth();
   const { createSession } = useGmActions();
@@ -44,13 +46,14 @@ export default function GmWinConditionScreen() {
   const setClamped = (n: number) => setTarget(Math.max(MIN_TARGET, Math.min(MAX_TARGET, n)));
   const pct = ((target - MIN_TARGET) / (MAX_TARGET - MIN_TARGET)) * 100;
   const mins = Math.round(target * teams.length * 0.75);
+  const teamLabel = `${teams.length} team${teams.length === 1 ? '' : 's'}`;
 
   const start = async () => {
     if (submitting || authLoading || !authSession || teams.length === 0) return;
     setSubmitting(true);
     setError(null);
     try {
-      const { sessionId, code } = await createSession(teams, target, gmTeamIndex, screencastMode);
+      const { sessionId, code } = await createSession(teams, target, gmTeamIndex, screencastMode, stealEnabled);
       router.replace({
         pathname: '/gm/room-ready',
         params: { sessionId, code, teamCount: String(teams.length), target: String(target) },
@@ -118,9 +121,9 @@ export default function GmWinConditionScreen() {
           <View style={styles.estimateCard}>
             <Text style={styles.estimateIcon}>⏱️</Text>
             <View>
-              <Text style={styles.estimateTitle}>~{mins} min for {teams.length} teams</Text>
+              <Text style={styles.estimateTitle}>~{mins} min for {teamLabel}</Text>
               <Text style={styles.estimateSubtitle}>
-                {teams.length} teams to {target} songs · rough estimate
+                {teamLabel} to {target} songs · rough estimate
               </Text>
             </View>
           </View>
