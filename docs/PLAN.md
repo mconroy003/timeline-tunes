@@ -117,7 +117,7 @@ Score is derived as `array_length(timeline)`, not stored separately — this avo
 | release_date | date | full date, not just year — needed for exact tie-breaking during placement |
 | preview_url | text | Apple Music preview URL |
 | tags | text[] | optional: decade, genre — derivable from `release_date` but handy to store directly for filtering |
-| for_review | bool | default `false` — set when a GM flags a song's data as bad mid-game; excluded from every draw (and from ever becoming a seed card) until manually reviewed and cleared |
+| for_review | bool | default `false` — only the developer can set this, to keep a song out of every draw (and from ever becoming a seed card). A GM's flag goes to `song_flags` instead and doesn't remove the song from the draw |
 
 No play-history columns live here anymore — that tracking is per-GM now, not global (see `gm_song_plays` below). And "already played this session" no longer needs its own column either: it's just derived from `round_history` (any `song_id` already logged with `event_type = 'placement'` for the current `session_id`) — one less thing to keep in sync.
 
@@ -160,8 +160,8 @@ Every meaningful action during a game appends a row here: a placement result, a 
 
 - **`sessions`**: `SELECT` allowed for anyone who knows the row (or matches by `code`); `UPDATE`/`INSERT` only where `auth.uid() = gm_user_id`.
 - **`teams`**: `SELECT` open to anyone in the session; `UPDATE` only allowed via a check that the requesting user is the `gm_user_id` on the parent session (RLS policy with a subquery/join back to `sessions`).
-- **`song_library`**: `SELECT` restricted to any authenticated GM (`auth.uid()` matching any `gm_user_id` in `sessions`). `UPDATE` restricted to users listed in `catalog_editors` (migration `0011`), because anyone can become a GM by signing in anonymously and creating a session. A GM who isn't on the list can still correct a song for their own game; the shared catalog row just doesn't change. Players never query this table directly. No `INSERT`/`DELETE` policy — new songs are still only added by the developer via the sourcing script using the service role key.
-- **`catalog_editors`**: each user can `SELECT` only their own row, and no one can write to it through the API. The developer adds editors in the Supabase SQL editor.
+- **`song_library`**: `SELECT` restricted to any authenticated GM (`auth.uid()` matching any `gm_user_id` in `sessions`). No app user can change a row. The `UPDATE` policy lets a GM's flag through, but a trigger (migration `0012`) records it in `song_flags` and leaves the song as it was. A GM can still correct a song for their own game. Songs are fixed and added by the developer, in the Supabase dashboard or with the sourcing script. Players never query this table directly.
+- **`song_flags`** and **`flagged_songs`**: no API access. The developer opens `flagged_songs` in the dashboard to see what needs fixing; editing a song's details there clears its flags.
 - **`gm_song_plays`**: `SELECT`/`INSERT`/`UPDATE` restricted to `auth.uid() = gm_user_id` — each GM can only see and write their own play history, which is exactly the isolation this feature needs.
 - **`round_history`**: `INSERT`/`SELECT` gated the same way as `teams`.
 
