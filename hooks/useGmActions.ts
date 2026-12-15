@@ -416,7 +416,9 @@ export function useGmActions() {
       const updatedSong: Song = { id: song.id, title, artist, releaseDate };
 
       // Corrects the shared catalog row too, so future draws get the fix,
-      // not just this one team's copy.
+      // not just this one team's copy. Only takes effect for users in
+      // `catalog_editors` (migration 0011); for any other GM, RLS makes this
+      // a no-op and the correction stays in this game.
       await supabase.from('song_library').update({ title, artist, release_date: releaseDate }).eq('id', song.id);
 
       // Recompute against the same merged (seed + scored) sequence placeCard

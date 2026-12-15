@@ -160,7 +160,8 @@ Every meaningful action during a game appends a row here: a placement result, a 
 
 - **`sessions`**: `SELECT` allowed for anyone who knows the row (or matches by `code`); `UPDATE`/`INSERT` only where `auth.uid() = gm_user_id`.
 - **`teams`**: `SELECT` open to anyone in the session; `UPDATE` only allowed via a check that the requesting user is the `gm_user_id` on the parent session (RLS policy with a subquery/join back to `sessions`).
-- **`song_library`**: `SELECT` and `UPDATE` restricted to any authenticated GM (`auth.uid()` matching any `gm_user_id` in `sessions`) — this table has no per-GM data in it anymore, just the shared catalog, so any GM can read *and correct* all of it (title/artist/release_date fixes, or flipping `for_review`). Players never query this table directly. No `INSERT`/`DELETE` policy — new songs are still only added by the developer via the sourcing script using the service role key.
+- **`song_library`**: `SELECT` restricted to any authenticated GM (`auth.uid()` matching any `gm_user_id` in `sessions`). `UPDATE` restricted to users listed in `catalog_editors` (migration `0011`), because anyone can become a GM by signing in anonymously and creating a session. A GM who isn't on the list can still correct a song for their own game; the shared catalog row just doesn't change. Players never query this table directly. No `INSERT`/`DELETE` policy — new songs are still only added by the developer via the sourcing script using the service role key.
+- **`catalog_editors`**: each user can `SELECT` only their own row, and no one can write to it through the API. The developer adds editors in the Supabase SQL editor.
 - **`gm_song_plays`**: `SELECT`/`INSERT`/`UPDATE` restricted to `auth.uid() = gm_user_id` — each GM can only see and write their own play history, which is exactly the isolation this feature needs.
 - **`round_history`**: `INSERT`/`SELECT` gated the same way as `teams`.
 
