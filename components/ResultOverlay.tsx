@@ -278,7 +278,7 @@ export function ResultOverlay({
                   </View>
                   {onFlagForReview ? (
                     flagState === 'done' ? (
-                      <Text style={styles.flagDoneText}>✅ Flagged — won&apos;t be drawn again until reviewed</Text>
+                      <Text style={styles.flagDoneText}>✅ Flagged for review</Text>
                     ) : (
                       <Pressable style={styles.flagButton} onPress={handleFlag} disabled={editPending || flagState === 'pending'}>
                         {flagState === 'pending' ? (

@@ -415,9 +415,8 @@ export function useGmActions() {
       const { sessionId, team, currentRound, song, lockedSlotIndex, title, artist, releaseDate } = params;
       const updatedSong: Song = { id: song.id, title, artist, releaseDate };
 
-      // Corrects the shared catalog row too, so future draws get the fix,
-      // not just this one team's copy.
-      await supabase.from('song_library').update({ title, artist, release_date: releaseDate }).eq('id', song.id);
+      // The correction stays in this game: no app user can edit the shared
+      // catalog (migration 0012). Flag the song to get it fixed for good.
 
       // Recompute against the same merged (seed + scored) sequence placeCard
       // originally judged `lockedSlotIndex` against, with this round's own
@@ -466,7 +465,8 @@ export function useGmActions() {
     []
   );
 
-  // One-way "this song's data is bad, stop drawing it" flag — a data-
+  // One-way "this song's data is bad" report. A trigger saves it to
+  // `song_flags` for the developer; the song stays in the draw. It's a data-
   // hygiene action, not a round event, so no round_history row (its team_id
   // is required and this isn't scoped to one team anyway).
   const setSongReview = useCallback(async (params: { songId: string; forReview: boolean }) => {
